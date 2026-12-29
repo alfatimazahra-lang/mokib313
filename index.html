@@ -4,314 +4,784 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Serving the Zawwar of Imam Hussain (A.S.)</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+  <style>
+    /* Custom CSS variables for luxury theme */
+    :root {
+      --emerald-primary: #064E3B;
+      --emerald-secondary: #053F33;
+      --gold-primary: #D4AF37;
+      --gold-secondary: #C9A82D;
+      --midnight-primary: #022C22;
+      --parchment-primary: #FAF8F5;
+      --onix: #1A1A2E;
+    }
+    
+    /* Font families */
+    .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-urdu { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Jameel Noori Nastaleeq', Tahoma, sans-serif; }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+  </style>
 </head>
 <body data-lang="en" dir="ltr">
 
-  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
-  <nav class="navbar" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <div class="logo-emergent">M313</div>
-        <span class="logo-text">Mokib 313</span>
+  <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-500/20">
+    <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
+          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+        </div>
+        <span class="text-xl font-bold font-extrabold tracking-tight text-white">MOKIB 313</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="donate.html">Donate &amp; Receipt</a></li>
-        <li><a href="join.html">Join / Karwan</a></li>
-        <li><a href="shajra.html">Shajra</a></li>
-      </ul>
+      <!-- Navigation Links -->
+      <div class hidden md:block flex items-center gap-8">
+        <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
+        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate</a>
+        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join</a>
+        <a href="shajra.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Shajra</a>
+      </div>
 
-      <div class="nav-actions">
-        <!-- Language Toggle -->
-        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
-          | |
+      <!-- Language & Action Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- EN/urdu Toggle Button -->
+        <button id="langToggle" class="px-4 py-2 rounded-xl bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-colors" 
+          aria-label="Toggle English/Urdu language">
+          <i data-lucide="sun" class="w-4 h-4 inline-block"></i>
+          <span id="langText" class="hidden">اردو</span>
+          <span id="langTextEn" class="inline">English</span>
         </button>
 
-        <!-- Sensory Mode Button (floating style) -->
-        <button class="sensory-btn" aria-label="Toggle sensory mode">
-          🌙
+        <!-- Floating "Pole 313 Ambiance" Toggle -->
+        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colars"
+          aria-label="Toggle sensory mode">
+          <i data-lucide="sparkles" class="w-4 h-4 inline-block"></i>
+          ✨
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link home">
-      <span>Home</span>
-    </a>
-    <a href="donate.html" class="mobile-nav-link donate">
-      <span>Donate</span>
-    </a>
-    <a href="join.html" class="mobile-nav-link services">
-      <span>Karwan</span>
-    </a>
-    <a href="shajra.html" class="mobile-nav-link contact">
-      <span>Shajra</span>
-    </a>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-500/10">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
+      <a href="index.html" class="relative group">
+        <i data-lucide="home" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      </a>
+      <a href="donate.html" class="relative group">
+        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      </a>
+      <a href="join.html" class="relative group">
+        <i data-lucide="users" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      </a>
+      <a href="shajra.html" class="relative group">
+        <i data-lucide="grid" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      </a>
+    </div>
   </nav>
 
-  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
-  <!-- English elements: data-en; Urdu elements: data-ur -->
+  <!-- ============= LANGUAGE SWAPPED CONTENT AREA ============= -->
+  <!-- All text elements have data-en and data-ur attributes -->
+  <!-- English by default, Urdu shown when dir="rtl" on html element -->
 
-  <!-- ============= HERO SECTION & SMART ARBAEEN COUNTDOWN ============= -->
-  <section class="hero">
-    <div class="hero-container max-width">
-      <div class="hero-content">
-        <h1 data-en="Serving the Zawwar of Imam Hussain (A.S.) at Pole 313"
-           data-ur="پول ٣١٣ پر زائرینِ امام حسین علیہ السلام کی خدمت">
-          Serving the Zawwar of Imam Hussain (A.S.) at Pole 313
-        </h1>
-        <p data-en="A volunteer-based, donation-supported service initiative dedicated to serving the visitors of Imam Hussain (A.S.) during Arbaeen at Pole 313 on the Najaf–Karbala route in Iraq."
-           data-ur="موكب ٣١٣ پر volunteered-بار، donation-supportedruz-ki initiative, jin ka maqsad Nawafil ka imam Hussain (A.S.) ke zabbeen par Arbaeen ke waqt Iraq ki Najaf–Karbala raasta par jawaran karna hai.">
-        </p>
-      </div>
+  <!-- ============= HERO SECTION & LIVE ARBAEEN COUNTDOWN ============= -->
+  <section bg-gradient-to-br from-emerald-900 via-midnight-primary to-emerald-950 min-h-[600px] relative overflow-hidden">
+    <!-- Islamic Geometric SVG Pattern Background -->
+    <div class="absolute inset-0 overflow-hidden">
+      <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5" viewBox="0 0 100 100">
+        <path fill="currentColor" d="M50 5 L45 45 L55 45 Z M50 95 L55 5 L45 5 Z M5 50 L45 55 L45 45 Z M55 50 L5 45 L5 55 Z"/>
+      </svg>
+    </div>
 
-      <!-- Countdown -->
-      <div class="countdown-container" data-en>
-        <div class="countdown-card">
-          <div class="countdown-period" id="days">00</div>
-          <div class="countdown-label">Days</div>
-          <div class="countdown-period" id="hours">00</div>
-          <div class="countdown-label">Hours</div>
-          <div class="countdown-period" id="minutes">00</div>
-          <div class="countdown-label">Minutes</div>
-          <div class="countdown-period" id="seconds">00</div>
-          <div class="countdown-label">Seconds</div>
+    <div class="max-w-[1400px] mx-auto px-6 py-12 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <!-- Hero Content -->
+        <div>
+          <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Serving the Zawwar of Imam Hussain (A.S.)</p>
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold font-extrabold tracking-tight text-white/90">
+            <span data-en="Serving the Zawwar of Imam Hussain (A.S.) at Pole 313" data-ur="پول ٣١٣ پر زائرینِ امام حسین علیہ السلام کی خدمت">
+              Serving the Zawwar of Imam Hussain (A.S.) at Pole 313
+            </span>
+          </h1>
+          <p class="text-stone-300 md:text-stone-400 mt-6 text-lg leading-relaxed">
+            <span data-en="A volunteer-based, donation-supported service initiative dedicated to serving the visitors of Imam Hussain (A.S.) during Arbaeen at Pole 313 on the Najaf–Karbala route in Iraq." data-ur="موكب ٣١٣ پر volunteered-بار، donation-supportedruz-ki initiative, jin ka maqsad Nawafil ka imam Hussain (A.S.) ke zabbeen par Arbaeen ke waqt Iraq ki Najaf–Karbala raasta par jawaran karna hai.">
+            </span>
+          </p>
         </div>
-        <div class="live-now" style="display: none;">
-          🔴 LIVE NOW: Serving Zawwar at Pole 313
+
+        <!-- Countdown Cards -->
+        <div>
+          <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Live Countdown</p>
+          <div class="space-y-3">
+            <div class="glass-card p-4 rounded-xl text-center">
+              <p class="text-amber-400 text-sm mb-2">Days</p>
+              <p id="countdown-days" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+              <p class="text-amber-400 text-sm mb-2">Hours</p>
+              <p id="countdown-hours" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+              <p class="text-amber-400 text-sm mb-2">Minutes</p>
+              <p id="countdown-minutes" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+              <p class="text-amber-400 text-sm mb-2">Seconds</p>
+              <p id="countdown-seconds" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+            </div>
+          </div>
+
+          <!-- Live Now Indicator -->
+          <p id="live-now" class="mt-4 text-amber-500 text-sm font-medium hidden">🔴 LIVE NOW: Serving Zawwar at Pole 313</p>
         </div>
       </div>
+    </div>
 
-      <!-- CTA Buttons -->
-      <div class="cta-buttons">
-        <a href="donate.html" class="btn-emerald">Support Arbaeen</a>
-        <a href="join.html" class="btn-gold">Become a Volunteer</a>
+    <!-- CTA Pills -->
+    <div class="mt-8 pt-8 border-t border-amber-500/20">
+      <div class="grid grid-cols-2 gap-4 max-w-[1400px] mx-auto">
+        <a href="donate.html" class="group px-6 py-3 rounded-xl bg-amber-600/10 hover:bg-amber-600/20 border border-amber-500/20 text-amber-300 font-medium transition-all flex items-center gap-2">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span>Support Arbaeen</span>
+        </a>
+        <a href="join.html" class="group px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-500/20 text-amber-300 font-medium transition-all flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Become a Volunteer</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- ============= IMPACT STATS BAR ============= -->
-  <section class="impact-stats">
-    <div class="max-width">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number" data-en="16+" data-ur="16+">16+</div>
-          <div class="stat-label" data-en="Volunteers" data-ur=" volunteering personnel ">Volunteers</div>
+  <section mt-12 relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 pb-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">16+</p>
+          <p id="stat-volunteers" class="text-3xl md:text-4xl font-bold font-extrabold text-white">Volunteers</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-en="166+" data-ur="166+">166+</div>
-          <div class="stat-label" data-en="Donations" data-ur=" donations ">Donations</div>
+        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">166+</p>
+          <p id="stat-donations" class="text-3xl md:text-4xl font-bold font-extrabold text-white">Donations</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-en="Pole 313">Pole 313</div>
-          <div class="stat-label" data-en="Service Location">Service Location</div>
+        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">Pole 313</p>
+          <p class="text-2xl md:text-3xl font-bold text-white">Service Location</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" data-en="2021">2021</div>
-          <div class="stat-label" data-en="Est.">Est.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============= LIVE PRAYER TIMES (FIQH-E-JAFARIA) ============= -->
-  <section class="prayer-times" aria-label="Prayer times">
-    <div class="max-width">
-      <div class="prayer-header">
-        <h2 data-en="Live Prayer Times (Fiqh-e-Jafaria)" data-ur="حیٰہ الصلاة_times (فقہ جعفریہ)"><!-- EN/UR will be swapped -->Live Prayer Times</h2>
-        <div class="city-switcher">
-          <button class="city-btn active" data-city="Najaf">Najaf-e-Ashraf</button>
-          <button class="city-btn" data-city="Karbala">Karbala-e-Mualla</button>
-        </div>
-      </div>
-
-      <div class="prayer-grid" id="prayerGrid">
-        <!-- Prayer cards will be populated by app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ============= "SAFAR-ISHQ" INTERACTIVE SCROLL JOURNEY ============= -->
-  <section class="safar-ishq" aria-label="Spiritual journey">
-    <div class="max-width">
-      <div class="safar-header">
-        <h2 data-en="Safar-e-Ishq: Journey from Najaf to Karbala" data-ur="Safar-e-Ishq: Najaf se Karbala tak ka Safar">
-          Safar-e-Ishq: Journey from Najaf to Karbala
-        </h2>
-      </div>
-
-      <div class="road-path" role="list" aria-label="Route from Najaf to Karbala">
-        <!-- Milestones -->
-        <div class="milestone" data-position="0"></div>
-        <span class="milestone-label" data-en="Bab-ul-Qibla (Najaf)" data-ur="Bab-ul-Qibla (Najaf)">Bab-ul-Qibla (Najaf)</span>
-
-        <div class="milestone" data-position="1"></span>
-        <span class="milestone-label" data-en="Milestone 17">Milestone 17</span>
-
-        <div class="milestone" data-position="2"></span>
-        <span class="milestone-label" data-en="Pole 313 (Mokib 313)" data-ur="Pole 313 (Mokib 313)">Pole 313 (Mokib 313)</span>
-
-        <div class="milestone" data-position="3"></span>
-        <span class="milestone-label gold" data-en="Pole 313 Service Plaza">Pole 313 Service Plaza</span>
-
-        <div class="milestone" data-position="4"></span>
-        <span class="milestone-label" data-en="Milestone 45">Milestone 45</span>
-
-        <div class="milestone" data-position="5"></span>
-        <span class="milestone-label" data-en="Bayn al-Haramayn (Karbala)" data-ur="Bayn al-Haramayn (Karbala)">Bayn al-Haramayn (Karbala)</span>
-      </div>
-
-      <!-- Service stops at Pole 313 -->
-      <div class="journey-stops" data-en>
-        <div class="journey-stop">
-          <span></span>
-          <span>Drinking Water</span>
-        </div>
-        <div class="journey-stop">
-          <span></span>
-          <span>Indian Masala Tea</span>
-        </div>
-        <div class="journey-stop">
-          <span></span>
-          <span>Juice &amp; Cold Refreshments</span>
-        </div>
-        <div class="journey-stop">
-          <span></span>
-          <span>Snacks &amp; Light Food</span>
-        </div>
-        <div class="journey-stop">
-          <span></span>
-          <span>Fresh Fruits</span>
-        </div>
-        <div class="journey-stop">
-          <span></span>
-          <span>WiFi &amp; Mobile Charging</span>
+        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">2021</p>
+          <p class="text-xl md:text-lg font-semibold text-white">Est.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= LIVE VIRTUAL NIYAZ & CANDLE WALL ============= -->
-  <section class="virtual-niyaaz" aria-label="Virtual niyaaz and candle wall">
-    <div class="max-width">
-      <div class="niyaaz-header">
-        <h2 data-en="Live Virtual Niyaz &amp; Candle Wall" data-ur="حیٰہ افتراحی نیت و मोमبत्तی стенд">
-          Live Virtual Niyaz & Candle Wall
-        </h2>
-      </div>
-
-      <div class="niyaaz-form">
-        <div class="form-row">
-          <input type="text" placeholder="Your Name" data-en="Name" data-ur="Apna Naam">
-          <input type="text" placeholder="Your City" data-en="City" data-ur="Shahar">
+  <!-- ============= LIVE PRAYER TIMES ============= -->
+  <section mt-12 bg-white/50 backdrop-blur-md rounded-2xl p-6 relative">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm-items-center gap-4 mb-6">
+        <div>
+          <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">Live Prayer Times (Fiqh-e-Jafaria)</p>
+          <h2 class="text-2xl font-bold text-white">Daily Prayer Times</h2>
         </div>
 
-        <div class="form-row">
-          <label>
-            <input type="radio" name="niyaazType" value="candle" checked>
-            <span data-en="Light a Golden Candle" data-ur="سونہی مومبत्तی Jalayen">Light a Golden Candle</span>
-          </label>
-          <label>
-            <input type="radio" name="niyaazType" value="tea">
-            <span data-en="Offer Indian Masala Tea" data-ur="Indian Masala Tea dein">Offer Indian Masala Tea</span>
-          </label>
+        <!-- City Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="city-najaf" class="px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            <i data-lucide="map-pin" class="w-4 h-4 inline-block mr-1"></i>
+            Najaf-e-Ashraf
+          </button>
+          <button id="city-karbala" class="px-4 py-2 rounded-lg bg-amber-600/10 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all">
+            <i data-lucide="map-pin" class="w-4 h-4 inline-block mr-1"></i>
+            Karbala-e-Mualla
+          </button>
         </div>
-
-        <button class="btn-emerald" data-en="Send to Wall" data-ur="Deewar par bhejain">Send to Wall</button>
       </div>
 
-      <div class="community-wall" id="candleWall">
-        <!-- Candle/Tea cards will appear here -->
+      <!-- Prayer Times Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- Fajr -->
+        <div id="prayer-fajr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Fajr</p>
+          <p id="prayer-fajr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Pre-Dawn</p>
+        </div>
+        <!-- Sunrise -->
+        <div id="prayer-shuruq" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Sunrise</p>
+          <p id="prayer-shuruq-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Start of Day</p>
+        </div>
+        <!-- Dhuhr -->
+        <div id="prayer-dhuhr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Dhuhr</p>
+          <p id="prayer-dhuhr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Midday</p>
+        </div>
+        <!-- Asr -->
+        <div id="prayer-asr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Asr</p>
+          <p id="prayer-asr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Afternoon</p>
+        </div>
+        <!-- Maghrib -->
+        <div id="prayer-maghrib" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Maghrib</p>
+          <p id="prayer-maghrib-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">After Sunset</p>
+        </div>
+        <!-- Isha -->
+        <div id="prayer-isha" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Isha</p>
+          <p id="prayer-isha-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Night</p>
+        </div>
+        <!-- Midnight -->
+        <div id="prayer-midnight" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Midnight</p>
+          <p id="prayer-midnight-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
+          <p class="text-stone-400 text-sm">Last Third of Night</p>
+        </div>
+        <!-- Hijri Date -->
+        <div id="prayer-hijri" class="col-span-2 glass-card p-4 rounded-xl text-center border border-amber-500/10">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Hijri Date</p>
+          <p id="prayer-hijri-date" class="text-xl font-medium text-white">-- / -- / --</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= ANONYMOUS STRANGER DUA SWAP ============= -->
-  <section class="dua-swap" aria-label="Stranger dua swap">
-    <div class="max-width">
-      <div class="dua-header">
-        <h2 data-en="Stranger Dua Swap" data-ur="Ajnabi Duain ka Exchange">
-          Stranger Dua Swap
-        </h2>
+  <!-- ============= "SAFAR-ISHQ" VISUAL ROUTE & SERVICES GRID ============= -->
+  <section mt-12 relative">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <!-- Journey Route -->
+      <div class="mb-12">
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Safar-e-Ishq: Journey from Najaf to Karbala</h2>
+        <div class="space-y-4">
+          <!-- Route Steps -->
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-amber-600/20 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Bab-ul-Qibla <span class="text-stone-400">(Najaf)</span></p>
+              <p class="text-stone-400 text-xs">Starting point</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Milestone 17</p>
+              <p class="text-stone-400 text-xs">Halfway mark</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold">313</div>
+            <div>
+              <p class="text-white font-medium">Pole 313 <span class="text-stone-400">(Mokib 313)</span></p>
+              <p class="text-stone-400 text-xs">Our service location</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Bayn al-Haramayn <span class="text-stone-400">(Karbala)</span></p>
+              <p class="text-stone-400 text-xs">Final destination</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="dua-card" id="duaCard">
-        <p data-en="" data-ur="" class="dua-text">"A sincere prayer for a fellow Momin..."</p>
-        <div class="dua-meta" style="display: none;"></div>
-        <button class="btn-ameen-primary" data-en="Ameen" data-ur="Ameen">Ameen</button>
-        <span class="ameen-counter" data-en="Ameen: 0" data-ur="Ameen: 0">Ameen: 0</span>
-      </div>
+      <!-- Services Bento Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-6">
+        <!-- Drinking Water -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="tint" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Drinking Water</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Sealed drinking-water cups distributed throughout the service period</p>
+        </div>
 
-      <div class="dua-input-section">
-        <textarea
-          placeholder="Share an anonymous prayer request..."
-          class="dua-input"
-          data-en="Share a prayer request..."
-          data-ur="ek anonmi prayer request share karein..."></textarea>
-        <button class="btn-ameen-secondary" data-en="Post Request" data-ur="Request Post karein">Post Request</button>
-      </div>
+        <!-- Indian Masala Tea -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="tea" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Indian Masala Tea</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Hot Indian masala tea served with warmth and hospitality</p>
+        </div>
 
-      <div class="dua-history" id="duaHistory">
-        <!-- Prayer history will appear here -->
+        <!-- Juice & Cold Refreshments -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="droplet" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Juice &amp; Cold Refreshments</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Refreshing drinks and cold refreshments during the journey</p>
+        </div>
+
+        <!-- Snacks & Light Food -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Snacks &amp; Light Food</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Fresh fries, snacks and light food prepared and served by volunteers</p>
+        </div>
+
+        <!-- Fresh Fruits -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="fruit" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Fresh Fruits</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Fresh fruit distributed to provide nourishment and refreshment</p>
+        </div>
+
+        <!-- WiFi & Mobile Charging -->
+        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
+          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="wifi" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">WiFi &amp; Mobile Charging</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Connectivity and mobile charging facilities help pilgrims stay connected</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============= FOOTER ============= -->
-  <footer class="footer">
-    <div class="footer-grid max-width">
-      <div class="footer-col">
-        <h3>📍 Iraq Location</h3>
-        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
-        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>🇮🇳 India Office</h3>
-        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
-        Phone: +91 9997738272</p>
-      </div>
-      <div class="footer-col">
-        <h3>🌐 Contact</h3>
-        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
-        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>📜 Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="donate.html">Donate</a></li>
-          <li><a href="join.html">Volunteer &amp; Karwan</a></li>
-          <li><a href="shajra.html">Family Tree</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
+  <!-- ============= SIDE-BY-SIDE INTERACTIVE CARDS ============= -->
+  <section mt-12 bg-gray-900/50 rounded-2xl p-6 relative">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Left: Virtual Niyaz Card -->
+        <div>
+          <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Live Virtual Niyaz &amp; Candle Wall</h2>
+          <p class="text-stone-300 mb-4">Light a golden candle or offer Indian Masala Tea for those unable to travel to Pole 313.</p>
+
+          <div class="glass-card rounded-xl p-6 mb-4" style="border-color: var(--emerald-500/20);">
+            <p class="text-amber-400 text-sm font-medium mb-2">Your Choice:</p>
+            <div class="space-y-2">
+              <label class="relative">
+                <input type="radio" name="niyaaz-type" value="candle" class="absolute opacity-0 pointer-events-none w-full h-full">
+                <div class="px-4 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="candle-flame" class="w-4 h-4 inline-block mr-2"></i>
+                  Light a Golden Candle
+                </div>
+              </label>
+              <label class="relative">
+                <input type="radio" name="niyaaz-type" value="tea" class="absolute opacity-0 pointer-events-none w-full h-full">
+                <div class="px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm">
+                  <i data-lucide="tea" class="w-4 h-4 inline-block mr-2"></i>
+                  Offer Indian Masala Tea
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="niyaaz-wall" class="space-y-3">
+            <!-- Generated cards appear here -->
+          </div>
+        </div>
+
+        <!-- Right: Stranger Dua Swap -->
+        <div>
+          <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Stranger Dua Swap</h2>
+          <p class="text-stone-300 mb-4">Share an anonymous prayer and click "Ameen — I Prayed for You" for others.</p>
+
+          <div class="glass-card rounded-xl p-6" style="border-color: var(--amber-500/20);">
+            <p class="text-amber-400 text-sm font-medium mb-2" id="dua-preview">"A sincere prayer for a fellow Momin..."</p>
+            <button id="ameen-btn" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm mt-4 hover:bg-amber-700 transition-colors">
+              <i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>
+              <span>Ameen — I Prayed for You</span>
+              <span id="ameen-counter" class="ml-2 text-amber-300">0</span>
+            </button>
+          </div>
+
+            <textarea id="dua-input" class="w-full px-4 py-3 rounded-xl border border-stone-500/50 bg-stone-900/30 text-stone-200 text-sm resize-none min-h-[120px]" placeholder="Share an anonymous prayer request..."></textarea>
+            <button id="post-dua-btn" class="mt-4 w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>
+              Post Anonymous Prayer
+            </button>
+
+            <div id="dua-history" class="mt-4 space-y-2 max-h-40 overflow-y-auto">
+              <!-- Prayer history appears here -->
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="footer-bottom">
-      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
-      Serving the Zawwar of Imam Hussain (A.S.)</p>
+  <!-- ============= RICH DARK FOOTER ============= -->
+  <footer bg-[#022C22] text-stone-300">
+    <div class="max-w-[1400px] mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📍 Iraq Location</h3>
+          <p class="text-stone-300/70">Pole 313, Najaf–Karbala Road, Iraq</p>
+          <p class="text-stone-300/70 mt-2">
+            <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">View on Google Maps</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🇮🇳 India Office</h3>
+          <p class="text-stone-300/70">Nanauta Sadat, Saharanpur, Uttar Pradesh, India</p>
+          <p class="text-stone-300/70 mt-2">Phone: <a href="tel:+919997738272" class="hover:text-amber-400 transition-colors">+91 9997738272</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🌐 Contact</h3>
+          <p class="text-stone-300/70">WhatsApp: <a href="https://wa.me/919997738272" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+91 9997738272</a> / <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+965 67684580</a></p>
+          <p class="text-stone-300/70 mt-2">Email: <a href="mailto:info@mokib313.com" class="hover:text-amber-400 transition-colors">info@mokib313.com</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📜 Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate</a></li>
+            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join</a></li>
+            <li><a href="shajra.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Shajra</a></li>
+            <li><a href="privacy-policy.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-amber-500/10 mt-8 pt-8 text-stone-300/50 text-sm">
+        <p>© 2021–2026 Mokib 313. All rights reserved. <br>Serving the Zawwar of Imam Hussain (A.S.)</p>
+      </div>
     </div>
   </footer>
 
+  <!-- ============= SCRIPTS ============= -->
+  <!-- Config (global scope, not module) -->
   <script>
-    // Initialize MOKIB_CONFIG if not already set
-    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
+    window.CONFIG = {
       ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
     };
+  </script>
+
+  <!-- Main App JS (inline, not module) -->
+  <script>
+    // ==========================================
+    // Core State & Configuration
+    // ==========================================
+    const CONFIG = window.CONFIG || {
+      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+
+    let htmlEl = document.documentElement;
+    let state = {
+      isLive: false,
+      prayerCity: 'Najaf',
+      duaSwapCount: 0,
+      candleCount: 0
+    };
+
+    // ==========================================
+    // 1. Language Switcher (EN/UR)
+    // ==========================================
+    function initLanguageSwitcher() {
+      const langToggle = document.getElementById('langToggle');
+      if (!langToggle) return;
+
+      // Initialize from localStorage
+      const savedLang = localStorage.getItem('mokib313-lang');
+      if (savedLang) {
+        htmlEl.setAttribute('data-lang', savedLang);
+        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
+      }
+
+      // Toggle handler
+      langToggle.addEventListener('click', () => {
+        const currentLang = htmlEl.getAttribute('data-lang');
+        const newLang = currentLang === 'en' ? 'ur' : 'en';
+
+        htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
+        localStorage.setItem('mokib313-lang', newLang);
+
+        // Swap text elements
+        swapLanguageElements(newLang);
+      });
+
+      // Initial swap
+      swapLanguageElements(htmlEl.getAttribute('data-lang') || 'en');
+    }
+
+    function swapLanguageElements(currentLang) {
+      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
+        if (currentLang === 'en') {
+          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+          if (el.hasAttribute('data-en')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        } else {
+          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+          if (el.hasAttribute('data-ur')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        }
+      });
+
+      // Update button text
+      const langText = document.getElementById('langText');
+      const langTextEn = document.getElementById('langTextEn');
+      if (langText && langTextEn) {
+        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+      }
+    }
+
+    // ==========================================
+    // 2. Live Arbaeen Countdown
+    // ==========================================
+    function initCountdown() {
+      const targetDate = new Date(CONFIG.ARBAEEN_TARGET_DATE);
+      const daysEl = document.getElementById('countdown-days');
+      const hoursEl = document.getElementById('countdown-hours');
+      const minutesEl = document.getElementById('countdown-minutes');
+      const secondsEl = document.getElementById('countdown-seconds');
+      const liveNow = document.getElementById('live-now');
+
+      if (!daysEl) return;
+
+      function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          // Switch to LIVE NOW
+          if (daysEl.parentElement) daysEl.parentElement.style.display = 'none';
+          if (hoursEl.parentElement) hoursEl.parentElement.style.display = 'none';
+          if (minutesEl.parentElement) minutesEl.parentElement.style.display = 'none';
+          if (secondsEl.parentElement) secondsEl.parentElement.style.display = 'none';
+          if (liveNow) liveNow.classList.remove('hidden');
+          state.isLive = true;
+          return;
+        }
+
+        // Calculate components
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        // Update DOM
+        if (daysEl) daysEl.textContent = padZero(days, 2);
+        if (hoursEl) hoursEl.textContent = padZero(hours, 2);
+        if (minutesEl) minutesEl.textContent = padZero(minutes, 2);
+        if (secondsEl) secondsEl.textContent = padZero(seconds, 2);
+
+        // Auto-switch to live within 24 hours
+        if (!state.isLive && diff < 24 * 60 * 60 * 1000) {
+          if (daysEl.parentElement) daysEl.parentElement.style.display = 'none';
+          if (liveNow) liveNow.classList.remove('hidden');
+          state.isLive = true;
+        }
+      }
+
+      function padZero(num, size) {
+        return String(num).padStart(size, '0');
+      }
+
+      // Initial update + interval
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    // ==========================================
+    // 3. Live Prayer Times (AlAdhan API)
+    // ==========================================
+    function initPrayerTimes() {
+      const cityButtons = document.querySelectorAll('#city-najaf, #city-karbala');
+      if (!cityButtons.length) return;
+
+      // Fetch prayer times from AlAdhan API
+      async function fetchPrayerTimes(city) {
+        try {
+          const response = await fetch(
+            `https://aladhan.com/v1/timingsByCity?city=${city}&country=Iraq&method=0&school=Ja'fari`,
+            { cache: 'force-cache' }
+          );
+
+          if (!response.ok) throw new Error('Network response was not ok');
+
+          const data = await response.json();
+          const timings = data.data.timings;
+          const hijri = data.data.date.hijri;
+
+          return {
+            fajr: timings.Fajr,
+            shuruq: timings.Sunrise,
+            dhuhr: timings.Dhuhr,
+            asr: timings.Asr,
+            maghrib: timings.Maghrib,
+            isha: timings.Isha,
+            hijriDate: `${hijri.englishDate || hijri.day} ${hijri.year}`
+          };
+        } catch (error) {
+          console.error('Prayer times error:', error);
+          return null;
+        }
+      }
+
+      // Display prayer times
+      function displayPrayerTimes(times, cityName) {
+        if (!times) {
+          // Show fallback times
+          const fallback = {
+            fajr: '05:15', shuruq: '06:45', dhuhr: '12:30', asr: '04:15', 
+            maghrib: '07:30', isha: '08:45', hijriDate: '18 Safar 1446'
+          };
+          times = fallback;
+        }
+
+        // Update DOM
+        if (document.getElementById('prayer-fajr-time')) {
+          document.getElementById('prayer-fajr-time').textContent = times.fajr;
+          document.getElementById('prayer-shuruq-time').textContent = times.shuruq;
+          document.getElementById('prayer-dhuhr-time').textContent = times.dhuhr;
+          document.getElementById('prayer-asr-time').textContent = times.asr;
+          document.getElementById('prayer-maghrib-time').textContent = times.maghrib;
+          document.getElementById('prayer-isha-time').textContent = times.isha;
+          document.getElementById('prayer-midnight-time').textContent = (parseInt(times.dhuhr.split(':')[0]) + 12) + ':00';
+          document.getElementById('prayer-hijri-date').textContent = times.hijriDate;
+        }
+      }
+
+      // City toggle handlers
+      cityButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          cityButtons.forEach(b => {
+            b.classList.remove('bg-amber-600/20', 'text-amber-300');
+            b.classList.add('bg-amber-600/10', 'text-amber-300');
+          });
+          btn.classList.remove('bg-amber-600/10', 'text-amber-300');
+          btn.classList.add('bg-amber-600/20', 'text-amber-300');
+
+          const city = btn.getAttribute('data-city');
+          state.prayerCity = city;
+          fetchPrayerTimes(city).then(times => displayPrayerTimes(times, city));
+        });
+      });
+
+      // Initial fetch for Najaf
+      fetchPrayerTimes('Najaf').then(times => displayPrayerTimes(times, 'Najaf'));
+    }
+
+    // ==========================================
+    // 3. Sensory Mode Toggle
+    // ==========================================
+    function initSensoryMode() {
+      const sensoryBtn = document.getElementById('sensoryBtn');
+      const htmlEl = document.documentElement;
+      let audioContext = null;
+
+      if (!sensoryBtn) return;
+
+      sensoryBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('sensory-mode');
+
+        if (htmlEl.classList.contains('sensory-mode')) {
+          startAmbientSound();
+        } else {
+          stopAmbientSound();
+        }
+      });
+    }
+
+    function startAmbientSound() {
+      try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = 44100 * 3;
+        const buffer = audioContext.createBuffer(1, bufferSize, 44100);
+        const output = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        const whiteNoise = audioContext.createBufferSource();
+        whiteNoise.buffer = buffer;
+
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 350;
+
+        whiteNoise.connect(filter);
+        filter.connect(audioContext.destination);
+        whiteNoise.start(0);
+
+        // Fade out over 8 seconds
+        const now = audioContext.currentTime;
+        filter.frequency.setValueAtTime(350, now);
+        filter.frequency.exponentialRampToValueAtTime(80, now + 8);
+
+        // Auto-stop after 12 seconds
+        setTimeout(() => {
+          if (audioContext) {
+            audioContext.suspend();
+            audioContext = null;
+          }
+        }, 12000);
+      } catch (e) {
+        console.error('Audio error:', e);
+      }
+    }
+
+    function stopAmbientSound() {
+      if (audioContext) {
+        audioContext.suspend().then(() => { audioContext = null; });
+      }
+    }
+
+    // ==========================================
+    // Initialize All
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSwitcher();
+      initCountdown();
+      initPrayerTimes();
+      initSensoryMode();
+
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>

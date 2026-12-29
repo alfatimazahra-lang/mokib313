@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mokib 313 - Donate & Digital Receipt</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body data-lang="en" dir="ltr">
+
+  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-emergent">M313</div>
+        <span class="logo-text">Mokib 313</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="donate.html" class="active">Donate</a></li>
+        <li><a href="join.html">Join / Karwan</a></li>
+        <li><a href="shajra.html">Shajra</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
+          | |
+        </button>
+
+        <!-- Sensory Mode Button -->
+        <button class="sensory-btn" aria-label="Toggle sensory mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-nav-link home">
+      <span>Home</span>
+    </a>
+    <a href="donate.html" class="mobile-nav-link donate">
+      <span>Donate</span>
+    </a>
+    <a href="join.html" class="mobile-nav-link services">
+      <span>Karwan</span>
+    </a>
+    <a href="shajra.html" class="mobile-nav-link contact">
+      <span>Shajra</span>
+    </a>
+  </nav>
+
+  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
+  <!-- English elements: data-en; Urdu elements: data-ur -->
+
+  <!-- ============= DONATION PAGE HERO ============= -->
+  <section class="donation-hero">
+    <div class="max-width">
+      <div class="hero-content">
+        <h1 data-en="Support Mokib 313" data-ur="موكب ٣١٣ کا soutenir کریں">
+          Support Mokib 313
+        </h1>
+        <p data-en="Your contribution helps us serve the pilgrims of Imam Hussain (AS) during Arbaeen. Provide water, tea, food, WiFi and assistance to Zawwar during Arbaeen."
+           data-ur="آپ کا Beitrag hamsafar nawahee Imam Hussain (AS) ke Arbaeen zabbeen par chaiye pani, chai, khana, WiFi aur zawwan ki madad.">
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= UPI CONTRIBUTION CARD ============= -->
+  <section class="upi-contribution">
+    <div class="max-width">
+      <div class="upi-card">
+        <!-- UPI ID Display -->
+        <div class="upi-id-display">
+          <span data-en="UPI ID:" data-ur="UPI ID:">UPI ID:</span>
+          <span id="upiId" data-en="7417382424-2@ybl" data-ur="7417382424-2@ybl">7417382424-2@ybl</span>
+          <button class="btn-emerald small" data-en="Copy UPI ID" data-ur="UPI ID copy karein">Copy UPI ID</button>
+        </div>
+
+        <!-- Amount Selector -->
+        <div class="amount-selector" data-en="Select Amount:" data-ur="Rashni select karein:">
+          <span data-en="Select Amount:" data-ur="Rashni select karein:">Select Amount:</span>
+          <div class="amount-buttons">
+            <button class="amount-btn" data-amount="500" data-en="₹500" data-ur="₹500">₹500</button>
+            <button class="amount-btn" data-amount="1100" data-en="₹1,100" data-ur="₹1,100">₹1,100</button>
+            <button class="amount-btn" data-amount="2500" data-en="₹2,500" data-ur="₹2,500">₹2,500</button>
+            <button class="amount-btn" data-amount="5000" data-en="₹5,000" data-ur="₹5,000">₹5,000</button>
+            <button class="amount-btn custom" data-en="Custom" data-ur="Custom">Custom</button>
+          </div>
+        </div>
+
+        <!-- Purpose Selector -->
+        <div class="purpose-selector" data-en="Select Purpose:" data-ur="Maqsad select karein:">
+          <span data-en="Select Purpose:" data-ur="Maqsad select karein:">Select Purpose:</span>
+          <div class="purpose-buttons">
+            <label><input type="radio" name="purpose" value="water" checked>
+              <span data-en="Drinking Water" data-ur="پینا پانی">Drinking Water</span></label>
+            <label><input type="radio" name="purpose" value="tea">
+              <span data-en="Indian Masala Tea" data-ur=" Masala Chai">Indian Masala Tea</span></label>
+            <label><input type="radio" name="purpose" value="food">
+              <span data-en="Food & Refreshments" data-ur="کھانا اور روشنی">Food & Refreshments</span></label>
+            <label><input type="radio" name="purpose" value="general">
+              <span data-en="General Arbaeen Khidmat" data-ur="عام اربئین خدمت">General Arbaeen Khidmat</span></label>
+          </div>
+        </div>
+
+        <!-- UPI QR Code Area -->
+        <div class="upi-qr-area">
+          <canvas id="upiQrCanvas" width="200" height="200" aria-label="UPI QR Code"></canvas>
+          <p data-en="Scan to pay via UPI" data-ur="UPI se pay karein">Scan to pay via UPI</p>
+        </div>
+
+        <!-- 1-Click Copy UPI ID -->
+        <button id="copyUpiBtn" class="btn-emerald" data-en="Copy UPI ID" data-ur="UPI ID copy karein">
+          <span data-en="Copied!" data-ur="copy ho gaya!" style="display:none;">Copied!</span>
+          Copy UPI ID
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= DONATION SUBMISSION FORM ============= -->
+  <section class="donation-form">
+    <div class="max-width">
+      <div class="form-card">
+        <h2 data-en="Donate Securely" data-ur="Safely donate"><!-- EN/UR swapped -->Donate Securely</h2>
+
+        <form id="donationForm">
+          <!-- Donor Name -->
+          <div class="form-row">
+            <input type="text" id="donorName" placeholder="Full Name*"
+              data-en="Full Name*" data-ur="Poora Naam*">
+          </div>
+
+          <!-- Mobile Number -->
+          <div class="form-row">
+            <input type="tel" id="mobileNumber" placeholder="+91 9997738272"
+              data-en="Mobile Number*" data-ur="Mobile Number*">
+          </div>
+
+          <!-- Email (Optional) -->
+          <div class="form-row">
+            <input type="email" id="email" placeholder="Email (Optional)"
+              data-en="Email (Optional)" data-ur="Email (Optional)">
+          </div>
+
+          <!-- Amount -->
+          <div class="form-row">
+            <input type="number" id="donationAmount" min="1" step="1"
+              placeholder="₹ 0" disabled>
+              <input type="hidden" id="selectedAmount" value="500">
+          </div>
+
+          <!-- UTR / Transaction ID -->
+          <div class="form-row">
+            <input type="text" id="transactionId" placeholder="UTR / Transaction ID"
+              data-en="UTR / Transaction ID*" data-ur="UTR / Transaction ID*">
+          </div>
+
+          <!-- Isal-e-Sawab (In Memory Of) -->
+          <div class="form-row">
+            <label>
+              <input type="checkbox" id="isalCheckbox">
+              <span data-en="Isal-e-Sawab (In Memory Of Marhoomeen)" data-ur="Isal-e-Sawab (Marhoomeen ki yaad mein)">Isal-e-Sawab (In Memory Of Marhoomeen)</span>
+            </label>
+            <input type="text" id="isalDedication" placeholder="Name of Marhoom (Optional)"
+              data-en="Name of Marhoom (Optional)" data-ur="Marhoom ka naam (Optional)">
+          </div>
+
+          <button type="submit" class="btn-emerald"
+            data-en="Submit Donation" data-ur="Donation submit karein">
+            <span data-en="Submit" data-ur="Submit">Submit</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= INSTANT DIGITAL RECEIPT ============= -->
+  <section class="instant-receipt" id="receiptSection" style="display: none;">
+    <div class="max-width">
+      <div class="receipt" id="receiptContainer">
+        <!-- Receipt will be generated here by app.js -->
+      </div>
+
+      <div class="receipt-actions">
+        <button class="btn-emerald" data-en="Download Receipt (PNG)" data-ur="Receipt download karein (PNG)">
+          <span data-en="Download" data-ur="Download">Download</span>
+        </button>
+        <button class="btn-gold" data-en="Share on WhatsApp" data-ur="WhatsApp par share karein">
+          <span data-en="Share" data-ur="Share">Share</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= DONOR SEARCH ============= -->
+  <section class="donor-search">
+    <div class="max-width">
+      <div class="search-card">
+        <h2 data-en="Check Donation Status" data-ur="Donation status check karein"><!-- EN/UR swapped -->Check Donation Status</h2>
+
+        <div class="search-form">
+          <input type="text" id="searchMobile" placeholder="Last 4 digits of Mobile*"
+            data-en="Last 4 digits of Mobile*" data-ur="Mobile ke last 4 digit*">
+          <input type="text" id="searchUtr" placeholder="UTR / Receipt ID (Optional)"
+            data-en="UTR / Receipt ID (Optional)" data-ur="UTR / Receipt ID (Optional)">
+          <button class="btn-emerald" data-en="Search Donation" data-ur="Donation search karein">
+            <span data-en="Search" data-ur="Search">Search</span>
+          </button>
+        </div>
+
+        <div id="searchResults" class="search-results">
+          <!-- Search results will appear here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="footer">
+    <div class="footer-grid max-width">
+      <div class="footer-col">
+        <h3>📍 Iraq Location</h3>
+        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
+        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>🇮🇳 India Office</h3>
+        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
+        Phone: +91 9997738272</p>
+      </div>
+      <div class="footer-col">
+        <h3>🌐 Contact</h3>
+        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
+        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>📜 Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Volunteer &amp; Karwan</a></li>
+          <li><a href="shajra.html">Family Tree</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
+      Serving the Zawwar of Imam Hussain (A.S.)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize MOKIB_CONFIG if not already set
+    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
+      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+  </script>
+</body>
+</html>

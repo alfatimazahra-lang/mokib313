@@ -12,7 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
   <style>
-    /* Custom CSS variables for luxury theme */
+    /* ==========================================
+       DARK LUXURY EMERALD THEME FORCE ENFORCEMENT
+       ========================================== */
     :root {
       --emerald-primary: #064E3B;
       --emerald-secondary: #053F33;
@@ -21,11 +23,22 @@
       --midnight-primary: #022C22;
       --parchment-primary: #FAF8F5;
       --onix: #1A1A2E;
+      --stone-100: #F9FAFB;
+      --stone-300: #E5E7EB;
+      --stone-900: #111827;
     }
     
-    /* Font families */
-    .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-urdu { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Jameel Noori Nastaleeq', Tahoma, sans-serif; }
+    /* Anti-aliasing and selection */
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Selection colors */
+    ::selection {
+      background: var(--emerald-500);
+      color: var(--emerald-950);
+    }
     
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
@@ -33,24 +46,27 @@
     }
   </style>
 </head>
-<body data-lang="en" dir="ltr">
+<!-- ==========================================
+   BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
+   ========================================== -->
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
 
   <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-500/20">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
     <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
           <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
         </div>
-        <span class="text-xl font-bold font-extrabold tracking-tight text-white">MOKIB 313</span>
+        <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
 
-      <!-- Navigation Links -->
-      <div class hidden md:block flex items-center gap-8">
+      <!-- Navigation Links (Desktop) -->
+      <div class hidden md:block flex items-center gap-8>
         <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
-        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate</a>
-        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join</a>
+        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate & Receipt</a>
+        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join / Karwan</a>
         <a href="shajra.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Shajra</a>
       </div>
 
@@ -65,7 +81,7 @@
         </button>
 
         <!-- Floating "Pole 313 Ambiance" Toggle -->
-        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colars"
+        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colors"
           aria-label="Toggle sensory mode">
           <i data-lucide="sparkles" class="w-4 h-4 inline-block"></i>
           ✨
@@ -75,22 +91,22 @@
   </nav>
 
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-500/10">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
     <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
       <a href="index.html" class="relative group">
-        <i data-lucide="home" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
         <span class="absolute -bottom-1 text-xs font-medium">Home</span>
       </a>
       <a href="donate.html" class="relative group">
-        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
         <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
       </a>
       <a href="join.html" class="relative group">
-        <i data-lucide="users" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
         <span class="absolute -bottom-1 text-xs font-medium">Join</span>
       </a>
       <a href="shajra.html" class="relative group">
-        <i data-lucide="grid" class="w-5 h-5 text-stone-400 group-hover:text-amber-400 transition-colors"></i>
+        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
         <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
       </a>
     </div>
@@ -100,8 +116,8 @@
   <!-- All text elements have data-en and data-ur attributes -->
   <!-- English by default, Urdu shown when dir="rtl" on html element -->
 
-  <!-- ============= HERO SECTION & LIVE ARBAEEN COUNTDOWN ============= -->
-  <section bg-gradient-to-br from-emerald-900 via-midnight-primary to-emerald-950 min-h-[600px] relative overflow-hidden">
+  <!-- ============= HERO SECTION & WORKING LIVE ARBAEEN COUNTDOWN ============= -->
+  <section class="bg-gradient-to-br from-emerald-950 via-midnight-primary to-emerald-950 min-h-[600px] relative overflow-hidden md:pt-24">
     <!-- Islamic Geometric SVG Pattern Background -->
     <div class="absolute inset-0 overflow-hidden">
       <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5" viewBox="0 0 100 100">
@@ -114,8 +130,8 @@
         <!-- Hero Content -->
         <div>
           <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Serving the Zawwar of Imam Hussain (A.S.)</p>
-          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold font-extrabold tracking-tight text-white/90">
-            <span data-en="Serving the Zawwar of Imam Hussain (A.S.) at Pole 313" data-ur="پول ٣١٣ پر زائرینِ امام حسین علیہ السلام کی خدمت">
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold font-extrabold tracking-tight text-amber-400">
+            <span data-en="Serving the Zawwar of Imam Hussain (A.S.) at Pole 313" data-ur="پول ٣١٣ پر زائرینِ امام حسین علیہ السلام کی servent">
               Serving the Zawwar of Imam Hussain (A.S.) at Pole 313
             </span>
           </h1>
@@ -127,41 +143,41 @@
 
         <!-- Countdown Cards -->
         <div>
-          <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Live Countdown</p>
+          <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Live Countdown to Arbaeen 1449 AH</p>
           <div class="space-y-3">
-            <div class="glass-card p-4 rounded-xl text-center">
+            <div class="glass-card p-4 rounded-2xl shadow-xl text-center">
               <p class="text-amber-400 text-sm mb-2">Days</p>
-              <p id="countdown-days" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+              <p id="countdown-days" class="text-3xl md:text-5xl font-extrabold text-amber-400">00</p>
             </div>
-            <div class="glass-card p-4 rounded-xl text-center">
+            <div class="glass-card p-4 rounded-2xl shadow-xl text-center">
               <p class="text-amber-400 text-sm mb-2">Hours</p>
-              <p id="countdown-hours" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+              <p id="countdown-hours" class="text-3xl md:text-5xl font-extrabold text-amber-400">00</p>
             </div>
-            <div class="glass-card p-4 rounded-xl text-center">
+            <div class="glass-card p-4 rounded-2xl shadow-xl text-center">
               <p class="text-amber-400 text-sm mb-2">Minutes</p>
-              <p id="countdown-minutes" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+              <p id="countdown-minutes" class="text-3xl md:text-5xl font-extrabold text-amber-400">00</p>
             </div>
-            <div class="glass-card p-4 rounded-xl text-center">
+            <div class="glass-card p-4 rounded-2xl shadow-xl text-center">
               <p class="text-amber-400 text-sm mb-2">Seconds</p>
-              <p id="countdown-seconds" class="text-3xl md:text-4xl font-bold font-extrabold text-white">00</p>
+              <p id="countdown-seconds" class="text-3xl md:text-5xl font-extrabold text-amber-400">00</p>
             </div>
           </div>
 
-          <!-- Live Now Indicator -->
+          <!-- Live Now Indicator (hidden initially) -->
           <p id="live-now" class="mt-4 text-amber-500 text-sm font-medium hidden">🔴 LIVE NOW: Serving Zawwar at Pole 313</p>
         </div>
       </div>
     </div>
 
     <!-- CTA Pills -->
-    <div class="mt-8 pt-8 border-t border-amber-500/20">
+    <div class="mt-8 pt-8 border-t border-amber-400/25">
       <div class="grid grid-cols-2 gap-4 max-w-[1400px] mx-auto">
-        <a href="donate.html" class="group px-6 py-3 rounded-xl bg-amber-600/10 hover:bg-amber-600/20 border border-amber-500/20 text-amber-300 font-medium transition-all flex items-center gap-2">
-          <i data-lucide="heart" class="w-4 h-4"></i>
+        <a href="donate.html" class="group px-6 py-3 rounded-xl bg-amber-600/10 hover:bg-amber-600/20 border border-amber-400/25 text-amber-300 font-medium transition-all flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5"></i>
           <span>Support Arbaeen</span>
         </a>
-        <a href="join.html" class="group px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-500/20 text-amber-300 font-medium transition-all flex items-center gap-2">
-          <i data-lucide="users" class="w-4 h-4"></i>
+        <a href="join.html" class="group px-6 py-3 rounded-xl bg-amber-600/10 hover:bg-amber-600/20 border border-amber-400/25 text-amber-300 font-medium transition-all flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5"></i>
           <span>Become a Volunteer</span>
         </a>
       </div>
@@ -169,46 +185,46 @@
   </section>
 
   <!-- ============= IMPACT STATS BAR ============= -->
-  <section mt-12 relative overflow-hidden">
+  <section mt-12 relative">
     <div class="max-w-[1400px] mx-auto px-6 pb-12">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+        <div class="glass-card p-6 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">16+</p>
-          <p id="stat-volunteers" class="text-3xl md:text-4xl font-bold font-extrabold text-white">Volunteers</p>
+          <p id="stat-volunteers" class="text-3xl md:text-4xl font-bold font-extrabold text-amber-400">Volunteers</p>
         </div>
-        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+        <div class="glass-card p-6 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">166+</p>
-          <p id="stat-donations" class="text-3xl md:text-4xl font-bold font-extrabold text-white">Donations</p>
+          <p id="stat-donations" class="text-3xl md:text-4xl font-bold font-extrabold text-amber-400">Donations</p>
         </div>
-        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+        <div class="glass-card p-6 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">Pole 313</p>
-          <p class="text-2xl md:text-3xl font-bold text-white">Service Location</p>
+          <p class="text-2xl md:text-3xl font-bold text-amber-400">Service Location</p>
         </div>
-        <div class="glass-card p-6 rounded-2xl text-center border border-amber-500/10">
+        <div class="glass-card p-6 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">2021</p>
-          <p class="text-xl md:text-lg font-semibold text-white">Est.</p>
+          <p class="text-xl md:text-lg font-semibold text-amber-400">Est.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============= LIVE PRAYER TIMES ============= -->
-  <section mt-12 bg-white/50 backdrop-blur-md rounded-2xl p-6 relative">
+  <section mt-12 bg-emerald-950/80 backdrop-blur-md rounded-2xl p-6 relative">
     <div class="max-w-[1400px] mx-auto px-6">
       <div class="flex flex-col sm:flex-row justify-between items-start sm-items-center gap-4 mb-6">
         <div>
           <p class="text-amber-400 text-sm font-medium mb-2 uppercase tracking-wider">Live Prayer Times (Fiqh-e-Jafaria)</p>
-          <h2 class="text-2xl font-bold text-white">Daily Prayer Times</h2>
+          <h2 class="text-2xl font-bold text-amber-400">Daily Prayer Times</h2>
         </div>
 
         <!-- City Toggle -->
         <div class="flex items-center gap-2">
-          <button id="city-najaf" class="px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/30">
-            <i data-lucide="map-pin" class="w-4 h-4 inline-block mr-1"></i>
+          <button id="city-najaf" data-city="Najaf" class="px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            <i data-lucide="map-pin" class="w-5 h-5 inline-block mr-1"></i>
             Najaf-e-Ashraf
           </button>
-          <button id="city-karbala" class="px-4 py-2 rounded-lg bg-amber-600/10 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all">
-            <i data-lucide="map-pin" class="w-4 h-4 inline-block mr-1"></i>
+          <button id="city-karbala" data-city="Karbala" class="px-4 py-2 rounded-lg bg-amber-600/10 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-all">
+            <i data-lucide="map-pin" class="w-5 h-5 inline-block mr-1"></i>
             Karbala-e-Mualla
           </button>
         </div>
@@ -217,51 +233,51 @@
       <!-- Prayer Times Grid -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <!-- Fajr -->
-        <div id="prayer-fajr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-fajr" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Fajr</p>
-          <p id="prayer-fajr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Pre-Dawn</p>
+          <p id="prayer-fajr-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Pre-Dawn</p>
         </div>
         <!-- Sunrise -->
-        <div id="prayer-shuruq" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-shuruq" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Sunrise</p>
-          <p id="prayer-shuruq-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Start of Day</p>
+          <p id="prayer-shuruq-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Start of Day</p>
         </div>
         <!-- Dhuhr -->
-        <div id="prayer-dhuhr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-dhuhr" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Dhuhr</p>
-          <p id="prayer-dhuhr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Midday</p>
+          <p id="prayer-dhuhr-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Midday</p>
         </div>
         <!-- Asr -->
-        <div id="prayer-asr" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-asr" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Asr</p>
-          <p id="prayer-asr-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Afternoon</p>
+          <p id="prayer-asr-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Afternoon</p>
         </div>
         <!-- Maghrib -->
-        <div id="prayer-maghrib" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-maghrib" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Maghrib</p>
-          <p id="prayer-maghrib-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">After Sunset</p>
+          <p id="prayer-maghrib-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">After Sunset</p>
         </div>
         <!-- Isha -->
-        <div id="prayer-isha" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-isha" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Isha</p>
-          <p id="prayer-isha-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Night</p>
+          <p id="prayer-isha-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Night</p>
         </div>
         <!-- Midnight -->
-        <div id="prayer-midnight" class="glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-midnight" class="glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Midnight</p>
-          <p id="prayer-midnight-time" class="text-3xl md:text-4xl font-bold font-extrabold text-white">--:--</p>
-          <p class="text-stone-400 text-sm">Last Third of Night</p>
+          <p id="prayer-midnight-time" class="text-2xl font-bold text-amber-400">--:--</p>
+          <p class="text-stone-300 text-sm">Last Third of Night</p>
         </div>
         <!-- Hijri Date -->
-        <div id="prayer-hijri" class="col-span-2 glass-card p-4 rounded-xl text-center border border-amber-500/10">
+        <div id="prayer-hijri" class="col-span-2 glass-card p-4 rounded-2xl shadow-xl text-center border border-amber-400/25">
           <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Hijri Date</p>
-          <p id="prayer-hijri-date" class="text-xl font-medium text-white">-- / -- / --</p>
+          <p id="prayer-hijri-date" class="text-xl font-medium text-amber-400">-- / -- / --</p>
         </div>
       </div>
     </div>
@@ -276,36 +292,36 @@
         <div class="space-y-4">
           <!-- Route Steps -->
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-amber-600/20 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-6 h-6 text-amber-400"></i>
+            <div class="w-10 h-10 rounded-xl bg-emerald-950/80 border border-amber-400/25 rounded-full flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
             </div>
             <div>
-              <p class="text-white font-medium">Bab-ul-Qibla <span class="text-stone-400">(Najaf)</span></p>
+              <p class="text-amber-300 font-medium">Bab-ul-Qibla <span class="text-stone-400">(Najaf)</span></p>
               <p class="text-stone-400 text-xs">Starting point</p>
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+            <div class="w-8 h-8 rounded-xl bg-emerald-950/80 border border-amber-400/25 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
             </div>
             <div>
-              <p class="text-white font-medium">Milestone 17</p>
+              <p class="text-amber-300 font-medium">Milestone 17</p>
               <p class="text-stone-400 text-xs">Halfway mark</p>
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold">313</div>
+            <div class="w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold">313</div>
             <div>
-              <p class="text-white font-medium">Pole 313 <span class="text-stone-400">(Mokib 313)</span></p>
+              <p class="text-amber-300 font-medium">Pole 313 <span class="text-stone-400">(Mokib 313)</span></p>
               <p class="text-stone-400 text-xs">Our service location</p>
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+            <div class="w-8 h-8 rounded-xl bg-emerald-950/80 border border-amber-400/25 flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
             </div>
             <div>
-              <p class="text-white font-medium">Bayn al-Haramayn <span class="text-stone-400">(Karbala)</span></p>
+              <p class="text-amber-300 font-medium">Bayn al-Haramayn <span class="text-stone-400">(Karbala)</span></p>
               <p class="text-stone-400 text-xs">Final destination</p>
             </div>
           </div>
@@ -315,54 +331,54 @@
       <!-- Services Bento Grid -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-6">
         <!-- Drinking Water -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 mx-auto mb-4 flex items-center justify-center">
-            <i data-lucide="tint" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-emerald-600/20 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="tint" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Drinking Water</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Sealed drinking-water cups distributed throughout the service period</p>
         </div>
 
         <!-- Indian Masala Tea -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="tea" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="tea" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Indian Masala Tea</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Hot Indian masala tea served with warmth and hospitality</p>
         </div>
 
         <!-- Juice & Cold Refreshments -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="droplet" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="droplet" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Juice &amp; Cold Refreshments</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Refreshing drinks and cold refreshments during the journey</p>
         </div>
 
         <!-- Snacks & Light Food -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="sparkles" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Snacks &amp; Light Food</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Fresh fries, snacks and light food prepared and served by volunteers</p>
         </div>
 
         <!-- Fresh Fruits -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="fruit" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="fruit" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Fresh Fruits</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Fresh fruit distributed to provide nourishment and refreshment</p>
         </div>
 
         <!-- WiFi & Mobile Charging -->
-        <div class="glass-card rounded-xl p-6 text-center border border-amber-500/10 hover:shadow-lg hover:transition-shadow">
-          <div class="w-16 h-16 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="wifi" class="w-8 h-8 text-amber-400"></i>
+        <div class="glass-card rounded-2xl shadow-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
+            <i data-lucide="wifi" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">WiFi &amp; Mobile Charging</h3>
           <p class="text-stone-300 text-sm leading-relaxed">Connectivity and mobile charging facilities help pilgrims stay connected</p>
@@ -372,7 +388,7 @@
   </section>
 
   <!-- ============= SIDE-BY-SIDE INTERACTIVE CARDS ============= -->
-  <section mt-12 bg-gray-900/50 rounded-2xl p-6 relative">
+  <section mt-12 relative">
     <div class="max-w-[1400px] mx-auto px-6">
       <div class="grid lg:grid-cols-2 gap-8">
         <!-- Left: Virtual Niyaz Card -->
@@ -392,7 +408,7 @@
               </label>
               <label class="relative">
                 <input type="radio" name="niyaaz-type" value="tea" class="absolute opacity-0 pointer-events-none w-full h-full">
-                <div class="px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm">
+                <div class="px-4 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
                   <i data-lucide="tea" class="w-4 h-4 inline-block mr-2"></i>
                   Offer Indian Masala Tea
                 </div>
@@ -412,14 +428,14 @@
 
           <div class="glass-card rounded-xl p-6" style="border-color: var(--amber-500/20);">
             <p class="text-amber-400 text-sm font-medium mb-2" id="dua-preview">"A sincere prayer for a fellow Momin..."</p>
-            <button id="ameen-btn" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm mt-4 hover:bg-amber-700 transition-colors">
+            <button id="ameen-btn" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>
               <span>Ameen — I Prayed for You</span>
               <span id="ameen-counter" class="ml-2 text-amber-300">0</span>
             </button>
           </div>
 
-            <textarea id="dua-input" class="w-full px-4 py-3 rounded-xl border border-stone-500/50 bg-stone-900/30 text-stone-200 text-sm resize-none min-h-[120px]" placeholder="Share an anonymous prayer request..."></textarea>
+            <textarea id="dua-input" class="w-full px-4 py-3 rounded-xl border border-amber-400/30 text-white placeholder-stone-400 rounded-xl px-4 py-3 resize-none min-h-[120px]" placeholder="Share an anonymous prayer request..."></textarea>
             <button id="post-dua-btn" class="mt-4 w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>
               Post Anonymous Prayer
@@ -435,8 +451,8 @@
   </section>
 
   <!-- ============= RICH DARK FOOTER ============= -->
-  <footer bg-[#022C22] text-stone-300">
-    <div class="max-w-[1400px] mx-auto px-6 py-12">
+  <footer class="bg-[#022C22] text-stone-300 py-12">
+    <div class="max-w-[1400px] mx-auto px-6">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
         <div>
           <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📍 Iraq Location</h3>
@@ -459,15 +475,15 @@
           <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📜 Quick Links</h3>
           <ul class="space-y-2">
             <li><a href="index.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Home</a></li>
-            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate</a></li>
-            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join</a></li>
+            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate & Receipt</a></li>
+            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join / Karwan</a></li>
             <li><a href="shajra.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Shajra</a></li>
             <li><a href="privacy-policy.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-amber-500/10 mt-8 pt-8 text-stone-300/50 text-sm">
+      <div class="border-t border-amber-400/25 mt-8 pt-8 text-stone-300/50 text-sm">
         <p>© 2021–2026 Mokib 313. All rights reserved. <br>Serving the Zawwar of Imam Hussain (A.S.)</p>
       </div>
     </div>
@@ -477,7 +493,7 @@
   <!-- Config (global scope, not module) -->
   <script>
     window.CONFIG = {
-      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      ARBAEEN_TARGET_DATE: '2027-07-24T18:00:00+03:00',  // 20 Safar 1449 AH
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
@@ -490,7 +506,7 @@
     // Core State & Configuration
     // ==========================================
     const CONFIG = window.CONFIG || {
-      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      ARBAEEN_TARGET_DATE: '2027-07-24T18:00:00+03:00',
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
@@ -568,7 +584,7 @@
     }
 
     // ==========================================
-    // 2. Live Arbaeen Countdown
+    // 2. Live Arbaeen Countdown (ACTIVE COUNTDOWN TO 2027)
     // ==========================================
     function initCountdown() {
       const targetDate = new Date(CONFIG.ARBAEEN_TARGET_DATE);
@@ -601,7 +617,7 @@
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-        // Update DOM
+        // Update DOM with large bold text
         if (daysEl) daysEl.textContent = padZero(days, 2);
         if (hoursEl) hoursEl.textContent = padZero(hours, 2);
         if (minutesEl) minutesEl.textContent = padZero(minutes, 2);
@@ -619,13 +635,13 @@
         return String(num).padStart(size, '0');
       }
 
-      // Initial update + interval
+      // Initial update + interval (1 second)
       updateCountdown();
       setInterval(updateCountdown, 1000);
     }
 
     // ==========================================
-    // 3. Live Prayer Times (AlAdhan API)
+    // 3. Live Prayer Times (Fiqh-e-Jafaria) with Fallback
     // ==========================================
     function initPrayerTimes() {
       const cityButtons = document.querySelectorAll('#city-najaf, #city-karbala');
@@ -656,22 +672,17 @@
           };
         } catch (error) {
           console.error('Prayer times error:', error);
-          return null;
+          // Return fallback times so prayer cards are NEVER empty
+          return {
+            fajr: '05:15', shuruq: '06:45', dhuhr: '12:30', asr: '04:15', 
+            maghrib: '07:30', isha: '08:45', hijriDate: '18 Safar 1447'
+          };
         }
       }
 
       // Display prayer times
       function displayPrayerTimes(times, cityName) {
-        if (!times) {
-          // Show fallback times
-          const fallback = {
-            fajr: '05:15', shuruq: '06:45', dhuhr: '12:30', asr: '04:15', 
-            maghrib: '07:30', isha: '08:45', hijriDate: '18 Safar 1446'
-          };
-          times = fallback;
-        }
-
-        // Update DOM
+        // Update DOM with bold readable numbers
         if (document.getElementById('prayer-fajr-time')) {
           document.getElementById('prayer-fajr-time').textContent = times.fajr;
           document.getElementById('prayer-shuruq-time').textContent = times.shuruq;
@@ -679,7 +690,9 @@
           document.getElementById('prayer-asr-time').textContent = times.asr;
           document.getElementById('prayer-maghrib-time').textContent = times.maghrib;
           document.getElementById('prayer-isha-time').textContent = times.isha;
-          document.getElementById('prayer-midnight-time').textContent = (parseInt(times.dhuhr.split(':')[0]) + 12) + ':00';
+          // Midnight approx = Dhuhr + 12 hours
+          const dhuhrHour = parseInt(times.dhuhr.split(':')[0]);
+          document.getElementById('prayer-midnight-time').textContent = (dhuhrHour + 12 > 23 ? dhuhrHour + 12 - 24 : dhuhrHour + 12) + ':00';
           document.getElementById('prayer-hijri-date').textContent = times.hijriDate;
         }
       }

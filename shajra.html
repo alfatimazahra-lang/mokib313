@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Shajra-e-Nasab & Genealogy</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
@@ -82,6 +83,28 @@
       --tb-text: var(--amber-400);
       --tb-border: var(--amber-400/25);
     }
+
+    .tab-pane.hidden {
+      display: none !important;
+    }
+
+    .verification-progress-step {
+      border-color: rgba(251, 191, 36, 0.16);
+      background: rgba(2, 44, 34, 0.55);
+      opacity: 0.65;
+    }
+
+    .verification-progress-step[data-state="active"] {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(217, 119, 6, 0.18);
+      opacity: 1;
+    }
+
+    .verification-progress-step[data-state="done"] {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(6, 78, 59, 0.85);
+      opacity: 1;
+    }
   </style>
 </head>
 <!-- ==========================================
@@ -95,7 +118,7 @@
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
-          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+          <i data-lucide="mosque" class="w-5 h-5 text-amber-500"></i>
         </div>
         <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
@@ -157,13 +180,13 @@
       <div class="grid grid-cols-3 mb-8">
         <button id="tab-search" data-tab="search" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25 active">
           <i data-lucide="search" class="w-4 h-4 mr-2"></i>
-          <span>Search & Explore</button>
+          <span>Search &amp; Explore</span></button>
         <button id="tab-time-travel" data-tab="time-travel" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
           <i data-lucide="clock" class="w-4 h-4 mr-2"></i>
-          <span>Spirit of Ancestors</button>
+          <span>Spirit of Ancestors</span></button>
         <button id="tab-verify" data-tab="verify" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
           <i data-lucide="edit" class="w-4 h-4 mr-2"></i>
-          <span>Family Verification</button>
+          <span>Family Verification</span></button>
         </div>
 
         <!-- ============= TAB 1: SEARCH & EXPLORE SHAJRA-E-NASAB ============= -->
@@ -195,7 +218,7 @@
         </div>
 
         <!-- ============= TAB 2: SPIRIT OF ANCESTORS TIME-TRAVEL CARD ============= -->
-        <div id="tab2" class="tab-pane">
+        <div id="tab2" class="tab-pane hidden">
           <div class="time-travel-card">
             <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Spirit of Ancestors: Time-Travel Heritage Card</h2>
 
@@ -216,13 +239,35 @@
         </div>
 
         <!-- ============= TAB 3: 5-STEP FAMILY CHAIN VERIFICATION ============= -->
-        <div id="tab3" class="tab-pane">
+        <div id="tab3" class="tab-pane hidden">
           <div class="family-verification">
             <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">5-Step Family Chain Verification</h2>
 
             <p class="text-stone-300/70 mb-4">Connect your family to an existing ancestor in the Nanauta Sadat family tree. Enter each generation exactly as recorded. New people will be added automatically and marked for review.</p>
 
-            <form id="familyVerificationForm">
+            <form id="familyVerificationForm" novalidate>
+              <div id="verificationProgress" class="grid grid-cols-5 gap-2 mb-6" aria-label="Family verification progress">
+                <div class="verification-progress-step rounded-xl border px-2 py-3 text-center transition-all" data-step="1">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-amber-300 text-xs font-bold">1</span>
+                  <p class="text-xs text-stone-300/80 mt-2 leading-tight">Great-Grandfather</p>
+                </div>
+                <div class="verification-progress-step rounded-xl border px-2 py-3 text-center transition-all" data-step="2">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-amber-300 text-xs font-bold">2</span>
+                  <p class="text-xs text-stone-300/80 mt-2 leading-tight">Grandfather</p>
+                </div>
+                <div class="verification-progress-step rounded-xl border px-2 py-3 text-center transition-all" data-step="3">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-amber-300 text-xs font-bold">3</span>
+                  <p class="text-xs text-stone-300/80 mt-2 leading-tight">Father</p>
+                </div>
+                <div class="verification-progress-step rounded-xl border px-2 py-3 text-center transition-all" data-step="4">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-amber-300 text-xs font-bold">4</span>
+                  <p class="text-xs text-stone-300/80 mt-2 leading-tight">Person</p>
+                </div>
+                <div class="verification-progress-step rounded-xl border px-2 py-3 text-center transition-all" data-step="5">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-900 text-amber-300 text-xs font-bold">5</span>
+                  <p class="text-xs text-stone-300/80 mt-2 leading-tight">Evidence</p>
+                </div>
+              </div>
               <!-- Step 1: Great-Grandfather -->
               <div class="verification-step" id="step1">
                 <h3 class="text-amber-400 text-sm font-medium mb-3">Step 1: Great-Grandfather</h3>
@@ -310,6 +355,13 @@
                     </div>
                   </div>
                 </div>
+                <button type="button" class="btn-emerald w-full mt-4" id="nextStep4"
+                  data-en="Next: Evidence & Contact" data-ur="Agla: Saboot aur Rabta">Next: Evidence &amp; Contact</button>
+              </div>
+
+              <!-- Step 5: Evidence and Contact -->
+              <div class="verification-step" id="step5" style="display: none;">
+                <h3 class="text-amber-400 text-sm font-medium mb-3">Step 5: Evidence &amp; Contact</h3>
                 <div class="grid grid-cols-2 gap-4">
                   <div>
                     <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Evidence Type*</label>
@@ -344,11 +396,26 @@
               <!-- WhatsApp Support -->
               <div class="wa-support mt-4">
                 <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="btn-gold w-full px-4 py-3 rounded-lg text-amber-300 font-medium text-sm hover:bg-amber-600/30 transition-colors">
-                  <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
+                  <i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>
                   WhatsApp Support: +965 67684580
                 </a>
               </div>
             </form>
+
+            <div id="verificationResult" style="display: none;" role="status" aria-live="polite"
+              class="glass-card rounded-2xl p-6 border border-emerald-400/30 mt-6">
+              <h3 class="text-amber-400 font-medium mb-2">Verification application saved</h3>
+              <p id="verificationSummary" class="text-stone-300 text-sm leading-relaxed"></p>
+              <p class="text-stone-300/70 text-xs mt-3">Reference: <strong id="verificationRef" class="text-amber-300"></strong></p>
+              <a id="verificationWhatsappLink" href="#" target="_blank" rel="noopener"
+                class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-600 text-amber-100 text-sm font-medium hover:bg-amber-700 transition-colors">
+                Send details on WhatsApp
+              </a>
+              <button type="button" id="newVerificationBtn"
+                class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-colors">
+                Start another verification
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -396,107 +463,927 @@
 
   <!-- ============= SCRIPTS ============= -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+(function () {
+  'use strict';
 
-    // ==========================================
-    // 1. Language Switcher (EN/UR)
-    // ==========================================
-    function initLanguageSwitcher() {
-      const langToggle = document.getElementById('langToggle');
-      if (!langToggle) return;
+  // 29 generations of the Nanauta Sadat Al-Termizi sample chain
+  // (Hazrat Imam Hussain (A.S.) -> Makhdoom Pir Syed Mustafa Tirmizi).
+  const LINEAGE = [
+  {
+    "generation": 1,
+    "code": "NSP-000257",
+    "nameEn": "Hazrat Imam Hussain",
+    "nameUr": "﵇ حضرت امام حسین",
+    "fatherName": "Hazrat Imam Ali",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 2,
+    "code": "NSP-000258",
+    "nameEn": "Hazrat Imam Zainul Abidin",
+    "nameUr": "﵇ حضرت امام زین العابدین",
+    "fatherName": "Hazrat Imam Husain",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 3,
+    "code": "NSP-000259",
+    "nameEn": "Imamzada Syed Hussain Asghar Muhaddith",
+    "nameUr": "امامزادہ سید حسین اصغر محدث",
+    "fatherName": "Hazrat Imam Zainul Abidin",
+    "birthYear": "100",
+    "verification": "Verified"
+  },
+  {
+    "generation": 4,
+    "code": "NSP-000260",
+    "nameEn": "Syed Ali Sajjad Dastgeer",
+    "nameUr": "سید علی سجاد دستگیر",
+    "fatherName": "Hazrat Hussain Al Asghar Muhaddis",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 5,
+    "code": "NSP-000261",
+    "nameEn": "Syed Moosa Hamsa Jafar",
+    "nameUr": "سید موسیٰ حمزہ جعفر",
+    "fatherName": "Syed Ali (Sajjad Dastgeer) Al Hussaini",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 6,
+    "code": "NSP-000262",
+    "nameEn": "Syed Hasan Hams Al Maroof Shah Nasir Hussaini",
+    "nameUr": "سید حسن ہمس المعروف شاہ ناصر حسینی",
+    "fatherName": "Syed Moosa Hamsa Jafar",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 7,
+    "code": "NSP-000263",
+    "nameEn": "Syed Muhammad Madni Al Hussaini",
+    "nameUr": "سید محمد مدنی الحسینی",
+    "fatherName": "Syed Hasan Hams Al Maroof Shah Nasir Hussaini",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 8,
+    "code": "NSP-000264",
+    "nameEn": "Syed Hasan Sani Hussaini Al-Tirmizi",
+    "nameUr": "سید حسن ثانی حسینی الترمذی",
+    "fatherName": "Syed Muhammad Madni Al Hussaini",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 9,
+    "code": "NSP-000265",
+    "nameEn": "Syed Hussain Shah Kaaki Hussaini Al-Tirmizi (Shah Rahbar)",
+    "nameUr": "سید حسین شاہ کاکی حسینی الترمذی (شاہ رہبر)",
+    "fatherName": "Syed Hasan Sani Hussaini Al-Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 10,
+    "code": "NSP-000266",
+    "nameEn": "Makhdum Pir Syed Ahmed Hussaini Al-Tirmizi (Tokhta)",
+    "nameUr": "مخدوم پیر سید احمد حسینی الترمذی (توختہ)",
+    "fatherName": "Syed Hussain Shah Kaaki Hussaini Al-Tirmizi (Shah Rahbar)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 11,
+    "code": "NSP-000267",
+    "nameEn": "Syed Muhammad Tokhta Hussaini Al-Tirmizi",
+    "nameUr": "سید محمد توختہ حسینی الترمذی",
+    "fatherName": "Makhdum Pir Syed Ahmed Hussaini Al-Tirmizi (Tokhta)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 12,
+    "code": "NSP-000268",
+    "nameEn": "Syed Umar Al-A'la (Nazim-e-Samarkand)",
+    "nameUr": "سید عمر الاعلیٰ ناظم سمرقند",
+    "fatherName": "Syed Muhammad Tokhta Hussaini Al-Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 13,
+    "code": "NSP-000269",
+    "nameEn": "Syed Abu Bakar (Abu Ali)",
+    "nameUr": "سید ابو بکر المعروف سید ابو علی",
+    "fatherName": "Syed Umar Al Aala Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 14,
+    "code": "NSP-000270",
+    "nameEn": "Ameer Ul Umra Syed Hamza",
+    "nameUr": "امیرالامرا سید حمزہ",
+    "fatherName": "Syed Abu Bakar (Abu Ali Hussaini Al-Tirmizi)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 15,
+    "code": "NSP-000271",
+    "nameEn": "Ameer Ul Umra Syed Ahmed Zahid Tirmizi, Siyanvi, Jad, Sadat Hussani Al-Tirmizi Hind O Pakistan",
+    "nameUr": "امیر الامراء سید احمد زاہد ترمذی، سیانوی، جد، سادات حسینی الترمذی ہند و پاکستان",
+    "fatherName": "Ameer Ul Umra Syed Hamza Hussaini Al-Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 16,
+    "code": "NSP-000272",
+    "nameEn": "Syed Zaid Tirmizi Shaheed (Shah Zaid Salar E Lashkar)",
+    "nameUr": "سید زید ترمذی شہید (شاہ زید سالار لشکر)",
+    "fatherName": "Ameer Ul Umra Syed Ahmed Zahid Tirmizi, Siyanvi, Jad, Sadat Hussani Al-Tirmizi Hind O Pakistan",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 17,
+    "code": "NSP-000273",
+    "nameEn": "Ameer Syed Shah Solaiman Tirmizi (Koffar Shikan)",
+    "nameUr": "امیر سید شاہ سلیمان ترمذی (کفار شکن)",
+    "fatherName": "Syed Zaid Tirmizi Shaheed (Shah Zaid Salar E Lashkar)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 18,
+    "code": "NSP-000274",
+    "nameEn": "Syed Hasan Hussaini Al-Tirmizi (Kohkan)",
+    "nameUr": "سید حسن حسینی الترمذی (کوہکن)",
+    "fatherName": "Ameer Syed Shah Solaiman Tirmizi (Koffar Shikan)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 19,
+    "code": "NSP-000275",
+    "nameEn": "Syed Abdul Hameed Hussaini Al-Tirmizi (Nassab)",
+    "nameUr": "سید عبد الحمید حسینی الترمذی (نصاب)",
+    "fatherName": "Syed Hasan Hussaini Al-Tirmizi (Kohkan)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 20,
+    "code": "NSP-000276",
+    "nameEn": "Syed Abdul Waheed Hussaini Al-Tirmizi",
+    "nameUr": "سید عبد الوحید حسینی الترمذی",
+    "fatherName": "Syed Abdul Hameed Hussaini Al-Tirmizi (Nassab)",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 21,
+    "code": "NSP-000277",
+    "nameEn": "Ameer Syed Jalal Uddin Hussaini Al-Tirmizi",
+    "nameUr": "امیر سید جلال الدین حسینی الترمذی",
+    "fatherName": "Syed Abdul Waheed Hussaini Al-Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 22,
+    "code": "NSP-000278",
+    "nameEn": "Syed Masood Tirmizi Malak Al Sadat Salar E Ghazi",
+    "nameUr": "سید مسعود ترمذی ملک السادات سالار غازی",
+    "fatherName": "Ameer Syed Jalal Uddin Hussaini Al-Tirmizi",
+    "birthYear": "1330",
+    "verification": "Verified"
+  },
+  {
+    "generation": 23,
+    "code": "NSP-000252",
+    "nameEn": "Ameer Syed Ziauddin Sipahsalar Tirmizi",
+    "nameUr": "امیر سید ضیاء الدین سپہ سالار ترمذی",
+    "fatherName": "Syed Masood Tirmizi Malak Al Sadat Salar E Ghazi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 24,
+    "code": "NSP-000253",
+    "nameEn": "Syed Nasiruddin Hussaini Tirmizi",
+    "nameUr": "سید نصیر الدین حسینی ترمذی",
+    "fatherName": "Ameer Syed Ziauddin Sipahsalar Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 25,
+    "code": "NSP-000254",
+    "nameEn": "Syed Idris alias Syed Nasir Hussaini Tirmizi",
+    "nameUr": "سید ادریس المعروف سید ناصر حسینی ترمذی",
+    "fatherName": "Syed Nasiruddin Hussaini Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 26,
+    "code": "NSP-000250",
+    "nameEn": "Syed Ayub Ali alias Syed Zaid Tirmizi",
+    "nameUr": "سید ایوب علی المعروف سید زید ترمذی",
+    "fatherName": "Syed Idris alias Syed Nasir Hussaini Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 27,
+    "code": "NSP-000251",
+    "nameEn": "Hakim Syed Ziauddin Sani Tirmizi",
+    "nameUr": "حکیم سید ضیاء الدین ثانی ترمذی",
+    "fatherName": "Syed Ayub Ali alias Syed Zaid Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 28,
+    "code": "NSP-000248",
+    "nameEn": "Makhdoom Pir Syed Ahmad alias Syed Shah Miran (Dada Miran Ji)",
+    "nameUr": "مخدوم پیر سید احمد المعروف سید شاہ میراں (دادا میراں جی)",
+    "fatherName": "Hakim Syed Ziauddin Sani Tirmizi",
+    "birthYear": null,
+    "verification": "Verified"
+  },
+  {
+    "generation": 29,
+    "code": "NSP-000249",
+    "nameEn": "Makhdoom Pir Syed Mustafa Tirmizi",
+    "nameUr": "مخدوم پیر سید مصطفیٰ ترمذی",
+    "fatherName": "Makhdoom Pir Syed Ahmad alias Syed Shah Miran (Dada Miran Ji)",
+    "birthYear": "917",
+    "verification": "Verified"
+  }
+];
 
-      const savedLang = localStorage.getItem('mokib313-lang');
-      const htmlEl = document.documentElement;
+  const SUPPORT_WHATSAPP = '96567684580';
+  const VERIFICATION_KEY = 'mokib313-family-verifications';
+  const EVIDENCE_LABELS = {
+    family_elder: 'Family Elder / Oral History',
+    shajra_document: 'Shajra Document',
+    other_document: 'Other Document'
+  };
 
-      if (savedLang) {
-        htmlEl.setAttribute('data-lang', savedLang);
-        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
+  const state = {
+    currentStep: 1
+  };
+
+  // ==========================================
+  // Shared Helpers
+  // ==========================================
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      // Ignore storage failures.
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try {
+        window.lucide.createIcons();
+      } catch (error) {
+        console.warn('[Mokib 313] Icons could not be rendered:', error);
       }
+    }
+  }
 
-      langToggle.addEventListener('click', () => {
-        const currentLang = htmlEl.getAttribute('data-lang');
+  function showToast(message, type) {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    if (type === 'error') {
+      toast.style.borderColor = 'rgba(239, 68, 68, 0.55)';
+    }
+    container.appendChild(toast);
+
+    window.setTimeout(function () {
+      toast.remove();
+    }, 3200);
+  }
+
+  // ==========================================
+  // 1. Language Switcher (EN/UR)
+  // ==========================================
+  function initLanguageSwitcher() {
+    const langToggle = document.getElementById('langToggle');
+    const htmlEl = document.documentElement;
+    let savedLang = null;
+    try {
+      savedLang = localStorage.getItem('mokib313-lang');
+    } catch (error) {
+      savedLang = null;
+    }
+
+    const initialLang = savedLang === 'ur' ? 'ur' : 'en';
+    htmlEl.setAttribute('data-lang', initialLang);
+    htmlEl.setAttribute('lang', initialLang);
+    htmlEl.setAttribute('dir', initialLang === 'ur' ? 'rtl' : 'ltr');
+
+    if (langToggle) {
+      langToggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        const currentLang = htmlEl.getAttribute('data-lang') === 'ur' ? 'ur' : 'en';
         const newLang = currentLang === 'en' ? 'ur' : 'en';
 
         htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('lang', newLang);
         htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
-        localStorage.setItem('mokib313-lang', newLang);
+        try {
+          localStorage.setItem('mokib313-lang', newLang);
+        } catch (error) {
+          // Ignore storage failures.
+        }
 
         swapLanguageElements(newLang);
       });
-
-      swapLanguageElements(htmlEl.getAttribute('data-lang') || 'en');
     }
 
-    function swapLanguageElements(currentLang) {
-      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
-        if (currentLang === 'en') {
-          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
-          if (el.hasAttribute('data-en')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
-          }
-        } else {
-          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
-          if (el.hasAttribute('data-ur')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; }, 300);
-          }
+    swapLanguageElements(initialLang);
+  }
+
+  function swapLanguageElements(currentLang) {
+    document.querySelectorAll('[data-en],[data-ur]').forEach(function (el) {
+      if (currentLang === 'en') {
+        el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+        if (el.hasAttribute('data-en')) {
+          el.style.opacity = '1';
         }
+        if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
+      } else {
+        el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+        if (el.hasAttribute('data-ur')) {
+          el.style.opacity = '1';
+        }
+        if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
+      }
+    });
+
+    const langText = document.getElementById('langText');
+    const langTextEn = document.getElementById('langTextEn');
+    if (langText && langTextEn) {
+      langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+      langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+    }
+  }
+
+  // ==========================================
+  // 2. 3-Tab Switcher
+  // ==========================================
+  function initTabSwitcher() {
+    const tabButtons = Array.from(document.querySelectorAll('#tab-search, #tab-time-travel, #tab-verify'));
+    const tabContents = [
+      document.getElementById('tab1'),
+      document.getElementById('tab2'),
+      document.getElementById('tab3')
+    ];
+    if (!tabButtons.length || tabContents.some(function (content) { return !content; })) return;
+
+    function activate(index) {
+      tabButtons.forEach(function (button, buttonIndex) {
+        const active = buttonIndex === index;
+        button.classList.remove(
+          'active',
+          'bg-emerald-950/80',
+          'text-amber-300',
+          'bg-emerald-600/20',
+          'text-amber-400'
+        );
+        if (active) {
+          button.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+        } else {
+          button.classList.add('bg-emerald-950/80', 'text-amber-300');
+        }
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
-      const langText = document.getElementById('langText');
-      const langTextEn = document.getElementById('langTextEn');
-      if (langText && langTextEn) {
-        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
-        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+      tabContents.forEach(function (content, contentIndex) {
+        content.classList.toggle('hidden', contentIndex !== index);
+      });
+    }
+
+    tabButtons.forEach(function (button, index) {
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', tabContents[index].id);
+      tabContents[index].setAttribute('role', 'tabpanel');
+      button.addEventListener('click', function () {
+        activate(index);
+        refreshIcons();
+      });
+    });
+
+    activate(0);
+  }
+
+  // ==========================================
+  // 3. Built-in 29-Generation Lineage
+  // ==========================================
+  function buildLineageCard(item, className) {
+    const birthYear = item.birthYear
+      ? '<span class="text-stone-400 text-xs"> · Birth year: ' + escapeHtml(item.birthYear) + '</span>'
+      : '';
+
+    return '<article class="' + className + ' glass-card rounded-2xl p-5 border border-amber-400/25" ' +
+        'data-generation="' + item.generation + '" data-code="' + escapeHtml(item.code) + '">' +
+      '<div class="flex items-start gap-3">' +
+        '<div class="w-12 h-12 rounded-xl bg-amber-600/20 flex items-center justify-center shrink-0">' +
+          '<span class="text-amber-300 font-bold">' + item.generation + '</span>' +
+        '</div>' +
+        '<div class="min-w-0 flex-1">' +
+          '<div class="flex flex-wrap items-center gap-2 mb-1">' +
+            '<p class="text-amber-300 font-semibold">' + escapeHtml(item.nameEn) + '</p>' +
+            '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 border border-emerald-400/20">' +
+              escapeHtml(item.code) +
+            '</span>' +
+          '</div>' +
+          '<p dir="rtl" lang="ur" class="text-stone-300 text-sm">' + escapeHtml(item.nameUr) + '</p>' +
+          '<p class="text-stone-400 text-xs mt-2">Generation ' + item.generation + ' of 29' +
+            (item.fatherName ? ' · Father: ' + escapeHtml(item.fatherName) : '') +
+          '</p>' +
+          birthYear +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function initLineageRenderer() {
+    const generationList = document.getElementById('generationList');
+    if (!generationList) return;
+
+    generationList.classList.add('grid', 'gap-4', 'md:grid-cols-2');
+    generationList.innerHTML = LINEAGE.map(function (item) {
+      return buildLineageCard(item, 'generation-card');
+    }).join('');
+
+    const results = document.getElementById('lineageResults');
+    if (results && !results.children.length) {
+      results.innerHTML = '<p class="text-stone-400 text-sm">Search by name, NSP code or generation number. All 29 generations are loaded below.</p>';
+    }
+  }
+
+  function lineageMatches(item, query) {
+    if (!query) return true;
+    const haystack = [
+      item.nameEn,
+      item.nameUr,
+      item.code,
+      item.fatherName || '',
+      'generation ' + item.generation,
+      String(item.generation)
+    ].join(' ').toLowerCase();
+    return haystack.includes(query);
+  }
+
+  function renderSearchResults(query) {
+    const results = document.getElementById('lineageResults');
+    if (!results) return;
+    const normalised = query.trim().toLowerCase();
+    const matches = LINEAGE.filter(function (item) {
+      return lineageMatches(item, normalised);
+    });
+
+    results.textContent = '';
+
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.className = 'text-stone-400 text-sm';
+      empty.textContent = 'No generation matches "' + query.trim() + '". Try a name, NSP code or generation number.';
+      results.appendChild(empty);
+      showToast('No matching generation found.', 'error');
+      return;
+    }
+
+    const heading = document.createElement('p');
+    heading.className = 'text-amber-300 text-sm font-medium';
+    heading.textContent = normalised
+      ? matches.length + (matches.length === 1 ? ' generation matches' : ' generations match') + ' "' + query.trim() + '"'
+      : 'Showing all ' + LINEAGE.length + ' generations';
+    results.appendChild(heading);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid gap-4 md:grid-cols-2 mt-4';
+    grid.innerHTML = matches.map(function (item) {
+      return buildLineageCard(item, 'lineage-result-card');
+    }).join('');
+    results.appendChild(grid);
+  }
+
+  function initLineageSearch() {
+    const searchButton = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('shajraSearch');
+    if (!searchButton || !searchInput) return;
+
+    searchButton.addEventListener('click', function () {
+      renderSearchResults(searchInput.value);
+    });
+    searchInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        renderSearchResults(searchInput.value);
+      }
+    });
+  }
+
+  // ==========================================
+  // 4. Spirit of Ancestors Time-Travel Card
+  // ==========================================
+  function findAncestor(query) {
+    const normalised = query.trim().toLowerCase();
+    if (!normalised) {
+      return { item: LINEAGE[0], fallback: true };
+    }
+
+    const exact = LINEAGE.find(function (item) {
+      return item.code.toLowerCase() === normalised ||
+        item.nameEn.toLowerCase() === normalised ||
+        String(item.generation) === normalised;
+    });
+    if (exact) return { item: exact, fallback: false };
+
+    const partial = LINEAGE.find(function (item) {
+      return [item.nameEn, item.nameUr, item.code, item.fatherName || ''].some(function (value) {
+        return value.toLowerCase().includes(normalised);
+      });
+    });
+    return partial ? { item: partial, fallback: false } : null;
+  }
+
+  function renderHeritageCard(item, wasFallback) {
+    const result = document.getElementById('timeTravelResult');
+    if (!result) return;
+
+    const descendants = LINEAGE.filter(function (entry) {
+      return entry.generation >= item.generation;
+    });
+    const generationsAfter = LINEAGE.length - item.generation;
+    const chain = descendants.map(function (entry) {
+      return '<div class="rounded-lg border border-amber-400/20 bg-emerald-950/50 px-2 py-1.5 min-w-[6rem]">' +
+        '<p class="text-[10px] uppercase tracking-wider text-stone-400">Gen ' + entry.generation + '</p>' +
+        '<p class="text-xs text-stone-200 truncate" title="' + escapeHtml(entry.nameEn) + '">' + escapeHtml(entry.nameEn) + '</p>' +
+      '</div>';
+    }).join('');
+
+    result.innerHTML =
+      '<div class="glass-card rounded-2xl p-6 border border-amber-400/30">' +
+        '<p class="text-amber-400 text-xs font-medium uppercase tracking-wider">Spirit of Ancestors · Time-Travel Heritage Card</p>' +
+        (wasFallback
+          ? '<p class="text-stone-400 text-xs mt-2">No search was entered, so the first generation in the sample chain is shown.</p>'
+          : '') +
+        '<h3 class="text-2xl md:text-3xl font-bold text-amber-300 mt-3">' + escapeHtml(item.nameEn) + '</h3>' +
+        '<p dir="rtl" lang="ur" class="text-stone-300 mt-1">' + escapeHtml(item.nameUr) + '</p>' +
+        '<div class="grid sm:grid-cols-3 gap-3 mt-5">' +
+          '<div class="rounded-xl border border-amber-400/20 bg-emerald-950/40 p-3">' +
+            '<p class="text-stone-400 text-[10px] uppercase tracking-wider">NSP Code</p>' +
+            '<p class="text-amber-300 text-sm font-medium mt-1">' + escapeHtml(item.code) + '</p>' +
+          '</div>' +
+          '<div class="rounded-xl border border-amber-400/20 bg-emerald-950/40 p-3">' +
+            '<p class="text-stone-400 text-[10px] uppercase tracking-wider">Sample Generation</p>' +
+            '<p class="text-amber-300 text-sm font-medium mt-1">' + item.generation + ' of 29</p>' +
+          '</div>' +
+          '<div class="rounded-xl border border-amber-400/20 bg-emerald-950/40 p-3">' +
+            '<p class="text-stone-400 text-[10px] uppercase tracking-wider">Generations After</p>' +
+            '<p class="text-amber-300 text-sm font-medium mt-1">' + generationsAfter + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<p class="text-stone-300 text-sm mt-4 leading-relaxed">' +
+          escapeHtml(item.nameEn) + ' is generation ' + item.generation + ' of the 29-generation ' +
+          'Nanauta Sadat Al-Termizi sample chain. ' +
+          (item.fatherName ? 'Father in the record: ' + escapeHtml(item.fatherName) + '. ' : '') +
+          (item.birthYear ? 'Birth year recorded: ' + escapeHtml(item.birthYear) + '. ' : '') +
+          generationsAfter + ' recorded ' + (generationsAfter === 1 ? 'generation follows' : 'generations follow') +
+          ' this ancestor in the sample.' +
+        '</p>' +
+        '<div class="mt-5">' +
+          '<p class="text-stone-400 text-[10px] uppercase tracking-wider mb-2">Time-travel chain</p>' +
+          '<div class="flex flex-wrap gap-2">' + chain + '</div>' +
+        '</div>' +
+      '</div>';
+
+    result.style.display = 'block';
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    refreshIcons();
+  }
+
+  function initTimeTravel() {
+    const generateButton = document.getElementById('generateTimeTravel');
+    const ancestorInput = document.getElementById('ancestorSearch');
+    const result = document.getElementById('timeTravelResult');
+    if (!generateButton || !ancestorInput || !result) return;
+
+    function generate() {
+      const match = findAncestor(ancestorInput.value);
+      if (!match) {
+        result.innerHTML = '<div class="glass-card rounded-2xl p-6 border border-amber-400/25">' +
+          '<p class="text-stone-300 text-sm">No ancestor matched "' + escapeHtml(ancestorInput.value.trim()) + '". ' +
+          'Try a full name, part of a name, an NSP code or a generation number (1-29).</p>' +
+        '</div>';
+        result.style.display = 'block';
+        showToast('No matching ancestor found.', 'error');
+        return;
+      }
+
+      renderHeritageCard(match.item, match.fallback);
+      if (match.fallback) {
+        showToast('Showing generation 1 of the sample chain.');
+      } else {
+        showToast('Heritage card generated for ' + match.item.nameEn + '.');
       }
     }
 
-    // ==========================================
-    // 2. Tab Switcher
-    // ==========================================
-    function initTabSwitcher() {
-      const tabButtons = document.querySelectorAll('#tab-search, #tab-time-travel, #tab-verify');
-      const tabContents = [
-        document.getElementById('tab1'),
-        document.getElementById('tab2'),
-        document.getElementById('tab3')
-      ];
+    generateButton.addEventListener('click', generate);
+    ancestorInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        generate();
+      }
+    });
+  }
 
-      tabButtons.forEach((btn, index) => {
-        btn.addEventListener('click', () => {
-          tabButtons.forEach(b => {
-            b.classList.remove('active', 'bg-emerald-600/20', 'text-amber-400');
-            b.classList.add('bg-emerald-950/80', 'text-amber-300');
-          });
-          btn.classList.remove('bg-emerald-950/80', 'text-amber-300');
-          btn.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+  // ==========================================
+  // 5. Five-Step Family Chain Verification Stepper
+  // ==========================================
+  function initVerificationStepper() {
+    const form = document.getElementById('familyVerificationForm');
+    if (!form) return;
 
-          tabContents.forEach(content => content.classList.add('hidden'));
-          tabContents[index].classList.remove('hidden');
-        });
+    const stepElements = [1, 2, 3, 4, 5].map(function (step) {
+      return document.getElementById('step' + step);
+    });
+    const progressSteps = Array.from(document.querySelectorAll('.verification-progress-step'));
+    const submitButton = document.getElementById('submitVerification');
+    const result = document.getElementById('verificationResult');
+    const summary = document.getElementById('verificationSummary');
+    const referenceEl = document.getElementById('verificationRef');
+    const whatsappLink = document.getElementById('verificationWhatsappLink');
+    const newVerificationButton = document.getElementById('newVerificationBtn');
+
+    if (stepElements.some(function (stepElement) { return !stepElement; })) return;
+
+    function field(id) {
+      return document.getElementById(id);
+    }
+
+    function requireField(id, label) {
+      const input = field(id);
+      if (!input) return false;
+      const value = String(input.value || '').trim();
+      if (!value) {
+        showToast(label + ' is required.', 'error');
+        input.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function showStep(step, shouldScroll) {
+      const safeStep = Math.max(1, Math.min(5, step));
+      state.currentStep = safeStep;
+
+      stepElements.forEach(function (stepElement, index) {
+        stepElement.style.display = index === safeStep - 1 ? 'block' : 'none';
+      });
+      progressSteps.forEach(function (progressStep, index) {
+        const stepNumber = index + 1;
+        if (stepNumber < safeStep) {
+          progressStep.dataset.state = 'done';
+        } else if (stepNumber === safeStep) {
+          progressStep.dataset.state = 'active';
+        } else {
+          progressStep.dataset.state = 'pending';
+        }
+      });
+
+      if (shouldScroll) {
+        const activeStep = stepElements[safeStep - 1];
+        if (activeStep) activeStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        return requireField('ggfName', 'Great-grandfather name');
+      }
+      if (step === 2) {
+        return requireField('gfName', 'Grandfather name');
+      }
+      if (step === 3) {
+        return requireField('fatherName', 'Father name');
+      }
+      if (step === 4) {
+        if (!requireField('personName', "Person's name")) return false;
+        if (!requireField('personNsp', 'Person NSP code')) return false;
+        const gender = document.querySelector('input[name="personGender"]:checked');
+        if (!gender) {
+          showToast('Please select the person\'s gender.', 'error');
+          const firstGender = document.querySelector('input[name="personGender"]');
+          if (firstGender) firstGender.focus();
+          return false;
+        }
+        return true;
+      }
+      if (step === 5) {
+        if (!requireField('evidenceType', 'Evidence type')) return false;
+        if (!requireField('evidenceReference', 'Evidence reference')) return false;
+        if (!requireField('applicantName', 'Applicant name')) return false;
+        if (!requireField('applicantMobile', 'Applicant mobile number')) return false;
+        const mobile = String(field('applicantMobile').value || '').replace(/\D/g, '');
+        if (mobile.length < 4) {
+          showToast('Please enter a valid applicant mobile number.', 'error');
+          field('applicantMobile').focus();
+          return false;
+        }
+        return true;
+      }
+      return true;
+    }
+
+    function validateAll() {
+      for (let step = 1; step <= 5; step += 1) {
+        if (!validateStep(step)) {
+          showStep(step, true);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    [1, 2, 3, 4].forEach(function (step) {
+      const nextButton = document.getElementById('nextStep' + step);
+      if (!nextButton) return;
+      nextButton.addEventListener('click', function () {
+        if (validateStep(step)) {
+          showStep(step + 1, true);
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (state.currentStep < 5) {
+        if (validateStep(state.currentStep)) {
+          showStep(state.currentStep + 1, true);
+        }
+        return;
+      }
+
+      if (!validateAll()) return;
+
+      const gender = document.querySelector('input[name="personGender"]:checked');
+      const reference = 'NSP-VER-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const application = {
+        reference: reference,
+        greatGrandfatherName: field('ggfName').value.trim(),
+        greatGrandfatherNsp: field('ggfNsp') ? field('ggfNsp').value.trim() : '',
+        grandfatherName: field('gfName').value.trim(),
+        grandfatherNsp: field('gfNsp') ? field('gfNsp').value.trim() : '',
+        fatherName: field('fatherName').value.trim(),
+        fatherNsp: field('fatherNsp') ? field('fatherNsp').value.trim() : '',
+        personName: field('personName').value.trim(),
+        personNsp: field('personNsp').value.trim(),
+        birthYear: field('personBirthYear') ? field('personBirthYear').value.trim() : '',
+        gender: gender ? gender.value : '',
+        evidenceType: field('evidenceType').value,
+        evidenceReference: field('evidenceReference').value.trim(),
+        applicantName: field('applicantName').value.trim(),
+        applicantMobile: field('applicantMobile').value.trim(),
+        createdAt: Date.now()
+      };
+
+      const saved = readStore(VERIFICATION_KEY, []);
+      const applications = Array.isArray(saved) ? saved : [];
+      applications.unshift(application);
+      writeStore(VERIFICATION_KEY, applications.slice(0, 100));
+
+      const chain = application.greatGrandfatherName + ' → ' +
+        application.grandfatherName + ' → ' +
+        application.fatherName + ' → ' +
+        application.personName;
+
+      if (summary) {
+        summary.textContent = chain + '. Evidence: ' +
+          (EVIDENCE_LABELS[application.evidenceType] || 'Document') + ' — ' +
+          application.evidenceReference + '. Applicant: ' + application.applicantName +
+          ' (' + application.applicantMobile + '). Saved on this device for review.';
+      }
+      if (referenceEl) referenceEl.textContent = reference;
+      if (whatsappLink) {
+        const message = [
+          'Mokib 313 - Family Chain Verification',
+          'Reference: ' + reference,
+          'Great-grandfather: ' + application.greatGrandfatherName +
+            (application.greatGrandfatherNsp ? ' (' + application.greatGrandfatherNsp + ')' : ''),
+          'Grandfather: ' + application.grandfatherName +
+            (application.grandfatherNsp ? ' (' + application.grandfatherNsp + ')' : ''),
+          'Father: ' + application.fatherName +
+            (application.fatherNsp ? ' (' + application.fatherNsp + ')' : ''),
+          'Person: ' + application.personName + ' (' + application.personNsp + ')',
+          'Evidence: ' + (EVIDENCE_LABELS[application.evidenceType] || application.evidenceType) +
+            ' — ' + application.evidenceReference,
+          'Applicant: ' + application.applicantName + ' (' + application.applicantMobile + ')'
+        ].join('\n');
+        whatsappLink.href = 'https://wa.me/' + SUPPORT_WHATSAPP + '?text=' + encodeURIComponent(message);
+      }
+
+      form.style.display = 'none';
+      if (result) {
+        result.style.display = 'block';
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      showToast('Verification application saved. Reference: ' + reference);
+    });
+
+    if (newVerificationButton) {
+      newVerificationButton.addEventListener('click', function () {
+        form.reset();
+        form.style.display = '';
+        if (result) result.style.display = 'none';
+        if (submitButton) submitButton.disabled = false;
+        showStep(1, false);
+        showToast('Ready for another family verification.');
+        const firstInput = field('ggfName');
+        if (firstInput) firstInput.focus();
       });
     }
 
-    // ==========================================
-    // 3. Initialize All
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-      initLanguageSwitcher();
-      initTabSwitcher();
+    showStep(1, false);
+  }
 
-      // Initialize Lucide Icons
-      lucide.createIcons();
+  // ==========================================
+  // Initialize All
+  // ==========================================
+  document.addEventListener('DOMContentLoaded', function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+    [
+      initLanguageSwitcher,
+      initTabSwitcher,
+      initLineageRenderer,
+      initLineageSearch,
+      initTimeTravel,
+      initVerificationStepper
+    ].forEach(function (init) {
+      try {
+        init();
+      } catch (error) {
+        console.error('[Mokib 313] Initialisation failed:', error);
+      }
     });
+
+    refreshIcons();
+  });
+})();
+
   </script>
-  <script src="sw.js" defer></script>
   <link rel="manifest" href="manifest.json">
 </body>
 </html>

@@ -4,10 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Join Us: Volunteer & Ziyarat</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Local receipt-style PNG export library -->
+  <script src="vendor/html2canvas.min.js" defer></script>
   <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
@@ -95,7 +98,7 @@
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
-          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+          <i data-lucide="mosque" class="w-5 h-5 text-amber-500"></i>
         </div>
         <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
@@ -215,14 +218,14 @@
               <label>
                 <input type="radio" name="khidmat" value="water" checked class="rounded">
                 <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
-                  <i data-lucide="tint" class="w-3 h-3 inline-block mr-2"></i>
+                  <i data-lucide="droplet" class="w-3 h-3 inline-block mr-2"></i>
                   Water Distribution
                 </div>
               </label>
               <label>
                 <input type="radio" name="khidmat" value="tea" class="rounded">
                 <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
-                  <i data-lucide="tea" class="w-3 h-3 inline-block mr-2"></i>
+                  <i data-lucide="cup-soda" class="w-3 h-3 inline-block mr-2"></i>
                   Indian Masala Tea
                 </div>
               </label>
@@ -252,20 +255,26 @@
 
           <!-- WhatsApp Group Join Button -->
           <div class="pt-4 border-t border-amber-400/25">
-            <button id="joinWaGroup" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <button type="button" id="joinWaGroup" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="external-link" class="w-4 h-4 inline-block mr-2"></i>
               <span>Join Volunteers WhatsApp Group</span>
             </button>
           </div>
+
+          <div class="pt-2">
+            <button type="submit" id="submitVolunteer" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="badge-check" class="w-4 h-4 inline-block mr-2"></i>
+              Submit &amp; Generate Khadim E-Badge
+            </button>
+          </div>
         </form>
-      </div>
 
       <!-- Volunteer Digital ID Card -->
       <div id="volunteerEbadge" class="mt-8 glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl hidden">
-        <h3 class="text-amber-400 text-lg font-medium mb-4">Your Volunteer E-Badge</h3>
+        <h3 class="text-amber-400 text-lg font-medium mb-4">Your Khadim E-Badge</h3>
         <div class="bg-stone-900/50 p-4 rounded-xl mb-4">
           <div class="flex justify-between items-start">
-            <span class="text-amber-400 font-bold">MKB-VOL-XXXX</span>
+            <span id="ebadgeId" class="text-amber-400 font-bold">MKB-VOL-XXXX</span>
             <span class="text-emerald-300">✓ Verified</span>
           </div>
         </div>
@@ -289,13 +298,14 @@
         </div>
         <div class="pt-4 border-t border-amber-400/25">
           <p class="text-stone-300/70 text-xs">Emergency Contact: +91 9997738272</p>
-          <button id="downloadEbadge" class="w-full px-4 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+          <button type="button" id="downloadEbadge" data-html2canvas-ignore="true" class="mt-4 w-full px-4 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
             <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
             Download E-Badge
           </button>
         </div>
       </div>
       <!-- /Volunteer E-Badge -->
+      </div>
 
       <!-- Tab 2: Karwan-e-Hussaini Ziyarat -->
       <div id="tab-pilgrimage-content" class="hidden space-y-6">
@@ -307,7 +317,7 @@
         </div>
 
         <!-- Application Form -->
-        <div id="pilgrimageForm" class="glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl">
+        <form id="pilgrimageForm" novalidate class="glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl">
           <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Application Form</h3>
 
           <div class="grid grid-cols-2 gap-4">
@@ -366,12 +376,27 @@
             <input type="month" id="travelMonth" min="2027-01" max="2027-12" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
-          <div>
-            <button id="inquireWa" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
-              <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button type="submit" id="submitPilgrimage" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="send" class="w-4 h-4 inline-block mr-2"></i>
+              <span>Confirm Karwan Booking</span>
+            </button>
+            <button type="button" id="inquireWa" class="w-full px-6 py-3 rounded-xl bg-amber-600/20 text-amber-300 font-medium text-sm hover:bg-amber-600/30 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>
               <span>WhatsApp Raees Jafri</span>
             </button>
           </div>
+        </form>
+
+        <div id="bookingConfirmation" style="display: none;" role="status" aria-live="polite"
+          class="glass-card rounded-2xl p-6 border border-emerald-400/30 mt-4">
+          <p class="text-amber-400 font-medium mb-2">Karwan booking saved</p>
+          <p id="bookingSummary" class="text-stone-300 text-sm leading-relaxed"></p>
+          <p class="text-stone-300/70 text-xs mt-3">Booking reference: <strong id="bookingRef" class="text-amber-300"></strong></p>
+          <a id="bookingWhatsappLink" href="#" target="_blank" rel="noopener"
+            class="inline-block mt-4 px-4 py-2 rounded-lg bg-amber-600 text-amber-100 text-sm font-medium hover:bg-amber-700 transition-colors">
+            Send details on WhatsApp
+          </a>
         </div>
       </div>
       <!-- /Tab 2 -->
@@ -384,15 +409,17 @@
 
         <div class="recording-area glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl">
           <div class="recording-controls mb-4">
-            <button id="startRecording" class="px-6 py-3 rounded-xl bg-emerald-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors flex items-center gap-2">
+            <button type="button" id="startRecording" class="px-6 py-3 rounded-xl bg-emerald-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors flex items-center gap-2">
               <i data-lucide="mic" class="w-5 h-5 inline-block"></i>
               <span>Start Recording</span>
             </button>
-            <button id="stopRecording" class="px-6 py-3 rounded-xl bg-amber-600/20 text-amber-300 text-sm hover:bg-amber-700 transition-colors flex items-center gap-2" disabled>
-              <i data-lucide="stop" class="w-5 h-5 inline-block"></i>
+            <button type="button" id="stopRecording" class="px-6 py-3 rounded-xl bg-amber-600/20 text-amber-300 text-sm hover:bg-amber-700 transition-colors flex items-center gap-2" disabled>
+              <i data-lucide="square" class="w-5 h-5 inline-block"></i>
               <span>Stop & Play</span>
             </button>
           </div>
+
+          <p id="recordingStatus" class="text-stone-300/70 text-sm mb-4" role="status" aria-live="polite">Ready to record a dua (up to 15 seconds).</p>
 
           <div class="audio-player mb-4" style="display: none;">
             <audio id="recordedAudio" controls class="w-full rounded-xl bg-stone-900/50 p-4">
@@ -407,7 +434,7 @@
               <input type="text" id="capsuleCity" placeholder="Your City*"
                 class="flex-1 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
             </div>
-            <button id="submitDua" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <button type="button" id="submitDua" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="send" class="w-4 h-4 inline-block mr-2"></i>
               <span>Submit to Pole 313 Capsule</span>
             </button>
@@ -415,7 +442,7 @@
 
           <div id="submittedVoices" class="mt-4 space-y-2 max-h-48 overflow-y-auto">
             <!-- Submitted voices list -->
-            <p class="text-stone-400 text-sm">No voices yet. Be the first to record a dua!</p>
+            <p id="voicePlaceholder" class="text-stone-400 text-sm">No voices yet. Be the first to record a dua!</p>
           </div>
         </div>
       </div>
@@ -464,312 +491,785 @@
 
   <!-- ============= SCRIPTS ============= -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+(function () {
+  'use strict';
 
-    // ==========================================
-    // State & Configuration
-    // ==========================================
-    const CONFIG = window.CONFIG || {
-      UPI_ID: '7417382424-2@ybl',
-      WHATSAPP_INDIA: '919997738272',
-      WHATSAPP_KUWAIT: '96567684580'
-    };
+  const CONFIG = window.CONFIG || {
+    UPI_ID: '7417382424-2@ybl',
+    WHATSAPP_INDIA: '919997738272',
+    WHATSAPP_KUWAIT: '96567684580'
+  };
 
-    let state = {
-      isLive: false,
-      prayerCity: 'Najaf',
-      duaSwapCount: 0,
-      candleCount: 0,
-      recordedChunks: [],
-      mediaRecorder: null
-    };
+  const KARWAN_KEY = 'mokib313-karwan-bookings';
 
-    // ==========================================
-    // 1. Language Switcher (EN/UR)
-    // ==========================================
-    function initLanguageSwitcher() {
-      const langToggle = document.getElementById('langToggle');
-      if (!langToggle) return;
+  const KHIDMAT_LABELS = {
+    water: 'Water Distribution',
+    tea: 'Indian Masala Tea Service',
+    food: 'Food & Logistics',
+    wifi: 'WiFi & Charging',
+    medical: 'Medical / Visitor Help'
+  };
 
-      const savedLang = localStorage.getItem('mokib313-lang');
-      const htmlEl = document.documentElement;
+  const PROGRAMMES = [
+    { key: 'iraq', name: 'Iraq Ziyarat', icon: 'map', desc: 'Organized visits to holy cities', price: 'Advance: ₹10,000/traveller' },
+    { key: 'iran-iraq', name: 'Iran + Iraq', icon: 'map', desc: 'Combined pilgrimage connecting Iran and Iraq', price: 'Advance: ₹15,000/traveller' },
+    { key: 'iran-iraq-syria', name: 'Iran + Iraq + Syria', icon: 'map', desc: 'Complete multi-country Ziyarat programme', price: 'Advance: ₹20,000/traveller' },
+    { key: 'umrah', name: 'Umrah', icon: 'zap', desc: 'Guided Umrah arrangements', price: 'Advance: ₹12,000/traveller' },
+    { key: 'hajj', name: 'Hajj', icon: 'users', desc: 'Application subject to quota and approval', price: 'Advance: ₹30,000/traveller' },
+    { key: 'volunteer', name: 'Mokib 313 Volunteer Non-Profit', icon: 'heart', desc: 'Service-based nonprofit package at Pole 313', price: 'Advance: ₹10,000/traveller' }
+  ];
 
-      if (savedLang) {
-        htmlEl.setAttribute('data-lang', savedLang);
-        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
+  const state = {
+    mediaRecorder: null,
+    mediaStream: null,
+    recordedBlob: null,
+    recordedUrl: null,
+    recordedMimeType: '',
+    currentProgramme: 'iraq'
+  };
+
+  // ==========================================
+  // Shared Helpers
+  // ==========================================
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      // Ignore storage failures.
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try {
+        window.lucide.createIcons();
+      } catch (error) {
+        console.warn('[Mokib 313] Icons could not be rendered:', error);
       }
+    }
+  }
 
-      langToggle.addEventListener('click', () => {
-        const currentLang = htmlEl.getAttribute('data-lang');
+  function showToast(message, type) {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    if (type === 'error') {
+      toast.style.borderColor = 'rgba(239, 68, 68, 0.55)';
+    }
+    container.appendChild(toast);
+
+    window.setTimeout(function () {
+      toast.remove();
+    }, 3200);
+  }
+
+  // ==========================================
+  // 1. Language Switcher (EN/UR)
+  // ==========================================
+  function initLanguageSwitcher() {
+    const langToggle = document.getElementById('langToggle');
+    const htmlEl = document.documentElement;
+    let savedLang = null;
+    try {
+      savedLang = localStorage.getItem('mokib313-lang');
+    } catch (error) {
+      savedLang = null;
+    }
+
+    const initialLang = savedLang === 'ur' ? 'ur' : 'en';
+    htmlEl.setAttribute('data-lang', initialLang);
+    htmlEl.setAttribute('lang', initialLang);
+    htmlEl.setAttribute('dir', initialLang === 'ur' ? 'rtl' : 'ltr');
+
+    if (langToggle) {
+      langToggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        const currentLang = htmlEl.getAttribute('data-lang') === 'ur' ? 'ur' : 'en';
         const newLang = currentLang === 'en' ? 'ur' : 'en';
 
         htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('lang', newLang);
         htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
-        localStorage.setItem('mokib313-lang', newLang);
+        try {
+          localStorage.setItem('mokib313-lang', newLang);
+        } catch (error) {
+          // Ignore storage failures.
+        }
 
         swapLanguageElements(newLang);
       });
-
-      swapLanguageElements(htmlEl.getAttribute('data-lang') || 'en');
     }
 
-    function swapLanguageElements(currentLang) {
-      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
-        if (currentLang === 'en') {
-          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
-          if (el.hasAttribute('data-en')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
-          }
-        } else {
-          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
-          if (el.hasAttribute('data-ur')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; }, 300);
-          }
+    swapLanguageElements(initialLang);
+  }
+
+  function swapLanguageElements(currentLang) {
+    document.querySelectorAll('[data-en],[data-ur]').forEach(function (el) {
+      if (currentLang === 'en') {
+        el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+        if (el.hasAttribute('data-en')) {
+          el.style.opacity = '1';
         }
-      });
-
-      const langText = document.getElementById('langText');
-      const langTextEn = document.getElementById('langTextEn');
-      if (langText && langTextEn) {
-        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
-        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+        if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
+      } else {
+        el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+        if (el.hasAttribute('data-ur')) {
+          el.style.opacity = '1';
+        }
+        if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
       }
+    });
+
+    const langText = document.getElementById('langText');
+    const langTextEn = document.getElementById('langTextEn');
+    if (langText && langTextEn) {
+      langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+      langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
     }
+  }
 
-    // ==========================================
-    // 3. Tab Switcher
-    // ==========================================
-    function initTabSwitcher() {
-      const tabButtons = document.querySelectorAll('#tab-volunteer, #tab-pilgrimage, #tab-dua');
-      const tabContents = [
-        document.getElementById('tab-volunteer-content'),
-        document.getElementById('tab-pilgrimage-content'),
-        document.getElementById('tab-dua-content')
-      ];
+  // ==========================================
+  // 2. 3-Tab Switcher
+  // ==========================================
+  function initTabSwitcher() {
+    const tabButtons = Array.from(document.querySelectorAll('#tab-volunteer, #tab-pilgrimage, #tab-dua'));
+    const tabContents = tabButtons.map(function (button) {
+      return document.getElementById('tab-' + button.getAttribute('data-tab') + '-content');
+    });
+    if (!tabButtons.length || tabContents.some(function (content) { return !content; })) return;
 
-      tabButtons.forEach((btn, index) => {
-        btn.addEventListener('click', () => {
-          tabButtons.forEach(b => {
-            b.classList.remove('active', 'bg-emerald-600/20', 'text-amber-400');
-            b.classList.add('bg-emerald-950/80', 'text-amber-300');
-          });
-          btn.classList.remove('bg-emerald-950/80', 'text-amber-300');
-          btn.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+    function activate(index) {
+      tabButtons.forEach(function (button, buttonIndex) {
+        const active = buttonIndex === index;
+        button.classList.remove(
+          'active',
+          'bg-emerald-950/80',
+          'text-amber-300',
+          'bg-emerald-600/20',
+          'text-amber-400'
+        );
+        if (active) {
+          button.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+        } else {
+          button.classList.add('bg-emerald-950/80', 'text-amber-300');
+        }
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
 
-          tabContents.forEach(content => content.classList.add('hidden'));
-          tabContents[index].classList.remove('hidden');
-        });
+      tabContents.forEach(function (content, contentIndex) {
+        content.classList.toggle('hidden', contentIndex !== index);
       });
     }
 
-    // ==========================================
-    // 4. Volunteer E-Badge Generation
-    // ==========================================
-    function initVolunteerEbadge() {
-      const volunteerForm = document.getElementById('volunteerForm');
-      const ebadge = document.getElementById('volunteerEbadge');
-      const downloadEbadge = document.getElementById('downloadEbadge');
-      const ebadgeName = document.getElementById('ebadgeName');
-      const ebadgeCity = document.getElementById('ebadgeCity');
-      const ebadgeRole = document.getElementById('ebadgeRole');
-      const ebadgeBlood = document.getElementById('ebadgeBlood');
-
-      if (!volunteerForm || !ebadge) return;
-
-      volunteerForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const name = document.getElementById('volName').value.trim();
-        const cityCountry = document.getElementById('volCityCountry').value.trim();
-        const whatsapp = document.getElementById('volWhatsapp').value.trim();
-        const bloodGroup = document.getElementById('bloodGroup').value;
-        const khidmat = document.querySelector('input[name="khidmat"]:checked')?.value || 'water';
-
-        const badgeId = 'MKB-VOL-' + Math.floor(1000 + Math.random() * 9000);
-
-        ebadgeName.textContent = name;
-        ebadgeCity.textContent = cityCountry;
-        ebadgeRole.textContent = khidmat.charAt(0).toUpperCase() + khidmat.slice(1) + ' Distributor';
-        ebadgeBlood.textContent = bloodGroup || 'Not specified';
-
-        ebadge.classList.remove('hidden');
-
-        const originalText = downloadEbadge.innerHTML;
-        downloadEbadge.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>Downloaded!';
-        setTimeout(() => {
-          downloadEbadge.innerHTML = originalText;
-        }, 2000);
+    tabButtons.forEach(function (button, index) {
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', tabContents[index].id);
+      tabContents[index].setAttribute('role', 'tabpanel');
+      button.addEventListener('click', function () {
+        activate(index);
+        refreshIcons();
       });
-    }
+    });
 
-    // ==========================================
-    // 5. Package Cards Generation (Tab 2)
-    // ==========================================
-    function initPackageCards() {
-      const packageCards = document.getElementById('packageCards');
-      if (!packageCards) return;
+    let initialIndex = 0;
+    const hash = window.location.hash.replace('#', '');
+    const hashIndex = tabButtons.findIndex(function (button) {
+      return button.getAttribute('data-tab') === hash;
+    });
+    if (hashIndex >= 0) initialIndex = hashIndex;
 
-      const programmes = [
-        { id: 1, name: 'Iraq Ziyarat', icon: 'map', desc: 'Organized visits to holy cities', price: 'Advance: ₹10,000/traveller' },
-        { id: 2, name: 'Iran + Iraq', icon: 'map', desc: 'Combined pilgrimage connecting Iran and Iraq', price: 'Advance: ₹15,000/traveller' },
-        { id: 3, name: 'Iran + Iraq + Syria', icon: 'map', desc: 'Complete multi-country Ziyarat programme', price: 'Advance: ₹20,000/traveller' },
-        { id: 4, name: 'Umrah', icon: 'zap', desc: 'Guided Umrah arrangements', price: 'Advance: ₹12,000/traveller' },
-        { id: 5, name: 'Hajj', icon: 'users', desc: 'Application subject to quota and approval', price: 'Advance: ₹30,000/traveller' },
-        { id: 6, name: 'Mokib 313 Volunteer Non-Profit', icon: 'heart', desc: 'Service-based nonprofit package at Pole 313', price: 'Advance: ₹10,000/traveller' }
-      ];
+    activate(initialIndex);
+  }
 
-      packageCards.innerHTML = programmes.map(prog => `
-        <div class="glass-card rounded-2xl p-5 border border-amber-400/25 shadow-xl text-center">
-          <div class="w-12 h-12 rounded-xl bg-emerald-600/20 mx-auto mb-3 flex items-center justify-center">
-            <i data-lucide="${prog.icon}" class="w-5 h-5 text-amber-400"></i>
-          </div>
-          <h3 class="text-amber-300 font-medium mb-2">${prog.name}</h3>
-          <p class="text-stone-300/70 text-sm">${prog.desc}</p>
-          <p class="text-amber-300 font-medium mt-2">${prog.price}</p>
-          <button class="w-full px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm mt-2 hover:bg-amber-600/30 transition-colors">
-            <i data-lucide="info" class="w-4 h-4 inline-block mr-2"></i>
-            More Details
-          </button>
-        </div>
-      `).join('');
+  // ==========================================
+  // 3. Volunteer Khadim E-Badge
+  // ==========================================
+  function initVolunteerEbadge() {
+    const volunteerForm = document.getElementById('volunteerForm');
+    const ebadge = document.getElementById('volunteerEbadge');
+    if (!volunteerForm || !ebadge) return;
 
-      lucide.createIcons();
-    }
+    const ebadgeId = document.getElementById('ebadgeId');
+    const ebadgeName = document.getElementById('ebadgeName');
+    const ebadgeCity = document.getElementById('ebadgeCity');
+    const ebadgeRole = document.getElementById('ebadgeRole');
+    const ebadgeBlood = document.getElementById('ebadgeBlood');
+    const downloadButton = document.getElementById('downloadEbadge');
+    const groupButton = document.getElementById('joinWaGroup');
 
-    // ==========================================
-    // 6. Voice Dua Capsule (MediaRecorder)
-    // ==========================================
-    function initVoiceDuaCapsule() {
-      const startRecording = document.getElementById('startRecording');
-      const stopRecording = document.getElementById('stopRecording');
-      const recordedAudio = document.getElementById('recordedAudio');
-      const submittedVoices = document.getElementById('submittedVoices');
-      const capsuleName = document.getElementById('capsuleName');
-      const capsuleCity = document.getElementById('capsuleCity');
-      const submitDua = document.getElementById('submitDua');
-
-      if (!startRecording || !stopRecording || !recordedAudio || !submittedVoices || !capsuleName || !submitDua) return;
-
-      if (!window.MediaRecorder) {
-        alert('MediaRecorder API is not supported in your browser.');
+    async function downloadBadge() {
+      if (ebadge.classList.contains('hidden')) {
+        showToast('Generate your Khadim E-Badge first.', 'error');
+        return;
+      }
+      if (typeof window.html2canvas !== 'function') {
+        showToast('The PNG export library is not available.', 'error');
         return;
       }
 
-      let recordedBlobs = [];
+      const originalHtml = downloadButton ? downloadButton.innerHTML : '';
+      if (downloadButton) {
+        downloadButton.disabled = true;
+        downloadButton.innerHTML = '<i data-lucide="loader2" class="w-4 h-4 inline-block mr-2"></i>Preparing...';
+        refreshIcons();
+      }
 
-      startRecording.addEventListener('click', () => {
-        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-          state.mediaRecorder.stop();
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
         }
+        const canvas = await window.html2canvas(ebadge, {
+          backgroundColor: '#022C22',
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          onclone: function (clonedDocument) {
+            const clonedBadge = clonedDocument.getElementById('volunteerEbadge');
+            if (clonedBadge) clonedBadge.style.backgroundColor = '#022C22';
+          }
+        });
 
-        navigator.mediaDevices.getUserMedia({ audio: true })
-          .then(stream => {
-            state.mediaRecorder = new MediaRecorder(stream);
-            state.mediaRecorder.ondataavailable = event => {
-              if (event.data && event.data.size > 0) {
-                recordedBlobs.push(event.data);
-              }
-            };
+        const blob = await new Promise(function (resolve) {
+          canvas.toBlob(resolve, 'image/png');
+        });
+        if (!blob) throw new Error('The badge canvas could not be encoded.');
 
-            state.mediaRecorder.start();
-            recordedBlobs = [];
+        const badgeId = (ebadgeId ? ebadgeId.textContent : 'MKB-VOL').trim();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Mokib313-Khadim-Badge-' + badgeId + '.png';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
 
-            startRecording.disabled = true;
-            startRecording.innerHTML = '<i data-lucide="pause" class="w-5 h-5 inline-block"></i>Pausing';
-            stopRecording.disabled = false;
-            stopRecording.removeAttribute('disabled');
-          })
-          .catch(err => {
-            alert('Could not access microphone. Please allow microphone permissions.');
-            console.error('Camera/Microphone error:', err);
-          });
-      });
-
-      stopRecording.addEventListener('click', () => {
-        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-          state.mediaRecorder.stop();
+        showToast('Khadim E-Badge PNG downloaded.');
+      } catch (error) {
+        console.error('[Mokib 313] E-Badge PNG export failed:', error);
+        showToast('Could not export the E-Badge. Please try again.', 'error');
+      } finally {
+        if (downloadButton) {
+          downloadButton.disabled = false;
+          downloadButton.innerHTML = originalHtml;
+          refreshIcons();
         }
-      });
-
-      state.mediaRecorder.onstop = event => {
-        const audioBlob = new Blob(recordedBlobs, { type: 'audio/wav' });
-        const audioUrl = URL.createObjectURL(audioBlob);
-        recordedAudio.src = audioUrl;
-        recordedAudio.style.display = 'block';
-
-        startRecording.disabled = false;
-        startRecording.innerHTML = '<i data-lucide="mic" class="w-5 h-5 inline-block"></i>Start Recording';
-        stopRecording.disabled = true;
-
-        // Show audio player and hide voices list
-        recordedAudio.style.display = 'block';
-        submittedVoices.style.display = 'none';
-      };
-
-      // Submit dua
-      submitDua.addEventListener('click', () => {
-        const name = capsuleName.value.trim();
-        const city = capsuleCity.value.trim();
-
-        if (!name || !city) {
-          showToast('Please enter your name and city.', 'error');
-          return;
-        }
-
-        const voiceEntry = document.createElement('div');
-        voiceEntry.className = 'glass-card rounded-xl p-4 border border-amber-400/25 mb-3';
-        voiceEntry.innerHTML = `
-          <div class="flex items-start">
-            <div class="w-10 h-10 rounded-xl bg-emerald-600/20 flex items-center justify-center mr-3">
-              <i data-lucide="user" class="w-5 h-5 text-amber-400"></i>
-            </div>
-            <div>
-              <p class="text-amber-300 font-medium">${name}</p>
-              <p class="text-stone-300/70 text-xs">${city}</p>
-            </div>
-          </div>
-          <audio controls class="w-full mb-2">
-            <source src="${recordedAudio.src}" type="audio/wav">
-            Your browser does not support the audio element.
-          </audio>
-        </div>`;
-
-        submittedVoices.innerHTML = '';
-        submittedVoices.appendChild(voiceEntry);
-
-        showToast('Dua submitted to Pole 313 capsule!', 'success');
-
-        capsuleName.value = '';
-        capsuleCity.value = '';
-
-        lucide.createIcons();
-
-        submittedVoices.style.display = 'block';
-      });
+      }
     }
 
-    // ==========================================
-    // Initialize All
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-      initLanguageSwitcher();
-      initTabSwitcher();
-      initVolunteerEbadge();
-      initPackageCards();
-      initVoiceDuaCapsule();
+    volunteerForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!volunteerForm.checkValidity()) {
+        volunteerForm.reportValidity();
+        return;
+      }
 
-      // Initialize Lucide Icons
-      lucide.createIcons();
+      const name = (document.getElementById('volName')?.value || '').trim();
+      const cityCountry = (document.getElementById('volCityCountry')?.value || '').trim();
+      const whatsapp = (document.getElementById('volWhatsapp')?.value || '').trim();
+      const bloodGroup = document.getElementById('bloodGroup')?.value || '';
+      const khidmat = document.querySelector('input[name="khidmat"]:checked')?.value || 'water';
+
+      if (!name || !cityCountry || !whatsapp) {
+        showToast('Please complete your name, city and WhatsApp number.', 'error');
+        return;
+      }
+
+      const badgeId = 'MKB-VOL-' + Math.floor(1000 + Math.random() * 9000);
+      if (ebadgeId) ebadgeId.textContent = badgeId;
+      if (ebadgeName) ebadgeName.textContent = name;
+      if (ebadgeCity) ebadgeCity.textContent = cityCountry;
+      if (ebadgeRole) ebadgeRole.textContent = KHIDMAT_LABELS[khidmat] || 'Khidmat Volunteer';
+      if (ebadgeBlood) ebadgeBlood.textContent = bloodGroup || 'Not specified';
+
+      ebadge.classList.remove('hidden');
+      ebadge.dataset.badgeId = badgeId;
+      ebadge.dataset.volunteerName = name;
+      ebadge.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('Khadim E-Badge generated.');
+      refreshIcons();
     });
+
+    if (downloadButton) {
+      downloadButton.addEventListener('click', downloadBadge);
+    }
+
+    if (groupButton) {
+      groupButton.addEventListener('click', function () {
+        const name = (document.getElementById('volName')?.value || '').trim();
+        const message = 'Assalamu Alaikum. ' +
+          (name ? 'This is ' + name + '. ' : '') +
+          'I would like to join the Mokib 313 volunteers WhatsApp group.';
+        window.open(
+          'https://wa.me/' + (CONFIG.WHATSAPP_INDIA || '919997738272') +
+            '?text=' + encodeURIComponent(message),
+          '_blank',
+          'noopener'
+        );
+      });
+    }
+  }
+
+  // ==========================================
+  // 4. Karwan Package Cards
+  // ==========================================
+  function initPackageCards() {
+    const packageCards = document.getElementById('packageCards');
+    if (!packageCards) return;
+
+    packageCards.innerHTML = PROGRAMMES.map(function (programme) {
+      return '<div class="glass-card rounded-2xl p-5 border border-amber-400/25 shadow-xl text-center">' +
+        '<div class="w-12 h-12 rounded-xl bg-emerald-600/20 mx-auto mb-3 flex items-center justify-center">' +
+          '<i data-lucide="' + programme.icon + '" class="w-5 h-5 text-amber-400"></i>' +
+        '</div>' +
+        '<h3 class="text-amber-300 font-medium mb-2">' + escapeHtml(programme.name) + '</h3>' +
+        '<p class="text-stone-300/70 text-sm">' + escapeHtml(programme.desc) + '</p>' +
+        '<p class="text-amber-300 font-medium mt-2">' + escapeHtml(programme.price) + '</p>' +
+        '<button type="button" class="package-details-btn w-full px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm mt-2 hover:bg-amber-600/30 transition-colors" data-programme="' + programme.key + '">' +
+          '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>' +
+          'Select Programme' +
+        '</button>' +
+      '</div>';
+    }).join('');
+
+    packageCards.querySelectorAll('.package-details-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const key = button.getAttribute('data-programme');
+        const radio = document.querySelector('input[name="programme"][value="' + key + '"]');
+        if (!radio) return;
+        radio.checked = true;
+        state.currentProgramme = key;
+
+        const programme = PROGRAMMES.find(function (item) { return item.key === key; });
+        showToast('Selected: ' + (programme ? programme.name : 'Karwan programme'));
+
+        const form = document.getElementById('pilgrimageForm');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    refreshIcons();
+  }
+
+  // ==========================================
+  // 5. Karwan Booking Form
+  // ==========================================
+  function initKarwanBooking() {
+    const form = document.getElementById('pilgrimageForm');
+    const inquireButton = document.getElementById('inquireWa');
+    const confirmation = document.getElementById('bookingConfirmation');
+    const bookingSummary = document.getElementById('bookingSummary');
+    const bookingRef = document.getElementById('bookingRef');
+    const bookingWhatsappLink = document.getElementById('bookingWhatsappLink');
+    if (!form) return;
+
+    function programmeName(value) {
+      const found = PROGRAMMES.find(function (programme) { return programme.key === value; });
+      return found ? found.name : 'Karwan-e-Hussaini';
+    }
+
+    function travelMonthLabel(value) {
+      const parts = String(value || '').split('-');
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const month = Number(parts[1]);
+      if (!parts[0] || !month || !monthNames[month - 1]) return value || 'Not specified';
+      return monthNames[month - 1] + ' ' + parts[0];
+    }
+
+    function collectBooking() {
+      const programmeField = document.querySelector('input[name="programme"]:checked');
+      return {
+        name: (document.getElementById('pilgName')?.value || '').trim(),
+        whatsapp: (document.getElementById('pilgWhatsapp')?.value || '').trim(),
+        programme: programmeField ? programmeField.value : 'iraq',
+        travellers: (document.getElementById('travellers')?.value || '1').trim(),
+        passportStatus: (document.getElementById('passportStatus')?.value || '').trim(),
+        travelMonth: (document.getElementById('travelMonth')?.value || '').trim()
+      };
+    }
+
+    function buildWhatsappMessage(booking, reference) {
+      const lines = [
+        'Assalamu Alaikum, I would like to book a Karwan-e-Hussaini programme.',
+        reference ? 'Booking reference: ' + reference : '',
+        'Name: ' + (booking.name || '—'),
+        'WhatsApp: ' + (booking.whatsapp || '—'),
+        'Programme: ' + programmeName(booking.programme),
+        'Travellers: ' + (booking.travellers || '1'),
+        'Travel month: ' + travelMonthLabel(booking.travelMonth),
+        booking.passportStatus ? 'Passport status: ' + booking.passportStatus : ''
+      ].filter(Boolean);
+      return lines.join('\n');
+    }
+
+    function whatsappUrl(booking, reference) {
+      return 'https://wa.me/' + (CONFIG.WHATSAPP_INDIA || '919997738272') +
+        '?text=' + encodeURIComponent(buildWhatsappMessage(booking, reference));
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const booking = collectBooking();
+      if (!booking.name || !booking.whatsapp) {
+        showToast('Please enter your name and WhatsApp number.', 'error');
+        return;
+      }
+      if (booking.whatsapp.replace(/\D/g, '').length < 4) {
+        showToast('Please enter a valid WhatsApp number.', 'error');
+        return;
+      }
+
+      const year = new Date().getFullYear();
+      const reference = 'MKB-KRW-' + year + '-' + Math.floor(1000 + Math.random() * 9000);
+      const saved = readStore(KARWAN_KEY, []);
+      const bookings = Array.isArray(saved) ? saved : [];
+      bookings.unshift({
+        reference: reference,
+        name: booking.name,
+        whatsapp: booking.whatsapp,
+        programme: booking.programme,
+        travellers: Number(booking.travellers) || 1,
+        passportStatus: booking.passportStatus,
+        travelMonth: booking.travelMonth,
+        createdAt: Date.now()
+      });
+      writeStore(KARWAN_KEY, bookings.slice(0, 100));
+
+      if (confirmation) confirmation.style.display = 'block';
+      if (bookingSummary) {
+        bookingSummary.textContent =
+          booking.name + ' · ' + programmeName(booking.programme) + ' · ' +
+          (booking.travellers || '1') + ' traveller' +
+          (String(booking.travellers) === '1' ? '' : 's') + ' · ' +
+          travelMonthLabel(booking.travelMonth);
+      }
+      if (bookingRef) bookingRef.textContent = reference;
+      if (bookingWhatsappLink) bookingWhatsappLink.href = whatsappUrl(booking, reference);
+      if (confirmation) confirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      showToast('Karwan booking saved. Reference: ' + reference);
+    });
+
+    if (inquireButton) {
+      inquireButton.addEventListener('click', function () {
+        window.open(whatsappUrl(collectBooking(), ''), '_blank', 'noopener');
+      });
+    }
+  }
+
+  // ==========================================
+  // 6. Voice Dua Capsule (MediaRecorder)
+  // ==========================================
+  function initVoiceDuaCapsule() {
+    const startRecording = document.getElementById('startRecording');
+    const stopRecording = document.getElementById('stopRecording');
+    const recordedAudio = document.getElementById('recordedAudio');
+    const submittedVoices = document.getElementById('submittedVoices');
+    const capsuleName = document.getElementById('capsuleName');
+    const capsuleCity = document.getElementById('capsuleCity');
+    const submitDua = document.getElementById('submitDua');
+    const recordingStatus = document.getElementById('recordingStatus');
+    const audioPlayer = document.querySelector('.audio-player');
+    const submissionArea = document.querySelector('.submission-area');
+
+    if (!startRecording || !stopRecording || !recordedAudio || !submittedVoices ||
+        !capsuleName || !capsuleCity || !submitDua) {
+      return;
+    }
+
+    const supportsRecording = typeof window.MediaRecorder === 'function' &&
+      navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === 'function';
+
+    if (!supportsRecording) {
+      startRecording.disabled = true;
+      stopRecording.disabled = true;
+      if (recordingStatus) {
+        recordingStatus.textContent = 'Voice recording is not supported in this browser.';
+      }
+      return;
+    }
+
+    const MAX_RECORDING_MS = 15000;
+    const MIME_CANDIDATES = [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/mp4',
+      'audio/ogg;codecs=opus'
+    ];
+
+    let chunks = [];
+    let stream = null;
+    let timerId = null;
+    let startedAt = 0;
+
+    function setStatus(message) {
+      if (recordingStatus) recordingStatus.textContent = message;
+    }
+
+    function resetButtons() {
+      startRecording.disabled = false;
+      stopRecording.disabled = true;
+      startRecording.innerHTML = '<i data-lucide="mic" class="w-5 h-5 inline-block"></i><span>Start Recording</span>';
+      refreshIcons();
+    }
+
+    function clearTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function stopMicrophone() {
+      if (stream) {
+        stream.getTracks().forEach(function (track) {
+          track.stop();
+        });
+        stream = null;
+      }
+    }
+
+    function pickMimeType() {
+      if (typeof window.MediaRecorder.isTypeSupported !== 'function') return '';
+      return MIME_CANDIDATES.find(function (type) {
+        return window.MediaRecorder.isTypeSupported(type);
+      }) || '';
+    }
+
+    startRecording.addEventListener('click', function () {
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') return;
+
+      startRecording.disabled = true;
+      setStatus('Requesting microphone permission...');
+
+      navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(function (mediaStream) {
+        stream = mediaStream;
+        const preferredMimeType = pickMimeType();
+        let recorder;
+
+        try {
+          recorder = preferredMimeType
+            ? new window.MediaRecorder(stream, { mimeType: preferredMimeType })
+            : new window.MediaRecorder(stream);
+        } catch (error) {
+          recorder = new window.MediaRecorder(stream);
+        }
+
+        state.mediaRecorder = recorder;
+        state.mediaStream = stream;
+        state.recordedBlob = null;
+        state.recordedUrl = null;
+        state.recordedMimeType = recorder.mimeType || preferredMimeType || 'audio/webm';
+        chunks = [];
+
+        if (audioPlayer) audioPlayer.style.display = 'none';
+        if (submissionArea) submissionArea.style.display = 'none';
+
+        recorder.ondataavailable = function (event) {
+          if (event.data && event.data.size > 0) {
+            chunks.push(event.data);
+          }
+        };
+
+        recorder.onerror = function (event) {
+          const error = event && event.error;
+          console.error('[Mokib 313] Voice recording error:', error);
+          clearTimer();
+          stopMicrophone();
+          state.mediaRecorder = null;
+          state.mediaStream = null;
+          resetButtons();
+          setStatus('Recording failed. Please try again.');
+          showToast('Voice recording failed. Please try again.', 'error');
+        };
+
+        recorder.onstop = function () {
+          clearTimer();
+          stopMicrophone();
+          state.mediaRecorder = null;
+          state.mediaStream = null;
+          resetButtons();
+
+          const mimeType = recorder.mimeType || state.recordedMimeType || 'audio/webm';
+          const blob = new Blob(chunks, { type: mimeType });
+          chunks = [];
+
+          if (!blob.size) {
+            setStatus('No audio was recorded. Please try again.');
+            showToast('No audio was recorded. Please try again.', 'error');
+            return;
+          }
+
+          state.recordedBlob = blob;
+          state.recordedMimeType = mimeType;
+          state.recordedUrl = URL.createObjectURL(blob);
+          recordedAudio.src = state.recordedUrl;
+          if (audioPlayer) audioPlayer.style.display = 'block';
+          if (submissionArea) submissionArea.style.display = 'block';
+
+          const kilobytes = Math.max(1, Math.round(blob.size / 1024));
+          setStatus('Recording ready (' + kilobytes + ' KB). Play it back, then submit.');
+        };
+
+        recorder.start();
+        startedAt = Date.now();
+        startRecording.disabled = true;
+        stopRecording.disabled = false;
+        startRecording.innerHTML = '<i data-lucide="mic" class="w-5 h-5 inline-block"></i><span>Recording…</span>';
+        setStatus('Recording… 0:00 / 0:15');
+        refreshIcons();
+
+        timerId = window.setInterval(function () {
+          if (!recorder || recorder.state === 'inactive') {
+            clearTimer();
+            return;
+          }
+          const elapsed = Date.now() - startedAt;
+          const seconds = Math.min(15, Math.floor(elapsed / 1000));
+          setStatus('Recording… 0:' + String(seconds).padStart(2, '0') + ' / 0:15');
+          if (elapsed >= MAX_RECORDING_MS) {
+            try {
+              recorder.stop();
+            } catch (error) {
+              // The stop handler will clean up.
+            }
+          }
+        }, 250);
+      }).catch(function (error) {
+        console.error('[Mokib 313] Microphone access failed:', error);
+        startRecording.disabled = false;
+        setStatus('Microphone access was not available. Please allow microphone permissions and try again.');
+        showToast('Could not access the microphone. Please allow microphone permissions.', 'error');
+      });
+    });
+
+    stopRecording.addEventListener('click', function () {
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        stopRecording.disabled = true;
+        setStatus('Finishing recording...');
+        state.mediaRecorder.stop();
+      } else {
+        setStatus('No active recording.');
+      }
+    });
+
+    submitDua.addEventListener('click', function () {
+      if (!state.recordedBlob || !state.recordedUrl) {
+        showToast('Record a dua before submitting.', 'error');
+        setStatus('Record a dua first.');
+        return;
+      }
+
+      const nameValue = capsuleName.value.trim();
+      const cityValue = capsuleCity.value.trim();
+      if (!nameValue || !cityValue) {
+        showToast('Please enter your name and city.', 'error');
+        if (!nameValue) capsuleName.focus();
+        else capsuleCity.focus();
+        return;
+      }
+
+      const placeholder = document.getElementById('voicePlaceholder');
+      if (placeholder) placeholder.remove();
+
+      const voiceEntry = document.createElement('div');
+      voiceEntry.className = 'glass-card rounded-xl p-4 border border-amber-400/25 mb-3';
+      voiceEntry.innerHTML =
+        '<div class="flex items-start">' +
+          '<div class="w-10 h-10 rounded-xl bg-emerald-600/20 flex items-center justify-center mr-3">' +
+            '<i data-lucide="user" class="w-5 h-5 text-amber-400"></i>' +
+          '</div>' +
+          '<div>' +
+            '<p class="text-amber-300 font-medium">' + escapeHtml(nameValue) + '</p>' +
+            '<p class="text-stone-300/70 text-xs">' + escapeHtml(cityValue) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<audio controls preload="metadata" class="w-full mt-2" src="' + state.recordedUrl + '">' +
+          'Your browser does not support the audio element.' +
+        '</audio>';
+
+      submittedVoices.insertBefore(voiceEntry, submittedVoices.firstChild);
+      submittedVoices.style.display = 'block';
+
+      capsuleName.value = '';
+      capsuleCity.value = '';
+      if (submissionArea) submissionArea.style.display = 'none';
+      if (audioPlayer) audioPlayer.style.display = 'none';
+      state.recordedBlob = null;
+      state.recordedUrl = null;
+      setStatus('Dua submitted to the Pole 313 capsule. You can record another.');
+      showToast('Dua submitted to Pole 313 capsule!');
+      refreshIcons();
+    });
+  }
+
+  // ==========================================
+  // Initialize All
+  // ==========================================
+  document.addEventListener('DOMContentLoaded', function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+    [
+      initLanguageSwitcher,
+      initTabSwitcher,
+      initPackageCards,
+      initVolunteerEbadge,
+      initKarwanBooking,
+      initVoiceDuaCapsule
+    ].forEach(function (init) {
+      try {
+        init();
+      } catch (error) {
+        console.error('[Mokib 313] Initialisation failed:', error);
+      }
+    });
+
+    refreshIcons();
+  });
+})();
+
   </script>
 </body>
 </html>

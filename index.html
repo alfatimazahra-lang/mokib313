@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Serving the Zawwar of Imam Hussain (A.S.)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
@@ -92,7 +93,7 @@
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-2">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
-          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+          <i data-lucide="mosque" class="w-5 h-5 text-amber-500"></i>
         </div>
         <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
@@ -371,7 +372,7 @@
         <!-- Drinking Water -->
         <div class="glass-card rounded-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
           <div class="w-14 h-14 rounded-xl bg-emerald-600/20 mx-auto mb-4 flex items-center justify-center">
-            <i data-lucide="tint" class="w-7 h-7 text-amber-400"></i>
+            <i data-lucide="droplet" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Drinking Water</h3>
           <p class="text-stone-300 data-sm leading-relaxed">Sealed drinking-water cups distributed throughout the service period</p>
@@ -380,7 +381,7 @@
         <!-- Indian Masala Tea -->
         <div class="glass-card rounded-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
           <div class="w-14 h-14 rounded-xl bg-amber-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="tea" class="w-7 h-7 text-amber-400"></i>
+            <i data-lucide="cup-soda" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Indian Masala Tea</h3>
           <p class="text-stone-300 data-sm leading-relaxed">Hot Indian masala tea served with warmth and hospitality</p>
@@ -407,7 +408,7 @@
         <!-- Fresh Fruits -->
         <div class="glass-card rounded-xl p-6 text-center border border-amber-400/25 hover:shadow-lg hover:transition-shadow">
           <div class="w-14 h-14 rounded-xl bg-emerald-600/20 flex items-center justify-center mb-4">
-            <i data-lucide="fruit" class="w-7 h-7 text-amber-400"></i>
+            <i data-lucide="apple" class="w-7 h-7 text-amber-400"></i>
           </div>
           <h3 class="text-xl font-semibold mb-2">Fresh Fruits</h3>
           <p class="text-stone-300 data-sm leading-relaxed">Fresh fruit distributed to provide nourishment and refreshment</p>
@@ -438,20 +439,23 @@
             <p class="text-amber-400 data-sm data-font-medium mb-2">Your Choice:</p>
             <div class="space-y-2">
               <label class="relative">
-                <input type="radio" name="niyaaz-type" value="candle" class="absolute opacity-0 pointer-events-none w-full h-full">
+                <input type="radio" name="niyaaz-type" value="candle" checked class="absolute opacity-0 pointer-events-none w-full h-full">
                 <div class="px-4 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
-                  <i data-lucide="candle-flame" class="w-4 h-4 inline-block mr-2"></i>
+                  <i data-lucide="flame" class="w-4 h-4 inline-block mr-2"></i>
                   Light a Golden Candle
                 </div>
               </label>
               <label class="relative">
                 <input type="radio" name="niyaaz-type" value="tea" class="absolute opacity-0 pointer-events-none w-full h-full">
                 <div class="px-4 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
-                  <i data-lucide="tea" class="w-4 h-4 inline-block mr-2"></i>
+                  <i data-lucide="cup-soda" class="w-4 h-4 inline-block mr-2"></i>
                   Offer Indian Masala Tea
                 </div>
               </label>
             </div>
+            <button id="addNiyaazBtn" type="button" class="mt-3 w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              Offer on the Wall
+            </button>
           </div>
 
           <div id="niyaaz-wall" class="space-y-3">
@@ -465,21 +469,22 @@
           <p class="text-stone-300 mb-4">Share an anonymous prayer and click "Ameen — I Prayed for You" for others.</p>
 
           <div class="glass-card rounded-xl p-6" style="border-color: var(--amber-500/20);">
-            <p class="text-amber-400 data-sm data-font-medium mb-2" id="dua-preview">"A sincere prayer for a fellow Momin..."</p>
-            <button id="ameen-btn" class="w-full px-4 py-2 rounded-lg bg-amber-600 data-amber-100 data-font-medium data-sm data-hover:bg-amber-700 data-transition-colors">
+            <p class="text-amber-400 text-sm font-medium mb-2" id="dua-preview">"A sincere prayer for a fellow Momin..."</p>
+            <button id="ameen-btn" type="button" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>
               <span>Ameen — I Prayed for You</span>
               <span id="ameen-counter" class="ml-2 text-amber-300">0</span>
             </button>
           </div>
 
-            <textarea id="dua-input" class="w-full data-full data-px-4 data-py-3 data-rounded-xl data-border data-amber-400/30 data-text-white data-placeholder-stone-400 data-resize-none data-min-h-[120px]" placeholder="Share an anonymous prayer request..."></textarea>
-            <button id="post-dua-btn" class="mt-4 w-full data-full data-px-4 data-py-2 data-rounded-lg data-bg-amber-600 data-amber-100 data-font-medium data-sm data-hover:bg-amber-700 data-transition-colors">
+          <div class="glass-card rounded-xl p-6 mt-4" style="border-color: var(--amber-500/20);">
+            <textarea id="dua-input" maxlength="500" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 resize-none min-h-[120px] focus:outline-none focus:ring-2 focus:ring-amber-500/30" placeholder="Share an anonymous prayer request..."></textarea>
+            <button id="post-dua-btn" type="button" class="mt-4 w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
               <i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>
               Post Anonymous Prayer
             </button>
 
-            <div id="dua-history" class="mt-4 space-y-2 data-max-h-40 data-overflow-y-auto">
+            <div id="dua-history" class="mt-4 space-y-2 max-h-40 overflow-y-auto">
               <!-- Prayer history appears here -->
             </div>
           </div>
@@ -528,336 +533,773 @@
 
   <!-- ============= SCRIPTS ============= -->
   <script>
-    // ==========================================
-    // Core State & Configuration
-    // ==========================================
-    const CONFIG = {
-      ARBAEEN_TARGET_DATE: '2027-07-24T18:00:00+03:00',
-      UPI_ID: '7417382424-2@ybl',
-      WHATSAPP_INDIA: '919997738272',
-      WHATSAPP_KUWAIT: '96567684580'
-    };
+(function () {
+  'use strict';
 
-    let state = {
-      isLive: false,
-      prayerCity: 'Najaf',
-      duaSwapCount: 0,
-      candleCount: 0
-    };
+  // ==========================================
+  // Core State & Configuration
+  // ==========================================
+  const CONFIG = {
+    ARBAEEN_TARGET_DATE: '2027-07-24T18:00:00+03:00',
+    UPI_ID: '7417382424-2@ybl',
+    WHATSAPP_INDIA: '919997738272',
+    WHATSAPP_KUWAIT: '96567684580'
+  };
 
-    // ==========================================
-    // 1. Service Worker Registration (SAFE - no syntax errors)
-    // ==========================================
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const WALL_KEY = 'mokib313-niyaaz-wall';
+  const DUA_KEY = 'mokib313-dua-swap';
+  const DUA_CURRENT_KEY = 'mokib313-dua-swap-current';
+  const PRAYER_CACHE_KEY = 'mokib313-prayer-cache';
+
+  const state = {
+    isLive: false,
+    prayerCity: 'Najaf',
+    duaSwapCount: 0,
+    candleCount: 0,
+    wall: [],
+    duas: [],
+    currentDuaId: null
+  };
+
+  let ambientAudioContext = null;
+  let ambientSource = null;
+
+  // ==========================================
+  // Shared Helpers
+  // ==========================================
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      // Storage can be unavailable in private browsing or on file://.
+    }
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      try {
+        window.lucide.createIcons();
+      } catch (error) {
+        console.warn('[Mokib 313] Icons could not be rendered:', error);
+      }
+    }
+  }
+
+  function showToast(message, type) {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toast-container';
+      document.body.appendChild(container);
     }
 
-    // ==========================================
-    // 2. Language Switcher (EN/UR)
-    // ==========================================
-    function initLanguageSwitcher() {
-      const savedLang = localStorage.getItem('mokib313-lang');
-      const htmlEl = document.documentElement;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    if (type === 'error') {
+      toast.style.borderColor = 'rgba(239, 68, 68, 0.55)';
+    }
+    container.appendChild(toast);
 
-      if (savedLang) {
-        htmlEl.setAttribute('data-lang', savedLang);
-        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
-      }
+    window.setTimeout(function () {
+      toast.remove();
+    }, 3200);
+  }
 
-      const langToggle = document.getElementById('langToggle');
-      if (!langToggle) return;
+  // ==========================================
+  // 1. Language Switcher (EN/UR)
+  // ==========================================
+  function initLanguageSwitcher() {
+    const langToggle = document.getElementById('langToggle');
+    const htmlEl = document.documentElement;
+    let savedLang = null;
+    try {
+      savedLang = localStorage.getItem('mokib313-lang');
+    } catch (error) {
+      savedLang = null;
+    }
 
-      langToggle.addEventListener('click', (e) => {
-        e.preventDefault();
-        const currentLang = htmlEl.getAttribute('data-lang');
+    const initialLang = savedLang === 'ur' ? 'ur' : 'en';
+    htmlEl.setAttribute('data-lang', initialLang);
+    htmlEl.setAttribute('lang', initialLang);
+    htmlEl.setAttribute('dir', initialLang === 'ur' ? 'rtl' : 'ltr');
+
+    if (langToggle) {
+      langToggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        const currentLang = htmlEl.getAttribute('data-lang') === 'ur' ? 'ur' : 'en';
         const newLang = currentLang === 'en' ? 'ur' : 'en';
 
         htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('lang', newLang);
         htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
-        localStorage.setItem('mokib313-lang', newLang);
+        try {
+          localStorage.setItem('mokib313-lang', newLang);
+        } catch (error) {
+          // Ignore storage failures; the language still switches for this view.
+        }
 
         swapLanguageElements(newLang);
       });
-
-      const currentLang = htmlEl.getAttribute('data-lang') || 'en';
-      swapLanguageElements(currentLang);
     }
 
-    function swapLanguageElements(currentLang) {
-      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
-        if (currentLang === 'en') {
-          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
-          if (el.hasAttribute('data-en')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; }, 300);
-          }
-        } else {
-          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
-          if (el.hasAttribute('data-ur')) {
-            el.style.opacity = '1';
-          }
-          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
-            el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; }, 300);
-          }
-        }
-      });
+    swapLanguageElements(initialLang);
+  }
 
-      const langText = document.getElementById('langText');
-      const langTextEn = document.getElementById('langTextEn');
-      if (langText && langTextEn) {
-        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
-        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+  function swapLanguageElements(currentLang) {
+    document.querySelectorAll('[data-en],[data-ur]').forEach(function (el) {
+      if (currentLang === 'en') {
+        el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+        if (el.hasAttribute('data-en')) {
+          el.style.opacity = '1';
+        }
+        if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
+      } else {
+        el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+        if (el.hasAttribute('data-ur')) {
+          el.style.opacity = '1';
+        }
+        if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+          el.style.opacity = '0';
+          window.setTimeout(function () { el.style.display = 'none'; }, 300);
+        }
+      }
+    });
+
+    const langText = document.getElementById('langText');
+    const langTextEn = document.getElementById('langTextEn');
+    if (langText && langTextEn) {
+      langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+      langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+    }
+  }
+
+  // ==========================================
+  // 2. Live Arbaeen Countdown
+  // ==========================================
+  function initCountdown() {
+    const targetTime = new Date(CONFIG.ARBAEEN_TARGET_DATE).getTime();
+    if (!Number.isFinite(targetTime)) return;
+
+    const daysEl = document.getElementById('countdown-days');
+    const hoursEl = document.getElementById('countdown-hours');
+    const minutesEl = document.getElementById('countdown-minutes');
+    const secondsEl = document.getElementById('countdown-seconds');
+    const liveNow = document.getElementById('live-now');
+
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    const countdownCards = [
+      daysEl.parentElement,
+      hoursEl.parentElement,
+      minutesEl.parentElement,
+      secondsEl.parentElement
+    ].filter(Boolean);
+
+    function showLiveIndicator() {
+      if (!liveNow) return;
+      liveNow.classList.remove('hidden');
+      liveNow.style.display = 'block';
+      liveNow.textContent = 'LIVE NOW: Serving Zawwar at Pole 313';
+    }
+
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+
+      if (diff <= 0) {
+        countdownCards.forEach(function (card) {
+          card.style.display = 'none';
+        });
+        showLiveIndicator();
+        if (!state.isLive) {
+          state.isLive = true;
+        }
+        return true;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+
+      if (!state.isLive && diff < 86400000) {
+        showLiveIndicator();
+        state.isLive = true;
+      }
+
+      return false;
+    }
+
+    if (updateCountdown()) return;
+    const timer = window.setInterval(function () {
+      if (updateCountdown()) {
+        window.clearInterval(timer);
+      }
+    }, 1000);
+  }
+
+  // ==========================================
+  // 3. Live Jafari Prayer Times (Najaf / Karbala)
+  // ==========================================
+  const PRAYER_ELEMENTS = {
+    fajr: 'prayer-fajr-time',
+    shuruq: 'prayer-shuruq-time',
+    dhuhr: 'prayer-dhuhr-time',
+    asr: 'prayer-asr-time',
+    maghrib: 'prayer-maghrib-time',
+    isha: 'prayer-isha-time',
+    midnight: 'prayer-midnight-time'
+  };
+
+  const FALLBACK_TIMES = {
+    fajr: '05:15',
+    shuruq: '06:45',
+    dhuhr: '12:30',
+    asr: '04:15',
+    maghrib: '07:30',
+    isha: '08:45',
+    midnight: '00:30'
+  };
+
+  function localHijriDate() {
+    try {
+      const formatted = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(new Date());
+      return /AH$/.test(formatted) ? formatted : formatted + ' AH';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function cleanApiTime(value) {
+    const match = String(value == null ? '' : value).trim().match(/^(\d{1,2}:\d{2})/);
+    return match ? match[1] : null;
+  }
+
+  function buildTimes(rawTimings, hijri) {
+    const source = rawTimings || {};
+    const result = {
+      fajr: cleanApiTime(source.Fajr),
+      shuruq: cleanApiTime(source.Sunrise),
+      dhuhr: cleanApiTime(source.Dhuhr),
+      asr: cleanApiTime(source.Asr),
+      maghrib: cleanApiTime(source.Maghrib),
+      isha: cleanApiTime(source.Isha),
+      midnight: cleanApiTime(source.Midnight),
+      hijriDate: ''
+    };
+
+    if (hijri && typeof hijri === 'object') {
+      const month = hijri.month && (hijri.month.en || hijri.month);
+      if (hijri.day && month && hijri.year) {
+        result.hijriDate = hijri.day + ' ' + month + ' ' + hijri.year + ' AH';
+      }
+    }
+    if (!result.hijriDate) {
+      result.hijriDate = localHijriDate();
+    }
+
+    return result;
+  }
+
+  function displayPrayerTimes(times, city) {
+    if (!times) return;
+    const fallback = FALLBACK_TIMES;
+    Object.keys(PRAYER_ELEMENTS).forEach(function (key) {
+      const el = document.getElementById(PRAYER_ELEMENTS[key]);
+      if (!el) return;
+      const value = cleanApiTime(times[key]) || fallback[key];
+      el.textContent = value;
+    });
+
+    const hijriEl = document.getElementById('prayer-hijri-date');
+    if (hijriEl) {
+      hijriEl.textContent = times.hijriDate || localHijriDate();
+    }
+  }
+
+  function cachedPrayerTimes(city) {
+    const cache = readStore(PRAYER_CACHE_KEY, {});
+    const saved = cache && typeof cache === 'object' ? cache[city] : null;
+    return saved && typeof saved === 'object' ? saved : null;
+  }
+
+  function cachePrayerTimes(city, times) {
+    const cache = readStore(PRAYER_CACHE_KEY, {});
+    const nextCache = cache && typeof cache === 'object' ? cache : {};
+    nextCache[city] = times;
+    writeStore(PRAYER_CACHE_KEY, nextCache);
+  }
+
+  function fallbackForCity(city) {
+    return {
+      fajr: FALLBACK_TIMES.fajr,
+      shuruq: FALLBACK_TIMES.shuruq,
+      dhuhr: FALLBACK_TIMES.dhuhr,
+      asr: FALLBACK_TIMES.asr,
+      maghrib: FALLBACK_TIMES.maghrib,
+      isha: FALLBACK_TIMES.isha,
+      midnight: FALLBACK_TIMES.midnight,
+      hijriDate: localHijriDate()
+    };
+  }
+
+  function initPrayerTimes() {
+    const cityButtons = document.querySelectorAll('#city-najaf, #city-karbala');
+    if (!cityButtons.length) return;
+
+    async function fetchPrayerTimes(city) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(function () {
+        controller.abort();
+      }, 12000);
+
+      try {
+        const url = 'https://api.aladhan.com/v1/timingsByCity?city=' +
+          encodeURIComponent(city) +
+          '&country=Iraq&method=0';
+        const response = await fetch(url, {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error('Prayer API returned HTTP ' + response.status);
+        }
+
+        const payload = await response.json();
+        const data = payload && payload.data;
+        if (!data || !data.timings) {
+          throw new Error('Prayer API returned no timings');
+        }
+
+        const times = buildTimes(data.timings, data.date && data.date.hijri);
+        if (!times.fajr) {
+          throw new Error('Prayer API returned an incomplete response');
+        }
+
+        cachePrayerTimes(city, times);
+        return times;
+      } catch (error) {
+        console.warn('[Mokib 313] Live prayer times unavailable for ' + city + ':', error.message || error);
+        return null;
+      } finally {
+        window.clearTimeout(timeout);
       }
     }
 
-    // ==========================================
-    // 2. Live Arbaeen Countdown (IMMEDIATE on load, no crashes)
-    // ==========================================
-    function initCountdown() {
-      const targetDate = new Date(CONFIG.ARBAEEN_TARGET_DATE);
-      const daysEl = document.getElementById('countdown-days');
-      const hoursEl = document.getElementById('countdown-hours');
-      const minutesEl = document.getElementById('countdown-minutes');
-      const secondsEl = document.getElementById('countdown-seconds');
-      const liveNow = document.getElementById('live-now');
+    function setActiveCity(city) {
+      cityButtons.forEach(function (button) {
+        const isActive = button.getAttribute('data-city') === city;
+        button.classList.toggle('bg-amber-600/20', isActive);
+        button.classList.toggle('bg-amber-600/10', !isActive);
+        button.classList.toggle('text-amber-300', true);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
 
-      if (!daysEl) return;
+    function showCity(city) {
+      state.prayerCity = city;
+      setActiveCity(city);
+      displayPrayerTimes(cachedPrayerTimes(city) || fallbackForCity(city), city);
+      fetchPrayerTimes(city).then(function (times) {
+        if (times && state.prayerCity === city) {
+          displayPrayerTimes(times, city);
+        }
+      });
+    }
 
-      function updateCountdown() {
-        const now = new Date();
-        const diff = targetDate - now;
+    cityButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        showCity(button.getAttribute('data-city') || 'Najaf');
+      });
+    });
 
-        if (diff <= 0) {
-          if (daysEl.parentElement) daysEl.parentElement.style.display = 'none';
-          if (liveNow) liveNow.style.display = 'block';
-          liveNow.innerHTML = '🔴 LIVE NOW: Serving Zawwar at Pole 313';
-          state.isLive = true;
+    // Instant fallback so "--:--" is never visible, then replace with live data.
+    showCity('Najaf');
+  }
+
+  // ==========================================
+  // 4. Sensory Mode (Ambient Wind)
+  // ==========================================
+  function initSensoryMode() {
+    const sensoryBtn = document.getElementById('sensoryBtn');
+    if (!sensoryBtn) return;
+
+    sensoryBtn.addEventListener('click', function () {
+      const enabled = document.body.classList.toggle('sensory-mode');
+      if (enabled) {
+        startAmbientSound();
+      } else {
+        stopAmbientSound();
+      }
+    });
+  }
+
+  function startAmbientSound() {
+    try {
+      if (ambientAudioContext) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      ambientAudioContext = new AudioContextClass();
+      const bufferSize = 44100 * 2;
+      const buffer = ambientAudioContext.createBuffer(1, bufferSize, 44100);
+      const output = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i += 1) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      ambientSource = ambientAudioContext.createBufferSource();
+      ambientSource.buffer = buffer;
+
+      const filter = ambientAudioContext.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 350;
+
+      ambientSource.connect(filter);
+      filter.connect(ambientAudioContext.destination);
+      ambientSource.start(0);
+
+      const now = ambientAudioContext.currentTime;
+      filter.frequency.setValueAtTime(350, now);
+      filter.frequency.exponentialRampToValueAtTime(80, now + 8);
+    } catch (error) {
+      console.warn('[Mokib 313] Ambient sound unavailable:', error);
+    }
+  }
+
+  function stopAmbientSound() {
+    try {
+      if (ambientSource) {
+        try { ambientSource.stop(); } catch (error) { /* already stopped */ }
+        ambientSource = null;
+      }
+      if (ambientAudioContext) {
+        const context = ambientAudioContext;
+        ambientAudioContext = null;
+        context.close().catch(function () {});
+      }
+    } catch (error) {
+      ambientAudioContext = null;
+      ambientSource = null;
+    }
+  }
+
+  // ==========================================
+  // 5. Virtual Niyaz & Candle Wall
+  // ==========================================
+  function seedWall() {
+    const now = Date.now();
+    return [
+      { type: 'tea', ts: now - 42 * 60000 },
+      { type: 'candle', ts: now - 2 * 3600000 }
+    ];
+  }
+
+  function loadWall() {
+    const saved = readStore(WALL_KEY, null);
+    if (!Array.isArray(saved)) return seedWall();
+    const valid = saved.filter(function (entry) {
+      return entry &&
+        (entry.type === 'candle' || entry.type === 'tea') &&
+        typeof entry.ts === 'number' &&
+        Number.isFinite(entry.ts);
+    }).slice(0, 30);
+    return valid.length ? valid : seedWall();
+  }
+
+  function wallTitle(type) {
+    return type === 'tea'
+      ? 'Indian Masala Tea offered for the Zawwar'
+      : 'Golden candle lit for the Zawwar';
+  }
+
+  function relativeTime(timestamp) {
+    const elapsed = Math.max(0, Date.now() - timestamp);
+    if (elapsed < 60000) return 'just now';
+    if (elapsed < 3600000) return Math.floor(elapsed / 60000) + 'm ago';
+    if (elapsed < 86400000) return Math.floor(elapsed / 3600000) + 'h ago';
+    return Math.floor(elapsed / 86400000) + 'd ago';
+  }
+
+  function renderWall() {
+    const wall = document.getElementById('niyaaz-wall');
+    if (!wall) return;
+    wall.textContent = '';
+
+    state.wall.slice(0, 30).forEach(function (entry) {
+      const card = document.createElement('div');
+      card.className = 'glass-card rounded-xl p-4 border border-amber-400/25 flex items-start gap-3';
+      card.setAttribute('data-type', entry.type);
+
+      const icon = document.createElement('div');
+      icon.className = 'w-10 h-10 rounded-xl bg-amber-600/20 flex items-center justify-center text-xl shrink-0';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = entry.type === 'tea' ? '🍵' : '🕯️';
+
+      const body = document.createElement('div');
+      const title = document.createElement('p');
+      title.className = 'text-amber-300 font-medium';
+      title.textContent = wallTitle(entry.type);
+      const meta = document.createElement('p');
+      meta.className = 'text-stone-400 text-xs mt-1';
+      meta.textContent = "A Momin's offering • " + relativeTime(entry.ts);
+
+      body.appendChild(title);
+      body.appendChild(meta);
+      card.appendChild(icon);
+      card.appendChild(body);
+      wall.appendChild(card);
+    });
+  }
+
+  function initNiyaazWall() {
+    state.wall = loadWall();
+    renderWall();
+
+    const addButton = document.getElementById('addNiyaazBtn');
+    if (!addButton) return;
+
+    addButton.addEventListener('click', function () {
+      const selected = document.querySelector('input[name="niyaaz-type"]:checked');
+      const type = selected && selected.value === 'tea' ? 'tea' : 'candle';
+
+      state.wall.unshift({ type: type, ts: Date.now() });
+      state.wall = state.wall.slice(0, 30);
+      state.candleCount += 1;
+      writeStore(WALL_KEY, state.wall);
+      renderWall();
+
+      showToast(type === 'tea'
+        ? 'Your Indian Masala Tea offering is on the wall.'
+        : 'Your golden candle is on the wall.');
+    });
+  }
+
+  // ==========================================
+  // 6. Stranger Dua Swap
+  // ==========================================
+  function seedDuas() {
+    const now = Date.now();
+    return [
+      {
+        id: 'seed-dua-1',
+        text: 'Ya Allah, grant safe passage and strength to every pilgrim walking towards Karbala.',
+        ameen: 12,
+        ts: now - 35 * 60000
+      },
+      {
+        id: 'seed-dua-2',
+        text: 'Ya Imam Hussain (A.S.), keep every mother waiting at home patient and hopeful.',
+        ameen: 8,
+        ts: now - 3 * 3600000
+      },
+      {
+        id: 'seed-dua-3',
+        text: 'O Allah, accept the khidmat of every volunteer serving the Zawwar at Pole 313.',
+        ameen: 15,
+        ts: now - 7 * 3600000
+      }
+    ];
+  }
+
+  function loadDuas() {
+    const saved = readStore(DUA_KEY, null);
+    if (!Array.isArray(saved)) return seedDuas();
+
+    const valid = saved.filter(function (entry) {
+      return entry &&
+        typeof entry.id === 'string' &&
+        typeof entry.text === 'string' &&
+        entry.text.trim().length > 0 &&
+        typeof entry.ts === 'number';
+    }).slice(0, 20).map(function (entry) {
+      return {
+        id: entry.id,
+        text: entry.text.slice(0, 500),
+        ameen: Number.isFinite(Number(entry.ameen)) ? Math.max(0, Number(entry.ameen)) : 0,
+        ts: entry.ts
+      };
+    });
+
+    return valid.length ? valid : seedDuas();
+  }
+
+  function currentDua() {
+    return state.duas.find(function (entry) {
+      return entry.id === state.currentDuaId;
+    }) || state.duas[0] || null;
+  }
+
+  function renderDuaPreview() {
+    const preview = document.getElementById('dua-preview');
+    const counter = document.getElementById('ameen-counter');
+    const item = currentDua();
+    if (preview) {
+      preview.textContent = item ? '"' + item.text + '"' : '"A sincere prayer for a fellow Momin..."';
+    }
+    if (counter) {
+      counter.textContent = item ? String(item.ameen) : '0';
+    }
+  }
+
+  function renderDuaHistory() {
+    const history = document.getElementById('dua-history');
+    if (!history) return;
+    history.textContent = '';
+
+    state.duas.slice(0, 8).forEach(function (item) {
+      const isCurrent = item.id === state.currentDuaId;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'w-full text-left rounded-lg px-3 py-2 border transition-colors ' +
+        (isCurrent
+          ? 'bg-amber-600/15 border-amber-400/50'
+          : 'bg-emerald-950/40 border-amber-400/20 hover:border-amber-400/50');
+      button.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+
+      const text = document.createElement('p');
+      text.className = 'text-stone-300 text-sm';
+      text.textContent = item.text;
+
+      const meta = document.createElement('p');
+      meta.className = 'text-amber-300/70 text-xs mt-1';
+      meta.textContent = item.ameen + ' Ameen' + (isCurrent ? ' • Now showing' : ' • Tap to swap');
+
+      button.appendChild(text);
+      button.appendChild(meta);
+      button.addEventListener('click', function () {
+        state.currentDuaId = item.id;
+        try {
+          localStorage.setItem(DUA_CURRENT_KEY, item.id);
+        } catch (error) {
+          // Ignore storage failures.
+        }
+        renderDuaPreview();
+        renderDuaHistory();
+      });
+
+      history.appendChild(button);
+    });
+  }
+
+  function initDuaSwap() {
+    state.duas = loadDuas();
+    let savedId = null;
+    try {
+      savedId = localStorage.getItem(DUA_CURRENT_KEY);
+    } catch (error) {
+      savedId = null;
+    }
+    state.currentDuaId = state.duas.some(function (item) { return item.id === savedId; })
+      ? savedId
+      : state.duas[0].id;
+
+    renderDuaPreview();
+    renderDuaHistory();
+
+    const ameenButton = document.getElementById('ameen-btn');
+    if (ameenButton) {
+      ameenButton.addEventListener('click', function () {
+        const item = currentDua();
+        if (!item) return;
+        item.ameen += 1;
+        state.duaSwapCount += 1;
+        writeStore(DUA_KEY, state.duas);
+        renderDuaPreview();
+        renderDuaHistory();
+        showToast('Ameen. May your dua be accepted.');
+      });
+    }
+
+    const postButton = document.getElementById('post-dua-btn');
+    const input = document.getElementById('dua-input');
+    if (postButton && input) {
+      postButton.addEventListener('click', function () {
+        const text = input.value.trim();
+        if (!text) {
+          showToast('Please write a prayer before posting.', 'error');
+          input.focus();
+          return;
+        }
+        if (text.length > 500) {
+          showToast('Please keep the prayer under 500 characters.', 'error');
+          input.focus();
           return;
         }
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        if (daysEl) daysEl.textContent = (days < 10 ? '0' : '') + days;
-        if (hoursEl) hoursEl.textContent = (hours < 10 ? '0' : '') + hours;
-        if (minutesEl) minutesEl.textContent = (minutes < 10 ? '0' : '') + minutes;
-        if (secondsEl) secondsEl.textContent = (seconds < 10 ? '0' : '') + seconds;
-
-        if (!state.isLive && diff < 24 * 60 * 60 * 1000) {
-          if (liveNow) liveNow.style.display = 'block';
-          liveNow.innerHTML = '🔴 LIVE NOW: Serving Zawwar at Pole 313';
-          state.isLive = true;
-        }
-      }
-
-      function padZero(num, size) {
-        return String(num).padStart(size, '0');
-      }
-
-      // IMMEDIATE initial update, then every 1000ms
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    }
-
-    // ==========================================
-    // 3. Live Prayer Times (IMMEDIATE fallback + AlAdhan fetch)
-    // ==========================================
-    function initPrayerTimes() {
-      const cityButtons = document.querySelectorAll('#city-najaf, #city-karbala');
-      if (!cityButtons.length) return;
-
-      // IMMEDIATE fallback times (never show --:--)
-      const fallbackTimes = {
-        fajr: '05:15', shuruq: '06:45', dhuhr: '12:30', asr: '04:15', 
-        maghrib: '07:30', isha: '08:45', hijriDate: '18 Safar 1447'
-      };
-
-      // Display immediate fallback times so --:-- is NEVER visible
-      if (document.getElementById('prayer-fajr-time')) {
-        document.getElementById('prayer-fajr-time').textContent = fallbackTimes.fajr;
-        document.getElementById('prayer-shuruq-time').textContent = fallbackTimes.shuruq;
-        document.getElementById('prayer-dhuhr-time').textContent = fallbackTimes.dhuhr;
-        document.getElementById('prayer-asr-time').textContent = fallbackTimes.asr;
-        document.getElementById('prayer-maghrib-time').textContent = fallbackTimes.maghrib;
-        document.getElementById('prayer-isha-time').textContent = fallbackTimes.isha;
-        document.getElementById('prayer-midnight-time').textContent = '12:30';
-        document.getElementById('prayer-hijri-date').textContent = fallbackTimes.hijriDate;
-      }
-
-      // Fetch live from AlAdhan API
-      async function fetchPrayerTimes(city) {
+        const newItem = {
+          id: 'dua-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+          text: text,
+          ameen: 0,
+          ts: Date.now()
+        };
+        state.duas.unshift(newItem);
+        state.duas = state.duas.slice(0, 20);
+        state.currentDuaId = newItem.id;
+        writeStore(DUA_KEY, state.duas);
         try {
-          const response = await fetch(
-            `https://aladhan.com/v1/timingsByCity?city=${city}&country=Iraq&method=0&school=Ja'fari`,
-            { cache: 'force-cache' }
-          );
-
-          if (!response.ok) throw new Error('Network response was not ok');
-
-          const data = await response.json();
-          const timings = data.data.timings;
-          const hijri = data.data.date.readable;
-
-          return {
-            fajr: timings.Fajr,
-            shuruq: timings.Sunrise,
-            dhuhr: timings.Dhuhr,
-            asr: timings.Asr,
-            maghrib: timings.Maghrib,
-            isha: timings.Isha,
-            hijriDate: `${hijri.englishDate || hijri.day} ${hijri.year}`
-          };
+          localStorage.setItem(DUA_CURRENT_KEY, newItem.id);
         } catch (error) {
-          console.error('Prayer times error:', error);
-          return null;
+          // Ignore storage failures.
         }
-      }
-
-      function displayPrayerTimes(times) {
-        if (!times) return; // Fallback already displayed
-
-        document.getElementById('prayer-fajr-time').textContent = times.fajr;
-        document.getElementById('prayer-shuruq-time').textContent = times.shuruq;
-        document.getElementById('prayer-dhuhr-time').textContent = times.dhuhr;
-        document.getElementById('prayer-asr-time').textContent = times.asr;
-        document.getElementById('prayer-maghrib-time').textContent = times.maghrib;
-        document.getElementById('prayer-isha-time').textContent = times.isha;
-        const dhuhrHour = parseInt(times.dhuhr.split(':')[0]);
-        document.getElementById('prayer-midnight-time').textContent = (dhuhrHour + 12 > 23 ? dhuhrHour + 12 - 24 : dhuhrHour + 12) + ':00';
-        document.getElementById('prayer-hijri-date').textContent = times.hijriDate;
-      }
-
-      // City toggle
-      cityButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          cityButtons.forEach(b => {
-            b.classList.remove('bg-amber-600/20', 'text-amber-300');
-            b.classList.add('bg-amber-600/10', 'text-amber-300');
-          });
-          btn.classList.remove('bg-amber-600/10', 'text-amber-300');
-          btn.classList.add('bg-amber-600/20', 'text-amber-300');
-
-          const city = btn.getAttribute('data-city');
-          fetchPrayerTimes(city).then(displayPrayerTimes);
-        });
-      });
-
-      // Initial fetch for Najaf (uses fallback immediately, then live)
-      fetchPrayerTimes('Najaf').then(displayPrayerTimes);
-    }
-
-    // ==========================================
-    // 3. Sensory Mode Toggle
-    // ==========================================
-    function initSensoryMode() {
-      const sensoryBtn = document.getElementById('sensoryBtn');
-      const body = document.body;
-      let audioContext = null;
-
-      if (!sensoryBtn) return;
-
-      sensoryBtn.addEventListener('click', () => {
-        body.classList.toggle('sensory-mode');
-
-        if (body.classList.contains('sensory-mode')) {
-          startAmbientSound();
-        } else {
-          stopAmbientSound();
-        }
+        input.value = '';
+        renderDuaPreview();
+        renderDuaHistory();
+        showToast('Your anonymous prayer has been posted.');
       });
     }
+  }
 
-    function startAmbientSound() {
+  // ==========================================
+  // Initialize All
+  // ==========================================
+  document.addEventListener('DOMContentLoaded', function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+    [
+      initLanguageSwitcher,
+      initCountdown,
+      initPrayerTimes,
+      initSensoryMode,
+      initNiyaazWall,
+      initDuaSwap
+    ].forEach(function (init) {
       try {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const bufferSize = 44100 * 2.0;
-        const buffer = audioContext.createBuffer(1, bufferSize, 44100);
-        const output = buffer.getChannelData(0);
-
-        for (let i = 0; i < bufferSize; i++) {
-          output[i] = Math.random() * 2 - 1;
-        }
-
-        const whiteNoise = audioContext.createBufferSource();
-        whiteNoise.buffer = buffer;
-
-        const filter = audioContext.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 350;
-
-        whiteNoise.connect(filter);
-        filter.connect(audioContext.destination);
-        whiteNoise.start(0);
-
-        const now = audioContext.currentTime;
-        filter.frequency.setValueAtTime(350, now);
-        filter.frequency.exponentialRampToValueAtTime(80, now + 8);
-
-        state.candleCount++;
-      } catch (e) {
-        console.error('Audio context error:', e);
+        init();
+      } catch (error) {
+        console.error('[Mokib 313] Initialisation failed:', error);
       }
-    }
-
-    function stopAmbientSound() {
-      if (audioContext) {
-        audioContext.suspend().then(() => { audioContext = null; });
-      }
-    }
-
-    // ==========================================
-    // 4. Toast Notification System
-    // ==========================================
-    function initToastSystem() {
-      let toastContainer = document.getElementById('toast-container');
-      if (!toastContainer) {
-        toastContainer = document.createElement('div');
-        toastContainer.id = 'toast-container';
-        toastContainer.style.cssText = `
-          position: fixed;
-          top: 20px;
-          right: 20px;
-          z-index: 9999;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        `;
-        document.body.appendChild(toastContainer);
-      }
-
-      return function showToast(message, type = 'success') {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.textContent = message;
-        toastContainer.appendChild(toast);
-
-        setTimeout(() => {
-          toast.style.animation = 'fadeOut 0.3s ease-out';
-          setTimeout(() => toastContainer.removeChild(toast), 300);
-        }, 3000);
-      };
-    }
-
-    const showToast = initToastSystem();
-
-    // ==========================================
-    // 5. Initialize All
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-      initLanguageSwitcher();
-      initCountdown();
-      initPrayerTimes();
-      initSensoryMode();
-
-      // Initialize Lucide Icons
-      lucide.createIcons();
     });
+
+    refreshIcons();
+  });
+})();
+
   </script>
 </body>
 </html>

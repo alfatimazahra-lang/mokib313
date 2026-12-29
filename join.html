@@ -4,302 +4,377 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Join Us: Volunteer & Ziyarat</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+  <style>
+    /* ==========================================
+       DARK LUXURY EMERALD THEME - JOIN PAGE
+       ========================================== */
+    :root {
+      --emerald-primary: #064E3B;
+      --emerald-secondary: #053F33;
+      --gold-primary: #D4AF37;
+      --gold-secondary: #C9A82D;
+      --midnight-primary: #022C22;
+      --parchment-primary: #FAF8F5;
+      --onix: #1A1A2E;
+      --stone-100: #F9FAFB;
+      --stone-300: #E5E7EB;
+      --stone-900: #111827;
+    }
+    
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    ::selection {
+      background: var(--emerald-500);
+      color: var(--emerald-950);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+  </style>
 </head>
-<body data-lang="en" dir="ltr">
+<!-- ==========================================
+   BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
+   ========================================== -->
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
 
-  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
-  <nav class="navbar" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <div class="logo-emergent">M313</div>
-        <span class="logo-text">Mokib 313</span>
+  <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
+    <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
+          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+        </div>
+        <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="donate.html">Donate</a></li>
-        <li><a href="join.html" class="active">Join</a></li>
-        <li><a href="shajra.html">Shajra</a></li>
-      </ul>
+      <!-- Navigation Links (Desktop) -->
+      <div class hidden md:block flex items-center gap-8">
+        <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
+        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate & Receipt</a>
+        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors active">Join / Karwan</a>
+        <a href="shajra.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Shajra</a>
+      </div>
 
-      <div class="nav-actions">
-        <!-- Language Toggle -->
-        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
-          | |
+      <!-- Language & Action Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- EN/urdu Toggle Button -->
+        <button id="langToggle" class="px-4 py-2 rounded-xl bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-colors" 
+          aria-label="Toggle English/Urdu language">
+          <i data-lucide="sun" class="w-4 h-4 inline-block"></i>
+          <span id="langText" class="hidden">اردو</span>
+          <span id="langTextEn" class="inline">English</span>
         </button>
 
-        <!-- Sensory Mode Button -->
-        <button class="sensory-btn" aria-label="Toggle sensory mode">
-          🌙
+        <!-- Floating "Pole 313 Ambiance" Toggle -->
+        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colors"
+          aria-label="Toggle sensory mode">
+          <i data-lucide="sparkles" class="w-4 h-4 inline-block"></i>
+          ✨
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link home">
-      <span>Home</span>
-    </a>
-    <a href="donate.html" class="mobile-nav-link donate">
-      <span>Donate</span>
-    </a>
-    <a href="join.html" class="mobile-nav-link active">
-      <span>Join</span>
-    </a>
-    <a href="shajra.html" class="mobile-nav-link contact">
-      <span>Shajra</span>
-    </a>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
+      <a href="index.html" class="relative group">
+        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      </a>
+      <a href="donate.html" class="relative group">
+        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      </a>
+      <a href="join.html" class="relative group">
+        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      </a>
+      <a href="shajra.html" class="relative group">
+        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      </a>
+    </div>
   </nav>
 
-  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
-  <!-- English elements: data-en; Urdu elements: data-ur -->
-
-  <!-- ============= JOIN PAGE TABS ============= -->
-  <section class="join-tabs">
-    <div class="max-width">
-      <!-- Tab Navigation -->
-      <div class="tab-nav">
-        <button class="tab-btn active" data-tab="volunteer">Become a Volunteer</button>
-        <button class="tab-btn" data-tab="pilgrimage">Karwan-e-Hussaini Ziyarat</button>
-        <button class="tab-btn" data-tab="dua-capsule">Voice Dua Capsule</button>
+  <!-- ============= JOIN TABS CONTAINER ============= -->
+  <section class="mt-20">
+    <div class="max-w-[1400px] mx-auto px-6">
+      <!-- Tab Navigation Pill Switcher -->
+      <div class="grid grid-cols-3 mb-8">
+        <button id="tab-volunteer" data-tab="volunteer" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25 active">
+          <i data-lucide="users" class="w-4 h-4 mr-2"></i>
+          <span>Become a Volunteer</span>
+        </button>
+        <button id="tab-pilgrimage" data-tab="pilgrimage" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
+          <i data-lucide "map" class="w-4 h-4 mr-2"></i>
+          <span>Karwan-e-Hussaini Ziyarat</span>
+        </button>
+        <button id="tab-dua" data-tab="dua" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
+          <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>
+          <span>Voice Dua Capsule</span>
+        </button>
       </div>
 
-      <!-- Tab Content -->
-      <div class="tab-content" id="tab1">
-        <!-- TAB 1: BECOME A VOLUNTEER -->
-        <div class="tab-pane active" id="volunteer-tab">
-          <h2 data-en="Become a Mokib 313 Volunteer" data-ur="موكب ٣١٣ میں خادم بنیں">
-            Become a Mokib 313 Volunteer
-          </h2>
+      <!-- Tab 1: Become a Volunteer -->
+      <div id="tab-volunteer-content" class="space-y-6">
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Become a Mokib 313 Volunteer</h2>
 
-          <form id="volunteerForm">
-            <!-- Full Name -->
-            <div class="form-row">
-              <input type="text" id="volName" placeholder="Full Name*"
-                data-en="Full Name*" data-ur="Poora Naam*">
-            </div>
-
-            <!-- City/Country -->
-            <div class="form-row">
-              <input type="text" id="volCity" placeholder="City / Country"
-                data-en="City / Country" data-ur="Shahar / Mulk">
-              <input type="text" id="volCountry" placeholder="e.g., India"
-                data-en="Country" data-ur="mulk">
-            </div>
-
-            <!-- WhatsApp Number -->
-            <div class="form-row">
-              <input type="tel" id="volWhatsapp" placeholder="+91 9997738272"
-                data-en="WhatsApp Number*" data-ur="WhatsApp Number*">
-            </div>
-
-            <!-- Blood Group -->
-            <div class="form-row">
-              <select id="bloodGroup">
-                <option value="" data-en="Blood Group*" data-ur="Blood Group*">Select Blood Group</option>
-                <option value="A+" data-en="A+" data-ur="A+">A+</option>
-                <option value="B+" data-en="B+" data-ur="B+">B+</option>
-                <option value="AB+" data-en="AB+" data-ur="AB+">AB+</option>
-                <option value="O+" data-en="O+" data-ur="O+">O+</option>
-                <option value="A-" data-en="A-" data-ur="A-">A-</option>
-                <option value="B-" data-en="B-" data-ur="B-">B-</option>
-                <option value="AB-" data-en="AB-" data-ur="AB-">AB-</option>
-                <option value="O-" data-en="O-" data-ur="O-">O-</option>
-              </select>
-            </div>
-
-            <!-- Preferred Khidmat Area -->
-            <div class="form-row">
-              <label>
-                <input type="radio" name="khidmat" value="water" checked>
-                <span data-en="Water Distribution" data-ur="پینا پانیDistribution">Water Distribution</span>
-              </label>
-              <label>
-                <input type="radio" name="khidmat" value="tea">
-                <span data-en="Indian Masala Tea" data-ur="Masala Chai">Indian Masala Tea</span>
-              </label>
-              <label>
-                <input type="radio" name="khidmat" value="food">
-                <span data-en="Food & Logistics" data-ur="کھانا اور Legs">Food & Logistics</span>
-              </label>
-              <label>
-                <input type="radio" name="khidmat" value="wifi">
-                <span data-en="WiFi & Charging" data-ur="WiFi & Charging">WiFi & Charging</span>
-              </label>
-              <label>
-                <input type="radio" name="khidmat" value="medical">
-                <span data-en="Medical / Visitor Help" data-ur="Medical / Visitor Help">Medical / Visitor Help</span>
-              </label>
-            </div>
-
-            <!-- WhatsApp Group Join Button -->
-            <div class="form-row">
-              <button type="button" class="btn-emerald" id="joinWaGroup"
-                data-en="Join Volunteers WhatsApp Group" data-ur="Volunteers WhatsApp Group include karein">
-                Join Volunteers WhatsApp Group
-              </button>
-            </div>
-
-            <!-- Volunteer E-Badge Preview -->
-            <div class="badge-preview" id="badgePreview" style="margin-top: 2rem; display: none;">
-              <h3 data-en="Your Volunteer E-Badge" data-ur="Apna Khadim ID Card">Your Volunteer E-Badge</h3>
-              <div class="badge-card" id="badgeCard">
-                <div class="badge-header">
-                  <span class="badge-id" data-en="MKB-VOL-XXXX" data-ur="MKB-VOL-XXXX">MKB-VOL-XXXX</span>
-                  <span class="badge-emerald">✓ Verified</span>
-                </div>
-                <div class="badge-body">
-                  <p class="badge-name" id="badgeName"></p>
-                  <p class="badge-city" id="badgeCity"></p>
-                  <p class="badge-role" id="badgeRole"></p>
-                  <p class="badge-blood" id="badgeBlood"></p>
-                </div>
-                <div class="badge-footer">
-                  <p class="badge-emergency" id="badgeEmergency"></p>
-                  <button class="btn-gold" id="downloadBadge"
-                    data-en="Download E-Badge" data-ur="E-Badge download karein">
-                    <span data-en="Download" data-ur="Download">Download</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      <div class="tab-pane" id="pilgrimage-tab">
-        <!-- TAB 2: KARWAN-E-HUSSAINI ZIYARAT APPLICATION -->
-        <div class="tab-pane" id="pilgrimage-tab-content">
-          <h2 data-en="Karwan-e-Hussaini Ziyarat Application" data-ur="Karwan-e-Hussaini Ziyarat Application">
-            Karwan-e-Hussaini Ziyarat Application
-          </h2>
-
-          <!-- Programme Cards -->
-          <div class="pilgrimage-cards" id="pilgrimageCards">
-            <!-- Cards generated by app.js -->
+        <form id="volunteerForm">
+          <!-- Full Name -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Full Name*</label>
+            <input type="text" id="volName" placeholder="Enter your full name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
-          <!-- Application Form -->
-          <div class="pilgrimage-form" id="pilgrimageForm">
-            <div class="form-row">
-              <input type="text" id="pilgName" placeholder="Full Name*"
-                data-en="Full Name*" data-ur="Poora Naam*">
-            </div>
-            <div class="form-row">
-              <input type="tel" id="pilgWhatsapp" placeholder="+91 9997738272"
-                data-en="Mobile/WhatsApp*" data-ur="Mobile/WhatsApp*">
-            </div>
+          <!-- City/Country -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">City / Country*</label>
+            <input type="text" id="volCityCountry" placeholder="e.g., Saharanpur, India*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+          </div>
 
-            <div class="form-row">
+          <!-- WhatsApp Number -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">WhatsApp Number*</label>
+            <input type="tel" id="volWhatsapp" placeholder="+91 9997738272" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+          </div>
+
+          <!-- Blood Group -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Blood Group</label>
+            <select id="bloodGroup" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+              <option value="" disabled selected>Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="B+">B+</option>
+              <option value="AB+">AB+</option>
+              <option value="O+">O+</option>
+              <option value="A-">A-</option>
+              <option value="B-">B-</option>
+              <option value="AB-">AB-</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+
+          <!-- Preferred Khidmat Area -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Preferred Khidmat Area*</label>
+            <div class="grid grid-cols-2 gap-2">
               <label>
-                <input type="radio" name="programme" value="iraq" checked>
-                <span data-en="Iraq Ziyarat" data-ur="Iraq Ziyarat">Iraq Ziyarat</span>
+                <input type="radio" name="khidmat" value="water" checked class="rounded">
+                <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="tint" class="w-3 h-3 inline-block mr-2"></i>
+                  Water Distribution
+                </div>
               </label>
               <label>
-                <input type="radio" name="programme" value="iran-iraq">
-                <span data-en="Iran + Iraq" data-ur="Iran + Iraq">Iran + Iraq</span>
+                <input type="radio" name="khidmat" value="tea" class="rounded">
+                <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="tea" class="w-3 h-3 inline-block mr-2"></i>
+                  Indian Masala Tea
+                </div>
               </label>
               <label>
-                <input type="radio" name="programme" value="iran-iraq-syria">
-                <span data-en="Iran + Iraq + Syria" data-ur="Iran + Iraq + Syria">Iran + Iraq + Syria</span>
+                <input type="radio" name="khidmat" value="food" class="rounded">
+                <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="droplet" class="w-3 h-3 inline-block mr-2"></i>
+                  Food & Logistics
+                </div>
               </label>
               <label>
-                <input type="radio" name="programme" value="umrah">
-                <span data-en="Umrah" data-ur="Umrah">Umrah</span>
+                <input type="radio" name="khidmat" value="wifi" class="rounded">
+                <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="wifi" class="w-3 h-3 inline-block mr-2"></i>
+                  WiFi & Charging
+                </div>
               </label>
               <label>
-                <input type="radio" name="programme" value="hajj">
-                <span data-en="Hajj" data-ur="Hajj">Hajj</span>
-              </label>
-              <label>
-                <input type="radio" name="programme" value="volunteer">
-                <span data-en="Mokib 313 Volunteer Non-Profit" data-ur="Mokib 313 Volunteer Non-Profit Package">Mokib 313 Volunteer Non-Profit Package</span>
+                <input type="radio" name="khidmat" value="medical" class="rounded">
+                <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                  <i data-lucide="stethoscope" class="w-3 h-3 inline-block mr-2"></i>
+                  Medical / Visitor Help
+                </div>
               </label>
             </div>
+          </div>
 
-            <div class="form-row">
-              <input type="number" id="travellers" min="1" value="1"
-                data-en="Number of Travellers*" data-ur="Sairion ki Sankhya*">
-              <input type="text" id="passportStatus" placeholder="Passport Status"
-                data-en="Passport Status" data-ur="Passport Status">
+          <!-- WhatsApp Group Join Button -->
+          <div class="pt-4 border-t border-amber-400/25">
+            <button id="joinWaGroup" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="external-link" class="w-4 h-4 inline-block mr-2"></i>
+              <span>Join Volunteers WhatsApp Group</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Volunteer Digital ID Card -->
+        <div id="volunteerEbadge" class="mt-8 glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl hidden">
+          <h3 class="text-amber-400 text-lg font-medium mb-4">Your Volunteer E-Badge</h3>
+          <div class="bg-stone-900/50 p-4 rounded-xl mb-4">
+            <div class="flex justify-between items-start">
+              <span class="text-amber-400 font-bold">MKB-VOL-XXXX</span>
+              <span class="text-emerald-300">✓ Verified</span>
             </div>
-
-            <div class="form-row">
-              <input type="month" id="travelMonth" min="2026-01" max="2026-12"
-                data-en="Travel Month*" data-ur="Travel Month*">
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Name</p>
+              <p id="ebadgeName" class="text-amber-300 font-medium"></p>
             </div>
-
-            <button type="button" class="btn-gold" id="inquireWa"
-              data-en="WhatsApp Raees Jafri" data-ur="Raees Jafri se WhatsApp karein">
-              WhatsApp Raees Jafri
+            <div>
+              <p class="text-stone-300/70 text-xs uppercase tracking-wider">City</p>
+              <p id="ebadgeCity" class="text-amber-300 font-medium"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Khidmat Role</p>
+              <p id="ebadgeRole" class="text-amber-300 font-medium"></p>
+            </div>
+            <div>
+              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Blood Group</p>
+              <p id="ebadgeBlood" class="text-amber-300 font-medium"></p>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-amber-400/25">
+            <p class="text-stone-300/70 text-xs">Emergency Contact: +91 9997738272</p>
+            <button id="downloadEbadge" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
+              Download E-Badge
             </button>
           </div>
         </div>
       </div>
 
-      <div class="tab-pane" id="dua-capsule-tab">
-        <!-- TAB 3: VOICE DU CAPSULE -->
-        <div class="tab-pane" id="dua-capsule-tab-content">
-          <h2 data-en="Voice Dua Capsule - Send Your Voice to Pole 313" data-ur="Voice Dua Capsule - Pole 313 par apna voice bhejin">
-            Voice Dua Capsule - Send Your Voice to Pole 313
-          </h2>
+      <!-- Tab 2: Karwan-e-Hussaini Ziyarat -->
+      <div id="tab-pilgrimage-content" class="hidden space-y-6">
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Karwan-e-Hussaini Ziyarat Application</h2>
 
-          <div class="dua-capsule-ui">
-            <!-- Recording Controls -->
-            <div class="recording-controls">
-              <button id="startRecording" class="btn-emerald"
-                data-en="Start Recording" data-ur="Recording shuru karein">
-                <span data-en="Record" data-ur="Record">⏺ Record</span>
-              </button>
-              <button id="stopRecording" class="btn-gold"
-                data-en="Stop & Play" data-ur="Ruko aur sunen">
-                <span data-en="Stop" data-ur="Stop">⏹ Stop</span>
-              </button>
+        <!-- Package Cards -->
+        <div id="packageCards" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+          <!-- Package cards generated by JS -->
+        </div>
+
+        <!-- Application Form -->
+        <div id="pilgrimageForm" class="glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl">
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Application Form</h3>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-2">Full Name*</label>
+              <input type="text" id="pilgName" placeholder="Enter your full name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
             </div>
-
-            <!-- Audio Player -->
-            <div class="audio-player" style="margin-top: 1rem; display: none;">
-              <audio id="recordedAudio" controls>
-                Your browser does not support the audio element.
-              </audio>
-              <p data-en="Playback your recorded dua/salam" data-ur="Apna recorded dua/salam sunein">Playback your recorded dua/salam</p>
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-2">Mobile/WhatsApp*</label>
+              <input type="tel" id="pilgWhatsapp" placeholder="+91 9997738272" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
             </div>
+          </div>
 
-            <!-- Submission Form -->
-            <div class="submission-form" style="margin-top: 1.5rem;">
-              <div class="form-row">
-                <input type="text" id="capsuleName" placeholder="Your Name*
-                  " data-en="Your Name*" data-ur="Aapka Naam*">
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-2">Programme*</label>
+              <div class="space-y-2">
+                <label>
+                  <input type="radio" name="programme" value="iraq" checked class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Iraq Ziyarat</span>
+                </label>
+                <label>
+                  <input type="radio" name="programme" value="iran-iraq" class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Iran + Iraq</span>
+                </label>
+                <label>
+                  <input type="radio" name="programme" value="iran-iraq-syria" class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Iran + Iraq + Syria</span>
+                </label>
+                <label>
+                  <input type="radio" name="programme" value="umrah" class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Umrah</span>
+                </label>
+                <label>
+                  <input type="radio" name="programme" value="hajj" class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Hajj</span>
+                </label>
+                <label>
+                  <input type="radio" name="programme" value="volunteer" class="rounded w-8 h-8 border border-amber-400/30">
+                  <span class="ml-2">Mokib 313 Volunteer Non-Profit</span>
+                </label>
               </div>
-              <div class="form-row">
-                <input type="text" id="capsuleCity" placeholder="Your City*
-                  " data-en="Your City*" data-ur="Aapna Shahar*">
-              </div>
-
-              <button id="submitDua" class="btn-emerald"
-                data-en="Submit to Pole 313 Capsule" data-ur="Pole 313 Capsule mein bhejen">
-                <span data-en="Submit" data-ur="Submit">Submit</span>
-              </button>
             </div>
-
-            <!-- Submitted Voices List -->
-            <div id="submittedVoices" style="margin-top: 2rem; display: none;">
-              <h3 data-en="Voices Submitted to Pole 313" data-ur="Pole 313 par bhejay gayi awaazen">
-                Voices Submitted to Pole 313
-              </h3>
-              <div id="voicesList">
-                <!-- Voices will appear here -->
-              </div>
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-2">Number of Travellers*</label>
+              <input type="number" id="travellers" min="1" value="1" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
             </div>
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-2">Passport Status</label>
+              <input type="text" id="passportStatus" placeholder="e.g., Valid till 2028*" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Travel Month*</label>
+            <input type="month" id="travelMonth" min="2027-01" max="2027-12" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+          </div>
+
+          <div>
+            <button id="inquireWa" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
+              <span>WhatsApp Raees Jafri</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Voice Dua Capsule -->
+      <div id="tab-dua-content" class="hidden space-y-6">
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Voice Dua Capsule - Send Your Voice to Pole 313</h2>
+
+        <p class="text-stone-300/70 mb-4">Record up to 15 seconds of your dua/salam for Imam Hussain (A.S.), playback to verify, and submit to the Pole 313 community capsule.</p>
+
+        <div class="recording-area glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl">
+          <div class="recording-controls mb-4">
+            <button id="startRecording" class="px-6 py-3 rounded-xl bg-emerald-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors flex items-center gap-2">
+              <i data-lucide="mic" class="w-5 h-5 inline-block"></i>
+              <span>Start Recording</span>
+            </button>
+            <button id="stopRecording" class="px-6 py-3 rounded-xl bg-amber-600/20 text-amber-300 text-sm hover:bg-amber-700 transition-colors flex items-center gap-2" disabled>
+              <i data-lucide="stop" class="w-5 h-5 inline-block"></i>
+              <span>Stop & Play</span>
+            </button>
+          </div>
+
+          <div class="audio-player mb-4" style="display: none;">
+            <audio id="recordedAudio" controls class="w-full rounded-xl bg-stone-900/50 p-4">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <div class="submission-area" style="display: none;">
+            <div class="form-row mb-3">
+              <input type="text" id="capsuleName" placeholder="Your Name*"
+                class="flex-1 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+              <input type="text" id="capsuleCity" placeholder="Your City*"
+                class="flex-1 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+            </div>
+            <button id="submitDua" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+              <i data-lucide "send" class="w-4 h-4 inline-block mr-2"></i>
+              <span>Submit to Pole 313 Capsule</span>
+            </button>
+          </div>
+
+          <div id="submittedVoices" class="mt-4 space-y-2 max-h-48 overflow-y-auto">
+            <!-- Submitted voices list -->
+            <p class="text-stone-400 text-sm">No voices yet. Be the first to record a dua!</p>
           </div>
         </div>
       </div>
@@ -307,49 +382,375 @@
   </section>
 
   <!-- ============= FOOTER ============= -->
-  <footer class="footer">
-    <div class="footer-grid max-width">
-      <div class="footer-col">
-        <h3>📍 Iraq Location</h3>
-        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
-        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+  <footer class="bg-[#022C22] text-stone-300 mt-12">
+    <div class="max-w-[1400px] mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📍 Iraq Location</h3>
+          <p class="text-stone-300/70">Pole 313, Najaf–Karbala Road, Iraq</p>
+          <p class="text-stone-300/70 mt-2">
+            <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">View on Google Maps</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🇮🇳 India Office</h3>
+          <p class="text-stone-300/70">Nanauta Sadat, Saharanpur, Uttar Pradesh, India</p>
+          <p class="text-stone-300/70 mt-2">Phone: <a href="tel:+919997738272" class="hover:text-amber-400 transition-colors">+91 9997738272</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🌐 Contact</h3>
+          <p class="text-stone-300/70">WhatsApp: <a href="https://wa.me/919997738272" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+91 9997738272</a> / <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+965 67684580</a></p>
+          <p class="text-stone-300/70 mt-2">Email: <a href="mailto:info@mokib313.com" class="hover:text-amber-400 transition-colors">info@mokib313.com</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📜 Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate & Receipt</a></li>
+            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join / Karwan</a></li>
+            <li><a href="shajra.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Shajra</a></li>
+            <li><a href="privacy-policy.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h3>🇮🇳 India Office</h3>
-        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
-        Phone: +91 9997738272</p>
-      </div>
-      <div class="footer-col">
-        <h3>🌐 Contact</h3>
-        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
-        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>📜 Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="donate.html">Donate</a></li>
-          <li><a href="join.html">Join</a></li>
-          <li><a href="shajra.html">Family Tree</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="footer-bottom">
-      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
-      Serving the Zawwar of Imam Hussain (A.S.)</p>
+      <div class="border-t border-amber-400/25 mt-8 pt-8 text-stone-300/50 text-sm">
+        <p>© 2021–2026 Mokib 313. All rights reserved. <br>Serving the Zawwar of Imam Hussain (A.S.)</p>
+      </div>
     </div>
   </footer>
 
+  <!-- ============= SCRIPTS ============= -->
+  <!-- Config (global scope, not module) -->
   <script>
-    // Initialize MOKIB_CONFIG if not already set
-    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
-      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+    window.CONFIG = {
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
     };
+  </script>
+
+  <!-- Main App JS -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ==========================================
+    // State & Configuration
+    // ==========================================
+    const CONFIG = window.CONFIG || {
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+
+    let state = {
+      isLive: false,
+      prayerCity: 'Najaf',
+      duaSwapCount: 0,
+      candleCount: 0,
+      recordedChunks: [],
+      mediaRecorder: null
+    };
+
+    // ==========================================
+    // 1. Language Switcher (EN/UR)
+    // ==========================================
+    function initLanguageSwitcher() {
+      const langToggle = document.getElementById('langToggle');
+      if (!langToggle) return;
+
+      const savedLang = localStorage.getItem('mokib313-lang');
+      const htmlEl = document.documentElement;
+
+      if (savedLang) {
+        htmlEl.setAttribute('data-lang', savedLang);
+        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
+      }
+
+      langToggle.addEventListener('click', () => {
+        const currentLang = htmlEl.getAttribute('data-lang');
+        const newLang = currentLang === 'en' ? 'ur' : 'en';
+
+        htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
+        localStorage.setItem('mokib313-lang', newLang);
+
+        swapLanguageElements(newLang);
+      });
+
+      swapLanguageElements(htmlEl.getAttribute('data-lang') || 'en');
+    }
+
+    function swapLanguageElements(currentLang) {
+      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
+        if (currentLang === 'en') {
+          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+          if (el.hasAttribute('data-en')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        } else {
+          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+          if (el.hasAttribute('data-ur')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        }
+      });
+
+      const langText = document.getElementById('langText');
+      const langTextEn = document.getElementById('langTextEn');
+      if (langText && langTextEn) {
+        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+      }
+    }
+
+    // ==========================================
+    // 2. Tab Switcher
+    // ==========================================
+    function initTabSwitcher() {
+      const tabButtons = document.querySelectorAll('#tab-volunteer, #tab-pilgrimage, #tab-dua');
+      const tabContents = [
+        document.getElementById('tab-volunteer-content'),
+        document.getElementById('tab-pilgrimage-content'),
+        document.getElementById('tab-dua-content')
+      ];
+
+      tabButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+          // Update button states
+          tabButtons.forEach(b => {
+            b.classList.remove('active', 'bg-emerald-600/20', 'text-amber-400');
+            b.classList.add('bg-emerald-950/80', 'text-amber-300');
+          });
+          btn.classList.remove('bg-emerald-950/80', 'text-amber-300');
+          btn.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+
+          // Show corresponding content
+          tabContents.forEach(content => content.classList.add('hidden'));
+          tabContents[index].classList.remove('hidden');
+        });
+      });
+    }
+
+    // ==========================================
+    // 3. Volunteer E-Badge Generation
+    // ==========================================
+    function initVolunteerEbadge() {
+      const volunteerForm = document.getElementById('volunteerForm');
+      const ebadge = document.getElementById('volunteerEbadge');
+      const downloadEbadge = document.getElementById('downloadEbadge');
+      const ebadgeName = document.getElementById('ebadgeName');
+      const ebadgeCity = document.getElementById('ebadgeCity');
+      const ebadgeRole = document.getElementById('ebadgeRole');
+      const ebadgeBlood = document.getElementById('ebadgeBlood');
+
+      if (!volunteerForm || !ebadge) return;
+
+      volunteerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Get form values
+        const name = document.getElementById('volName').value.trim();
+        const cityCountry = document.getElementById('volCityCountry').value.trim();
+        const whatsapp = document.getElementById('volWhatsapp').value.trim();
+        const bloodGroup = document.getElementById('bloodGroup').value;
+        const khidmat = document.querySelector('input[name="khidmat"]:checked')?.value || 'water';
+
+        // Generate random badge ID
+        const badgeId = 'MKB-VOL-' + Math.floor(1000 + Math.random() * 9000);
+
+        // Update E-Badge display
+        ebadgeName.textContent = name;
+        ebadgeCity.textContent = cityCountry;
+        ebadgeRole.textContent = khidmat.charAt(0).toUpperCase() + khidmat.slice(1) + ' Distributor';
+        ebadgeBlood.textContent = bloodGroup || 'Not specified';
+
+        ebadge.classList.remove('hidden');
+
+        // Show downloaded state
+        const originalText = downloadEbadge.innerHTML;
+        downloadEbadge.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>Downloaded!';
+        setTimeout(() => {
+          downloadEbadge.innerHTML = originalText;
+        }, 2000);
+      });
+    }
+
+    // ==========================================
+    // 4. Package Cards Generation (Tab 2)
+    // ==========================================
+    function initPackageCards() {
+      const packageCards = document.getElementById('packageCards');
+      if (!packageCards) return;
+
+      const programmes = [
+        { id: 1, name: 'Iraq Ziyarat', ar: ' ziyارة للعراق', desc: 'Organized visits to holy cities', price: 'Advance: ₹10,000/traveller', icon: 'map' },
+        { id: 2, name: 'Iran + Iraq', ar: ' إيران + العراق', desc: 'Combined pilgrimage connecting Iran and Iraq', price: 'Advance: ₹15,000/traveller', icon: 'map' },
+        { id: 3, name: 'Iran + Iraq + Syria', ar: ' إيران + العراق + سوريا', desc: 'Complete multi-country Ziyarat programme', price: 'Advance: ₹20,000/traveller', icon: 'map' },
+        { id: 4, name: 'Umrah', ar: 'عمرة', desc: 'Guided Umrah arrangements', price: 'Advance: ₹12,000/traveller', icon: 'zap' },
+        { id: 5, name: 'Hajj', ar: 'حج', desc: 'Application subject to quota and approval', price: 'Advance: ₹30,000/traveller', icon: 'users' },
+        { id: 6, name: 'Mokib 313 Volunteer Non-Profit', ar: 'موكب ٣١٣ المتطوع غير الربحي', desc: 'Service-based nonprofit package at Pole 313', price: 'Advance: ₹10,000/traveller', icon: 'heart' }
+      ];
+
+      packageCards.innerHTML = programmes.map(prog => `
+        <div class="glass-card rounded-2xl p-5 border border-amber-400/25 shadow-xl text-center">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600/20 mx-auto mb-3 flex items-center justify-center">
+            <i data-lucide="${prog.icon}" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <h3 class="text-amber-300 font-medium mb-2">${prog.name}</h3>
+          <p class="text-stone-300/70 text-sm">${prog.desc}</p>
+          <p class="text-amber-300 font-medium mt-2">${prog.price}</p>
+          <button class="w-full px-4 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm mt-2 hover:bg-amber-600/30 transition-colors">
+            <i data-lucide="info" class="w-4 h-4 inline-block mr-2"></i>
+            More Details
+          </button>
+        </div>
+      `).join('');
+
+      // Re-initialize Lucide icons
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // 5. Voice Dua Capsule (MediaRecorder)
+    // ==========================================
+    function initVoiceDuaCapsule() {
+      const startRecording = document.getElementById('startRecording');
+      const stopRecording = document.getElementById('stopRecording');
+      const recordedAudio = document.getElementById('recordedAudio');
+      const submittedVoices = document.getElementById('submittedVoices');
+      const capsuleName = document.getElementById('capsuleName');
+      const capsuleCity = document.getElementById('capsuleCity');
+      const submitDua = document.getElementById('submitDua');
+
+      if (!startRecording || !stopRecording || !recordedAudio || !submittedVoices || !capsuleName || !submitDua) return;
+
+      // Check if MediaRecorder is supported
+      if (!window.MediaRecorder) {
+        alert('MediaRecorder API is not supported in your browser.');
+        return;
+      }
+
+      let recordedBlobs = [];
+
+      startRecording.addEventListener('click', () => {
+        // Stop any existing recorder
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          state.mediaRecorder.stop();
+        }
+
+        navigator.mediaDevices.getUserMedia({ audio: true })
+          .then(stream => {
+            state.mediaRecorder = new MediaRecorder(stream);
+            state.mediaRecorder.ondataavailable = event => {
+              if (event.data && event.data.size > 0) {
+                recordedBlobs.push(event.data);
+              }
+            };
+
+            state.mediaRecorder.start();
+            recordedBlobs = [];
+
+            // UI updates
+            startRecording.disabled = true;
+            startRecording.innerHTML = '<i data-lucide="pause" class="w-5 h-5 inline-block"></i>Pausing';
+            stopRecording.disabled = false;
+            stopRecording.removeAttribute('disabled');
+            recordedAudio.style.display = 'none';
+            submittedVoices.style.display = 'none';
+          })
+          .catch(err => {
+            alert('Could not access microphone. Please allow microphone permissions.');
+            console.error('Camera/Microphone error:', err);
+          });
+      });
+
+      stopRecording.addEventListener('click', () => {
+        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+          state.mediaRecorder.stop();
+        }
+      });
+
+      state.mediaRecorder.onstop = event => {
+        // Get audio URL
+        const audioBlob = new Blob(recordedBlobs, { type: 'audio/wav' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        recordedAudio.src = audioUrl;
+        recordedAudio.style.display = 'block';
+        submittedVoices.style.display = 'none';
+
+        // Play button functionality
+        recordedAudio.onplay = () => {
+          // Auto-play when UI shows
+        };
+      });
+
+      // Submit dua
+      submitDua.addEventListener('click', () => {
+        const name = capsuleName.value.trim();
+        const city = capsuleCity.value.trim();
+
+        if (!name || !city) {
+          alert('Please enter your name and city.');
+          return;
+        }
+
+        // Create voice entry
+        const voiceEntry = document.createElement('div');
+        voiceEntry.className = 'glass-card rounded-xl p-4 border border-amber-400/25 mb-3';
+        voiceEntry.innerHTML = `
+          <div class="flex items-start">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600/20 flex items-center justify-center mr-3">
+              <i data-lucide="user" class="w-5 h-5 text-amber-400"></i>
+            </div>
+            <div>
+              <p class="text-amber-300 font-medium">${name}</p>
+              <p class="text-stone-300/70 text-xs">${city}</p>
+            </div>
+          </div>
+          <audio controls class="w-full mb-2">
+            <source src="${recordedAudio.src}" type="audio/wav">
+            Your browser does not support the audio element.
+          </audio>
+        </div>`;
+
+        submittedVoices.innerHTML = '';
+        submittedVoices.appendChild(voiceEntry);
+
+        // Clear form
+        capsuleName.value = '';
+        capsuleCity.value = '';
+
+        // Re-initialize Lucide
+        lucide.createIcons();
+
+        // Hide submission area, show voices list
+        submittedVoices.style.display = 'block';
+      });
+    }
+
+    // ==========================================
+    // Initialize All
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSwitcher();
+      initTabSwitcher();
+      initVolunteerEbadge();
+      initPackageCards();
+      initVoiceDuaCapsule();
+
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>

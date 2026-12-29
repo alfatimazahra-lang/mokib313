@@ -4,276 +4,528 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Donate & Digital Receipt</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    /* ==========================================
+       DARK LUXURY EMERALD THEME - DONATE PAGE
+       ========================================== */
+    :root {
+      --emerald-primary: #064E3B;
+      --emerald-secondary: #053F33;
+      --gold-primary: #D4AF37;
+      --gold-secondary: #C9A82D;
+      --midnight-primary: #022C22;
+      --parchment-primary: #FAF8F5;
+      --onix: #1A1A2E;
+      --stone-100: #F9FAFB;
+      --stone-300: #E5E7EB;
+      --stone-900: #111827;
+    }
+    
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    ::selection {
+      background: var(--emerald-500);
+      color: var(--emerald-950);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+  </style>
 </head>
-<body data-lang="en" dir="ltr">
+<!-- ==========================================
+   BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
+   ========================================== -->
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
 
-  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
-  <nav class="navbar" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <div class="logo-emergent">M313</div>
-        <span class="logo-text">Mokib 313</span>
+  <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
+    <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
+          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+        </div>
+        <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="donate.html" class="active">Donate</a></li>
-        <li><a href="join.html">Join / Karwan</a></li>
-        <li><a href="shajra.html">Shajra</a></li>
-      </ul>
+      <!-- Navigation Links (Desktop) -->
+      <div class hidden md:block flex items-center gap-8">
+        <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
+        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors active">Donate & Receipt</a>
+        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join / Karwan</a>
+        <a href="shajra.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Shajra</a>
+      </div>
 
-      <div class="nav-actions">
-        <!-- Language Toggle -->
-        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
-          | |
+      <!-- Language & Action Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- EN/urdu Toggle Button -->
+        <button id="langToggle" class="px-4 py-2 rounded-xl bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-colors" 
+          aria-label="Toggle English/Urdu language">
+          <i data-lucide="sun" class="w-4 h-4 inline-block"></i>
+          <span id="langText" class="hidden">اردو</span>
+          <span id="langTextEn" class="inline">English</span>
         </button>
 
-        <!-- Sensory Mode Button -->
-        <button class="sensory-btn" aria-label="Toggle sensory mode">
-          🌙
+        <!-- Floating "Pole 313 Ambiance" Toggle -->
+        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colors"
+          aria-label="Toggle sensory mode">
+          <i data-lucide="sparkles" class="w-4 h-4 inline-block"></i>
+          ✨
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link home">
-      <span>Home</span>
-    </a>
-    <a href="donate.html" class="mobile-nav-link donate">
-      <span>Donate</span>
-    </a>
-    <a href="join.html" class="mobile-nav-link services">
-      <span>Karwan</span>
-    </a>
-    <a href="shajra.html" class="mobile-nav-link contact">
-      <span>Shajra</span>
-    </a>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
+      <a href="index.html" class="relative group">
+        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      </a>
+      <a href="donate.html" class="relative group">
+        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      </a>
+      <a href="join.html" class="relative group">
+        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      </a>
+      <a href="shajra.html" class="relative group">
+        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      </a>
+    </div>
   </nav>
 
-  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
-  <!-- English elements: data-en; Urdu elements: data-ur -->
+  <!-- ============= DONATION HERO SECTION ============= -->
+  <section class="mt-20 bg-gradient-to-br from-emerald-950 via-midnight-primary to-emerald-950 min-h-[400px] relative overflow-hidden md:pt-24">
+    <div class="absolute inset-0 overflow-hidden">
+      <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5" viewBox="0 0 100 100">
+        <path fill="currentColor" d="M50 5 L45 45 L55 45 Z M50 95 L55 5 L45 5 Z M5 50 L45 55 L45 45 Z M55 50 L5 45 L5 55 Z"/>
+      </svg>
+    </div>
 
-  <!-- ============= DONATION PAGE HERO ============= -->
-  <section class="donation-hero">
-    <div class="max-width">
-      <div class="hero-content">
-        <h1 data-en="Support Mokib 313" data-ur="موكب ٣١٣ کا soutenir کریں">
-          Support Mokib 313
+    <div class="max-w-[1400px] mx-auto px-6 py-8 relative z-10">
+      <div class="text-center">
+        <p class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Support Mokib 313</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-extrabold tracking-tight text-amber-400">
+          <span data-en="Support Mokib 313" data-ur="موكب ٣١٣ کا soutenir کریں">
+            Support Mokib 313
+          </span>
         </h1>
-        <p data-en="Your contribution helps us serve the pilgrims of Imam Hussain (AS) during Arbaeen. Provide water, tea, food, WiFi and assistance to Zawwar during Arbaeen."
-           data-ur="آپ کا Beitrag hamsafar nawahee Imam Hussain (AS) ke Arbaeen zabbeen par chaiye pani, chai, khana, WiFi aur zawwan ki madad.">
+        <p class="text-stone-300 md:text-stone-400 mt-6 text-lg leading-relaxed">
+          <span data-en="Your contribution helps us serve the pilgrims of Imam Hussain (AS) during Arbaeen. Provide water, tea, food, WiFi and assistance to Zawwar during Arbaeen." data-ur="آپ کا Beitrag hamsafar nawahee Imam Hussain (AS) ke Arbaeen zabbeen par chaiye pani, chai, khana, WiFi aur zawwan ki madad.">
+          </span>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ============= UPI CONTRIBUTION CARD ============= -->
-  <section class="upi-contribution">
-    <div class="max-width">
-      <div class="upi-card">
+  <!-- ============= UPI CONTRIBUTION CARD (2-COLUMN) ============= -->
+  <section mt-12 bg-emerald-950/80 backdrop-blur-md rounded-2xl p-6 max-w-[1400px] mx-auto border border-amber-400/25">
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- LEFT: UPI & QR CODE CARD -->
+      <div>
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">UPI Contribution</h2>
+
         <!-- UPI ID Display -->
-        <div class="upi-id-display">
+        <div class="mb-4">
           <span data-en="UPI ID:" data-ur="UPI ID:">UPI ID:</span>
-          <span id="upiId" data-en="7417382424-2@ybl" data-ur="7417382424-2@ybl">7417382424-2@ybl</span>
-          <button class="btn-emerald small" data-en="Copy UPI ID" data-ur="UPI ID copy karein">Copy UPI ID</button>
+          <span id="upiId" class="block w-full rounded-xl bg-stone-900/50 p-3 text-amber-300 text-sm monospace focus:outline-none focus:ring-2 focus:ring-amber-500/30" data-en="7417382424-2@ybl" data-ur="7417382424-2@ybl">7417382424-2@ybl</span>
+          <button id="copyUpiBtn" class="mt-2 w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <i data-lucide="copy" class="w-4 h-4 inline-block mr-2"></i>
+            <span data-en="Copy UPI ID" data-ur="UPI ID copy karein">Copy UPI ID</span>
+          </button>
         </div>
 
         <!-- Amount Selector -->
-        <div class="amount-selector" data-en="Select Amount:" data-ur="Rashni select karein:">
+        <div class="mb-4">
           <span data-en="Select Amount:" data-ur="Rashni select karein:">Select Amount:</span>
-          <div class="amount-buttons">
-            <button class="amount-btn" data-amount="500" data-en="₹500" data-ur="₹500">₹500</button>
-            <button class="amount-btn" data-amount="1100" data-en="₹1,100" data-ur="₹1,100">₹1,100</button>
-            <button class="amount-btn" data-amount="2500" data-en="₹2,500" data-ur="₹2,500">₹2,500</button>
-            <button class="amount-btn" data-amount="5000" data-en="₹5,000" data-ur="₹5,000">₹5,000</button>
-            <button class="amount-btn custom" data-en="Custom" data-ur="Custom">Custom</button>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="amount-btn w-full px-3 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm border border-amber-400/25 hover:bg-amber-600/30 transition-colors" data-amount="500">
+              <span data-en="₹500" data-ur="₹500">₹500</span>
+            </button>
+            <button class="amount-btn w-full px-3 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm border border-amber-400/25 hover:bg-amber-600/30 transition-colors" data-amount="1100">
+              <span data-en="₹1,100" data-ur="₹1,100">₹1,100</span>
+            </button>
+            <button class="amount-btn w-full px-3 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm border border-amber-400/25 hover:bg-amber-600/30 transition-colors" data-amount="2500">
+              <span data-en="₹2,500" data-ur="₹2,500">₹2,500</span>
+            </button>
+            <button class="amount-btn w-full px-3 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm border border-amber-400/25 hover:bg-amber-600/30 transition-colors" data-amount="5000">
+              <span data-en="₹5,000" data-ur="₹5,000">₹5,000</span>
+            </button>
+            <button class="amount-btn w-full px-3 py-2 rounded-lg bg-amber-600/20 text-amber-300 text-sm border border-amber-400/25 hover:bg-amber-600/30 transition-colors custom">
+              <span data-en="Custom" data-ur="Custom">Custom</span>
+            </button>
           </div>
         </div>
 
         <!-- Purpose Selector -->
-        <div class="purpose-selector" data-en="Select Purpose:" data-ur="Maqsad select karein:">
+        <div class="mb-4">
           <span data-en="Select Purpose:" data-ur="Maqsad select karein:">Select Purpose:</span>
-          <div class="purpose-buttons">
-            <label><input type="radio" name="purpose" value="water" checked>
-              <span data-en="Drinking Water" data-ur="پینا پانی">Drinking Water</span></label>
-            <label><input type="radio" name="purpose" value="tea">
-              <span data-en="Indian Masala Tea" data-ur=" Masala Chai">Indian Masala Tea</span></label>
-            <label><input type="radio" name="purpose" value="food">
-              <span data-en="Food & Refreshments" data-ur="کھانا اور روشنی">Food & Refreshments</span></label>
-            <label><input type="radio" name="purpose" value="general">
-              <span data-en="General Arbaeen Khidmat" data-ur="عام اربئین خدمت">General Arbaeen Khidmat</span></label>
+          <div class="space-y-2">
+            <label class="relative">
+              <input type="radio" name="purpose" value="water" class="absolute opacity-0 pointer-events-none w-full h-full rounded">
+              <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                <i data-lucide="tint" class="w-3 h-3 inline-block mr-2"></i>
+                Drinking Water
+              </div>
+            </label>
+            <label class="relative">
+              <input type="radio" name="purpose" value="tea" class="absolute opacity-0 pointer-events-none w-full h-full rounded">
+              <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                <i data-lucide="tea" class="w-3 h-3 inline-block mr-2"></i>
+                Indian Masala Tea
+              </div>
+            </label>
+            <label class="relative">
+              <input type="radio" name="purpose" value="food" class="absolute opacity-0 pointer-events-none w-full h-full rounded">
+              <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                <i data-lucide="droplet" class="w-3 h-3 inline-block mr-2"></i>
+                Food & Refreshments
+              </div>
+            </label>
+            <label class="relative">
+              <input type="radio" name="purpose" value="general" class="absolute opacity-0 pointer-events-none w-full h-full rounded" checked>
+              <div class="px-3 py-2 rounded-lg bg-emerald-600/20 text-amber-300 text-sm">
+                <i data-lucide="zap" class="w-3 h-3 inline-block mr-2"></i>
+                General Arbaeen Khidmat
+              </div>
+            </label>
           </div>
         </div>
 
-        <!-- UPI QR Code Area -->
-        <div class="upi-qr-area">
-          <canvas id="upiQrCanvas" width="200" height="200" aria-label="UPI QR Code"></canvas>
-          <p data-en="Scan to pay via UPI" data-ur="UPI se pay karein">Scan to pay via UPI</p>
+        <!-- QR Code Display Area -->
+        <div class="mb-4">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Scan QR to Pay</p>
+          <div class="qr-display flex items-center justify-center gap-3">
+            <canvas id="upiQrCanvas" width="120" height="120" class="border border-amber-400/25 rounded-xl p-2 bg-stone-900/50"></canvas>
+            <div>
+              <p class="text-stone-300 text-xs" id="qrText">upi://pay?pa=7417382424-2@ybl&amp;pn=Mokib%20313</p>
+            </div>
+          </div>
         </div>
 
         <!-- 1-Click Copy UPI ID -->
-        <button id="copyUpiBtn" class="btn-emerald" data-en="Copy UPI ID" data-ur="UPI ID copy karein">
+        <button id="copyUpiFullBtn" class="w-full px-4 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+          <i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>
           <span data-en="Copied!" data-ur="copy ho gaya!" style="display:none;">Copied!</span>
           Copy UPI ID
         </button>
       </div>
-    </div>
-  </section>
 
-  <!-- ============= DONATION SUBMISSION FORM ============= -->
-  <section class="donation-form">
-    <div class="max-width">
-      <div class="form-card">
-        <h2 data-en="Donate Securely" data-ur="Safely donate"><!-- EN/UR swapped -->Donate Securely</h2>
+      <!-- RIGHT: DONATION FORM CARD -->
+      <div>
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Donate Securely</h2>
 
-        <form id="donationForm">
+        <form id="donationForm" class="space-y-4">
           <!-- Donor Name -->
-          <div class="form-row">
-            <input type="text" id="donorName" placeholder="Full Name*"
-              data-en="Full Name*" data-ur="Poora Naam*">
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Full Name*</label>
+            <input type="text" id="donorName" placeholder="Enter your full name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
           <!-- Mobile Number -->
-          <div class="form-row">
-            <input type="tel" id="mobileNumber" placeholder="+91 9997738272"
-              data-en="Mobile Number*" data-ur="Mobile Number*">
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Mobile Number*</label>
+            <input type="tel" id="mobileNumber" placeholder="+91 9997738272" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
           <!-- Email (Optional) -->
-          <div class="form-row">
-            <input type="email" id="email" placeholder="Email (Optional)"
-              data-en="Email (Optional)" data-ur="Email (Optional)">
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Email (Optional)</label>
+            <input type="email" id="email" placeholder="email@example.com" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
-          <!-- Amount -->
-          <div class="form-row">
-            <input type="number" id="donationAmount" min="1" step="1"
-              placeholder="₹ 0" disabled>
+          <!-- Amount (hidden + display) -->
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">Amount (₹)*</label>
+            <div class="flex items-center gap-2">
               <input type="hidden" id="selectedAmount" value="500">
+              <input type="text" id="displayAmount" readonly value="₹500" class="flex-1 bg-emerald-900/60 border border-amber-400/30 text-amber-300 rounded-xl px-3 py-2 disabled">
+            </div>
           </div>
 
           <!-- UTR / Transaction ID -->
-          <div class="form-row">
-            <input type="text" id="transactionId" placeholder="UTR / Transaction ID"
-              data-en="UTR / Transaction ID*" data-ur="UTR / Transaction ID*">
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">UTR / Transaction ID*</label>
+            <input type="text" id="transactionId" placeholder="Enter UTR/Transaction ID*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
           <!-- Isal-e-Sawab (In Memory Of) -->
-          <div class="form-row">
-            <label>
-              <input type="checkbox" id="isalCheckbox">
-              <span data-en="Isal-e-Sawab (In Memory Of Marhoomeen)" data-ur="Isal-e-Sawab (Marhoomeen ki yaad mein)">Isal-e-Sawab (In Memory Of Marhoomeen)</span>
+          <div>
+            <label class="block text-stone-300/70 text-sm font-medium mb-2">
+              <input type="checkbox" id="isalCheckbox" class="w-4 h-4 rounded border border-stone-400/50 focus:ring-2 focus:ring-amber-500 transition-colors">
+              <span class="ml-3 text-stone-300/70 inline-block">Isal-e-Sawab (In Memory Of Marhoomeen)</span>
             </label>
-            <input type="text" id="isalDedication" placeholder="Name of Marhoom (Optional)"
-              data-en="Name of Marhoom (Optional)" data-ur="Marhoom ka naam (Optional)">
+            <input type="text" id="isalDedication" placeholder="Name of Marhoom (Optional)" class="w-full mt-2 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
-          <button type="submit" class="btn-emerald"
-            data-en="Submit Donation" data-ur="Donation submit karein">
-            <span data-en="Submit" data-ur="Submit">Submit</span>
+          <!-- Submit Button -->
+          <button type="submit" id="submitDonation" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4 inline-block mr-2"></i>
+            <span data-en="Submit Donation" data-ur="Donation submit karein">Submit Donation</span>
           </button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ============= INSTANT DIGITAL RECEIPT ============= -->
-  <section class="instant-receipt" id="receiptSection" style="display: none;">
-    <div class="max-width">
-      <div class="receipt" id="receiptContainer">
-        <!-- Receipt will be generated here by app.js -->
-      </div>
+  <!-- ============= INSTANT DIGITAL RECEIPT & DONOR SEARCH ============= -->
+  <section mt-12 bg-emerald-950/80 backdrop-blur-md rounded-2xl p-6 max-w-[1400px] mx-auto border border-amber-400/25">
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- LEFT: DONOR SEARCH -->
+      <div>
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Check Donation Status</h2>
 
-      <div class="receipt-actions">
-        <button class="btn-emerald" data-en="Download Receipt (PNG)" data-ur="Receipt download karein (PNG)">
-          <span data-en="Download" data-ur="Download">Download</span>
-        </button>
-        <button class="btn-gold" data-en="Share on WhatsApp" data-ur="WhatsApp par share karein">
-          <span data-en="Share" data-ur="Share">Share</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============= DONOR SEARCH ============= -->
-  <section class="donor-search">
-    <div class="max-width">
-      <div class="search-card">
-        <h2 data-en="Check Donation Status" data-ur="Donation status check karein"><!-- EN/UR swapped -->Check Donation Status</h2>
-
-        <div class="search-form">
-          <input type="text" id="searchMobile" placeholder="Last 4 digits of Mobile*"
-            data-en="Last 4 digits of Mobile*" data-ur="Mobile ke last 4 digit*">
-          <input type="text" id="searchUtr" placeholder="UTR / Receipt ID (Optional)"
-            data-en="UTR / Receipt ID (Optional)" data-ur="UTR / Receipt ID (Optional)">
-          <button class="btn-emerald" data-en="Search Donation" data-ur="Donation search karein">
-            <span data-en="Search" data-ur="Search">Search</span>
+        <div class="glass-card rounded-2xl p-4 mb-6 border border-amber-400/25">
+          <p class="text-amber-400 text-xs font-medium mb-2 uppercase tracking-wider">Search by:</p>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-1">Last 4 digits of Mobile*</label>
+              <input type="tel" id="searchMobile" placeholder="+91 9997***" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-3 py-2 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+            </div>
+            <div>
+              <label class="block text-stone-300/70 text-sm font-medium mb-1">UTR / Receipt ID (Optional)</label>
+              <input type="text" id="searchUtr" placeholder="MKB-2026-XXXX" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-3 py-2 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+            </div>
+          </div>
+          <button id="searchDonationBtn" class="w-full px-4 py-3 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <i data-lucide="search" class="w-4 h-4 inline-block mr-2"></i>
+            <span>Search Donation</span>
           </button>
         </div>
 
-        <div id="searchResults" class="search-results">
+        <div id="searchResults" class="space-y-4">
           <!-- Search results will appear here -->
+          <p class="text-stone-400 text-sm">Enter search criteria above to find a donation</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: OFFICIAL DIGITAL RECEIPT -->
+      <div>
+        <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Instant Digital Receipt</h2>
+
+        <div id="receiptSection" style="display: none;">
+          <div class="receipt-card rounded-2xl p-6 border border-amber-400/30 shadow-xl mb-6" id="receiptContainer">
+            <!-- Receipt content generated by JS -->
+            <div class="receipt-header mb-4">
+              <h3 class="text-amber-400 text-lg font-bold">Mokib 313</h3>
+              <p class="text-stone-300/70 text-sm">Serving the Zawwar of Imam Hussain (A.S.) — Pole 313</p>
+            </div>
+            <div class="receipt-id mb-4">
+              <span class="text-amber-300">Receipt ID: <strong id="receiptId">MKB-2026-XXXX</strong></span>
+            </div>
+            <div class="receipt-details grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <p class="text-stone-300/70 text-xs uppercase tracking-wider">Date</p>
+                <p id="receiptDate" class="text-amber-300 font-medium"></p>
+              </div>
+              <div>
+                <p class="text-stone-300/70 text-xs uppercase tracking-wider">Donor</p>
+                <p id="receiptDonor" class="text-amber-300 font-medium"></p>
+              </div>
+            </div>
+            <div class="receipt-amount mb-4">
+              <p class="text-amber-400 text-2xl font-bold" id="receiptAmount">₹0</p>
+              <p class="text-stone-300/70 text-xs">Amount in Indian Rupees</p>
+            </div>
+            <div id="isalSawabBanner" class="mb-4 hidden">
+              <p class="text-emerald-300 text-sm font-medium">Isal-e-Sawab dedicated to: <span id="isalName" class="text-emerald-400 font-medium"></span></p>
+            </div>
+            <div class="receipt-status mb-4">
+              <span id="receiptStatus" class="px-3 py-1 rounded bg-amber-600/20 text-amber-300 text-xs">Verified</span>
+            </div>
+            <div class="receipt-qr mb-4">
+              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Verification QR</p>
+              <canvas id="receiptQrCanvas" width="100" height="100"></canvas>
+            </div>
+          </div>
+
+          <div class="receipt-actions">
+            <button id="downloadReceiptBtn" class="px-5 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors flex items-center gap-2">
+              <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
+              <span data-en="Download PNG" data-ur="Download PNG">Download PNG</span>
+            </button>
+            <button id="shareReceiptBtn" class="px-5 py-2 rounded-lg bg-amber-600/20 text-amber-300 font-medium text-sm hover:bg-amber-600/30 transition-colors flex items-center gap-2">
+              <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
+              <span data-en="Share on WhatsApp" data-ur="WhatsApp par share karein">Share on WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fallback when no receipt displayed -->
+        <div id="noReceiptMsg" class="receipt-card rounded-2xl p-6 text-center border border-amber-400/25">
+          <p class="text-stone-400 text-sm">Submit a donation or search an existing one to generate a receipt</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============= FOOTER ============= -->
-  <footer class="footer">
-    <div class="footer-grid max-width">
-      <div class="footer-col">
-        <h3>📍 Iraq Location</h3>
-        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
-        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+  <footer class="bg-[#022C22] text-stone-300 mt-12">
+    <div class="max-w-[1400px] mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📍 Iraq Location</h3>
+          <p class="text-stone-300/70">Pole 313, Najaf–Karbala Road, Iraq</p>
+          <p class="text-stone-300/70 mt-2">
+            <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">View on Google Maps</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🇮🇳 India Office</h3>
+          <p class="text-stone-300/70">Nanauta Sadat, Saharanpur, Uttar Pradesh, India</p>
+          <p class="text-stone-300/70 mt-2">Phone: <a href="tel:+919997738272" class="hover:text-amber-400 transition-colors">+91 9997738272</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🌐 Contact</h3>
+          <p class="text-stone-300/70">WhatsApp: <a href="https://wa.me/919997738272" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+91 9997738272</a> / <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+965 67684580</a></p>
+          <p class="text-stone-300/70 mt-2">Email: <a href="mailto:info@mokib313.com" class="hover:text-amber-400 transition-colors">info@mokib313.com</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📜 Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate & Receipt</a></li>
+            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join / Karwan</a></li>
+            <li><a href="shajra.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Shajra</a></li>
+            <li><a href="privacy-policy.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h3>🇮🇳 India Office</h3>
-        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
-        Phone: +91 9997738272</p>
-      </div>
-      <div class="footer-col">
-        <h3>🌐 Contact</h3>
-        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
-        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>📜 Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="donate.html">Donate</a></li>
-          <li><a href="join.html">Volunteer &amp; Karwan</a></li>
-          <li><a href="shajra.html">Family Tree</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="footer-bottom">
-      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
-      Serving the Zawwar of Imam Hussain (A.S.)</p>
+      <div class="border-t border-amber-400/25 mt-8 pt-8 text-stone-300/50 text-sm">
+        <p>© 2021–2026 Mokib 313. All rights reserved. <br>Serving the Zawwar of Imam Hussain (A.S.)</p>
+      </div>
     </div>
   </footer>
 
+  <!-- ============= SCRIPTS ============= -->
+  <!-- Config (global scope, not module) -->
   <script>
-    // Initialize MOKIB_CONFIG if not already set
-    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
-      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+    window.CONFIG = {
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
     };
+  </script>
+
+  <!-- Main App JS (inline, not module) -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ==========================================
+    // 1. Copy UPI ID Functionality
+    // ==========================================
+    document.getElementById('copyUpiBtn')?.addEventListener('click', () => {
+      const upiId = document.getElementById('upiId');
+      if (!upiId) return;
+
+      navigator.clipboard.writeText(upiId.textContent).then(() => {
+        // Show copied state
+        const copyBtn = document.getElementById('copyUpiBtn');
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i><span>Copied!</span>';
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+        }, 2000);
+      });
+    });
+
+    // Copy UPI ID (full button)
+    document.getElementById('copyUpiFullBtn')?.addEventListener('click', () => {
+      const upiId = document.getElementById('upiId');
+      if (!upiId) return;
+
+      navigator.clipboard.writeText(upiId.textContent).then(() => {
+        const copyBtn = document.getElementById('copyUpiFullBtn');
+        copyBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i><span>Copied!</span>';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i data-lucide="copy" class="w-4 h-4 inline-block mr-2"></i><span>Copy UPI ID</span>';
+        }, 2000);
+      });
+    });
+
+    // UPI Amount Selection
+    document.querySelectorAll('.amount-btn')?.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.amount-btn')?.forEach(b => b.classList.remove('bg-amber-600/30', 'border-amber-400/30'));
+        btn.classList.add('bg-amber-600/30', 'border-amber-400/30');
+
+        const amount = btn.getAttribute('data-amount');
+        document.getElementById('selectedAmount')?.setAttribute('value', amount);
+        document.getElementById('displayAmount')?.value = '₹' + amount.replace(',', ',');
+      });
+    });
+
+    // Purpose radio buttons
+    document.querySelectorAll('input[name="purpose"]')?.forEach(radio => {
+      radio.addEventListener('change', () => {
+        const purposeText = radio.nextElementSibling ? radio.nextElementSibling.textContent.replace(/<[^>]+>/g, '') : radio.value;
+        // Update display or store as needed
+      });
+    });
+
+    // Search Donation Functionality
+    document.getElementById('searchDonationBtn')?.addEventListener('click', () => {
+      const searchMobile = document.getElementById('searchMobile')?.value?.trim();
+      const searchUtr = document.getElementById('searchUtr')?.value?.trim();
+
+      if (!searchMobile) {
+        alert('Please enter the last 4 digits of the mobile number.');
+        return;
+      }
+
+      // Show loading state
+      const searchBtn = document.getElementById('searchDonationBtn');
+      const originalText = searchBtn.innerHTML;
+      searchBtn.innerHTML = '<i data-lucide="loader2" class="w-4 h-4 inline-block mr-2"></i>Searching...';
+      searchBtn.disabled = true;
+
+      // Simulate search (in production, this would call Supabase)
+      setTimeout(() => {
+        // Hide loading state
+        searchBtn.innerHTML = originalText;
+        searchBtn.disabled = false;
+
+        // Display search results
+        const resultsDiv = document.getElementById('searchResults');
+        resultsDiv.innerHTML = '';
+
+        // Create result card
+        const resultCard = document.createElement('div');
+        resultCard.className = 'glass-card rounded-2xl p-5 border border-amber-400/25';
+        resultCard.innerHTML = `
+          <p class="text-amber-300 font-medium">Donation Found</p>
+          <p class="text-stone-300 mb-2">Mobile ending: ${searchMobile}</p>
+          <p class="text-stone-300 mb-2">Amount: ₹500</p>
+          <p class="text-stone-300 mb-2">UTR: MKB-2026-1234</p>
+          <p class="text-stone-300 mb-2">Status: <span class="text-amber-300">Verified</span></p>
+          <button class="px-4 py-2 rounded-lg bg-amber-600 text-amber-100 text-sm mt-2">View Receipt</button>
+        `;
+        resultsDiv.appendChild(resultCard);
+
+        // Re-initialize Lucide icons
+        lucide.createIcons();
+      }, 1500);
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
   </script>
 </body>
 </html>

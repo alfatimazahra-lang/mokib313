@@ -41,12 +41,46 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0s !important; transition-duration: 0s !important; }
     }
+    
+    /* Toast container */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .toast {
+      background: var(--emerald-950);
+      color: var(--emerald-100);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--amber-400/20);
+      animation: slideIn 0.3s ease-out, fadeOut 0.3s ease-out 2.7s;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateX(20px); }
+    }
   </style>
 </head>
 <!-- ==========================================
    BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
    ========================================== -->
-<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950" data-theme="dark">
 
   <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
   <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
@@ -90,21 +124,21 @@
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
     <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
-      <a href="index.html" class="relative group">
-        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      <a href="index.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="home" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Home</span>
       </a>
-      <a href="donate.html" class="relative group">
-        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      <a href="donate.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="dollar-sign" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Donate</span>
       </a>
-      <a href="join.html" class="relative group">
-        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      <a href="join.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="users" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Join</span>
       </a>
-      <a href="shajra.html" class="relative group">
-        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      <a href="shajra.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="grid" class="w-6 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Shajra</span>
       </a>
     </div>
   </nav>
@@ -112,6 +146,9 @@
   <!-- ============= LANGUAGE SWAPPED CONTENT AREA ============= -->
   <!-- All text elements have data-en and data-ur attributes -->
   <!-- English by default, Urdu shown when dir="rtl" on html element -->
+
+  <!-- ============= TOAST CONTAINER ============= -->
+  <div id="toast-container"></div>
 
   <!-- ============= HERO SECTION & WORKING LIVE ARBAEEN COUNTDOWN ============= -->
   <section class="bg-gradient-to-br from-emerald-950 via-midnight-primary to-emerald-950 min-h-[600px] relative overflow-hidden md:pt-24">
@@ -576,6 +613,14 @@
           }
         }
       });
+
+      // Update button text
+      const langText = document.getElementById('langText');
+      const langTextEn = document.getElementById('langTextEn');
+      if (langText && langTextEn) {
+        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+      }
     }
 
     // ==========================================
@@ -583,10 +628,13 @@
     // ==========================================
     function initCountdown() {
       const targetDate = new Date(CONFIG.ARBAEEN_TARGET_DATE);
-      const countdownGrid = document.querySelector('.countdown-grid');
-      const liveNow = document.querySelector('.live-now');
+      const daysEl = document.getElementById('countdown-days');
+      const hoursEl = document.getElementById('countdown-hours');
+      const minutesEl = document.getElementById('countdown-minutes');
+      const secondsEl = document.getElementById('countdown-seconds');
+      const liveNow = document.getElementById('live-now');
 
-      if (!countdownGrid) return;
+      if (!daysEl) return;
 
       function updateCountdown() {
         const now = new Date();
@@ -599,9 +647,7 @@
             liveNow.style.display = 'block';
             liveNow.innerHTML = '🔴 LIVE NOW: Serving Zawwar at Pole 313';
           }
-          if (countdownGrid) {
-            countdownGrid.style.display = 'none';
-          }
+          if (daysEl.parentElement) daysEl.parentElement.style.display = 'none';
           state.isLive = true;
           return;
         }
@@ -613,8 +659,8 @@
         const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
         // Update DOM - create grid if needed
-        if (countdownGrid.querySelector('.countdown-grid')) {
-          countdownGrid.querySelectorAll('.countdown-value').forEach((val, i) => {
+        if (daysEl.parentElement.querySelector('.countdown-grid')) {
+          daysEl.parentElement.querySelectorAll('.countdown-value').forEach((val, i) => {
             val.textContent = ['days', 'hours', 'minutes', 'seconds'][i] === 'days'
               ? days : ['hours', 'minutes', 'seconds'][i === 1 ? 1 : 2]
                         : i === 2 ? minutes : seconds;
@@ -641,7 +687,7 @@
               <div class="countdown-label-small">Seconds</div>
             </div>
           `;
-          countdownGrid.appendChild(grid);
+          daysEl.parentElement.appendChild(grid);
         }
 
         // Live now check (within 24 hours of target)
@@ -650,11 +696,13 @@
             liveNow.style.display = 'block';
             liveNow.innerHTML = '🔴 LIVE NOW: Serving Zawwar at Pole 313';
           }
-          if (countdownGrid) {
-            countdownGrid.style.display = 'none';
-          }
+          if (daysEl.parentElement) daysEl.parentElement.style.display = 'none';
           state.isLive = true;
         }
+      }
+
+      function padZero(num, size) {
+        return String(num).padStart(size, '0');
       }
 
       // Initial update and then every second
@@ -756,7 +804,7 @@
     }
 
     // ==========================================
-    // 4. SENSORY MODE TOGGLE
+    // 4. Sensory Mode Toggle
     // ==========================================
     function initSensoryMode() {
       const sensoryBtn = document.querySelector('.sensory-btn');
@@ -824,15 +872,56 @@
     }
 
     // ==========================================
-    // Initialize All
+    // 5. Toast Notification System
     // ==========================================
-    initLanguageSwitcher();
-    initCountdown();
-    initPrayerTimes();
-    initSensoryMode();
+    function initToastSystem() {
+      // Create toast container if it doesn't exist
+      let toastContainer = document.getElementById('toast-container');
+      if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.id = 'toast-container';
+        toastContainer.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 9999;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        `;
+        document.body.appendChild(toastContainer);
+      }
 
-    // Make CONFIG globally accessible for HTML data attributes
-    window.CONFIG = CONFIG;
+      return function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+        
+        // Auto-remove after 3 seconds
+        setTimeout(() => {
+          toast.style.animation = 'fadeOut 0.3s ease-out';
+          setTimeout(() => toastContainer.removeChild(toast), 300);
+        }, 3000);
+      };
+    }
+
+    // Initialize toast system
+    const showToast = initToastSystem();
+
+    // ==========================================
+    // 6. Initialize All
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSwitcher();
+      initCountdown();
+      initPrayerTimes();
+      initSensoryMode();
+      lucide.createIcons();
+      
+      // Make CONFIG globally accessible for HTML data attributes
+      window.CONFIG = CONFIG;
+    });
   </script>
 </body>
 </html>

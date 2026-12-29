@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mokib 313 - Join Us: Volunteer & Ziyarat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+</head>
+<body data-lang="en" dir="ltr">
+
+  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-emergent">M313</div>
+        <span class="logo-text">Mokib 313</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="join.html" class="active">Join</a></li>
+        <li><a href="shajra.html">Shajra</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
+          | |
+        </button>
+
+        <!-- Sensory Mode Button -->
+        <button class="sensory-btn" aria-label="Toggle sensory mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-nav-link home">
+      <span>Home</span>
+    </a>
+    <a href="donate.html" class="mobile-nav-link donate">
+      <span>Donate</span>
+    </a>
+    <a href="join.html" class="mobile-nav-link active">
+      <span>Join</span>
+    </a>
+    <a href="shajra.html" class="mobile-nav-link contact">
+      <span>Shajra</span>
+    </a>
+  </nav>
+
+  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
+  <!-- English elements: data-en; Urdu elements: data-ur -->
+
+  <!-- ============= JOIN PAGE TABS ============= -->
+  <section class="join-tabs">
+    <div class="max-width">
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="volunteer">Become a Volunteer</button>
+        <button class="tab-btn" data-tab="pilgrimage">Karwan-e-Hussaini Ziyarat</button>
+        <button class="tab-btn" data-tab="dua-capsule">Voice Dua Capsule</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="tab1">
+        <!-- TAB 1: BECOME A VOLUNTEER -->
+        <div class="tab-pane active" id="volunteer-tab">
+          <h2 data-en="Become a Mokib 313 Volunteer" data-ur="موكب ٣١٣ میں خادم بنیں">
+            Become a Mokib 313 Volunteer
+          </h2>
+
+          <form id="volunteerForm">
+            <!-- Full Name -->
+            <div class="form-row">
+              <input type="text" id="volName" placeholder="Full Name*"
+                data-en="Full Name*" data-ur="Poora Naam*">
+            </div>
+
+            <!-- City/Country -->
+            <div class="form-row">
+              <input type="text" id="volCity" placeholder="City / Country"
+                data-en="City / Country" data-ur="Shahar / Mulk">
+              <input type="text" id="volCountry" placeholder="e.g., India"
+                data-en="Country" data-ur="mulk">
+            </div>
+
+            <!-- WhatsApp Number -->
+            <div class="form-row">
+              <input type="tel" id="volWhatsapp" placeholder="+91 9997738272"
+                data-en="WhatsApp Number*" data-ur="WhatsApp Number*">
+            </div>
+
+            <!-- Blood Group -->
+            <div class="form-row">
+              <select id="bloodGroup">
+                <option value="" data-en="Blood Group*" data-ur="Blood Group*">Select Blood Group</option>
+                <option value="A+" data-en="A+" data-ur="A+">A+</option>
+                <option value="B+" data-en="B+" data-ur="B+">B+</option>
+                <option value="AB+" data-en="AB+" data-ur="AB+">AB+</option>
+                <option value="O+" data-en="O+" data-ur="O+">O+</option>
+                <option value="A-" data-en="A-" data-ur="A-">A-</option>
+                <option value="B-" data-en="B-" data-ur="B-">B-</option>
+                <option value="AB-" data-en="AB-" data-ur="AB-">AB-</option>
+                <option value="O-" data-en="O-" data-ur="O-">O-</option>
+              </select>
+            </div>
+
+            <!-- Preferred Khidmat Area -->
+            <div class="form-row">
+              <label>
+                <input type="radio" name="khidmat" value="water" checked>
+                <span data-en="Water Distribution" data-ur="پینا پانیDistribution">Water Distribution</span>
+              </label>
+              <label>
+                <input type="radio" name="khidmat" value="tea">
+                <span data-en="Indian Masala Tea" data-ur="Masala Chai">Indian Masala Tea</span>
+              </label>
+              <label>
+                <input type="radio" name="khidmat" value="food">
+                <span data-en="Food & Logistics" data-ur="کھانا اور Legs">Food & Logistics</span>
+              </label>
+              <label>
+                <input type="radio" name="khidmat" value="wifi">
+                <span data-en="WiFi & Charging" data-ur="WiFi & Charging">WiFi & Charging</span>
+              </label>
+              <label>
+                <input type="radio" name="khidmat" value="medical">
+                <span data-en="Medical / Visitor Help" data-ur="Medical / Visitor Help">Medical / Visitor Help</span>
+              </label>
+            </div>
+
+            <!-- WhatsApp Group Join Button -->
+            <div class="form-row">
+              <button type="button" class="btn-emerald" id="joinWaGroup"
+                data-en="Join Volunteers WhatsApp Group" data-ur="Volunteers WhatsApp Group include karein">
+                Join Volunteers WhatsApp Group
+              </button>
+            </div>
+
+            <!-- Volunteer E-Badge Preview -->
+            <div class="badge-preview" id="badgePreview" style="margin-top: 2rem; display: none;">
+              <h3 data-en="Your Volunteer E-Badge" data-ur="Apna Khadim ID Card">Your Volunteer E-Badge</h3>
+              <div class="badge-card" id="badgeCard">
+                <div class="badge-header">
+                  <span class="badge-id" data-en="MKB-VOL-XXXX" data-ur="MKB-VOL-XXXX">MKB-VOL-XXXX</span>
+                  <span class="badge-emerald">✓ Verified</span>
+                </div>
+                <div class="badge-body">
+                  <p class="badge-name" id="badgeName"></p>
+                  <p class="badge-city" id="badgeCity"></p>
+                  <p class="badge-role" id="badgeRole"></p>
+                  <p class="badge-blood" id="badgeBlood"></p>
+                </div>
+                <div class="badge-footer">
+                  <p class="badge-emergency" id="badgeEmergency"></p>
+                  <button class="btn-gold" id="downloadBadge"
+                    data-en="Download E-Badge" data-ur="E-Badge download karein">
+                    <span data-en="Download" data-ur="Download">Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pilgrimage-tab">
+        <!-- TAB 2: KARWAN-E-HUSSAINI ZIYARAT APPLICATION -->
+        <div class="tab-pane" id="pilgrimage-tab-content">
+          <h2 data-en="Karwan-e-Hussaini Ziyarat Application" data-ur="Karwan-e-Hussaini Ziyarat Application">
+            Karwan-e-Hussaini Ziyarat Application
+          </h2>
+
+          <!-- Programme Cards -->
+          <div class="pilgrimage-cards" id="pilgrimageCards">
+            <!-- Cards generated by app.js -->
+          </div>
+
+          <!-- Application Form -->
+          <div class="pilgrimage-form" id="pilgrimageForm">
+            <div class="form-row">
+              <input type="text" id="pilgName" placeholder="Full Name*"
+                data-en="Full Name*" data-ur="Poora Naam*">
+            </div>
+            <div class="form-row">
+              <input type="tel" id="pilgWhatsapp" placeholder="+91 9997738272"
+                data-en="Mobile/WhatsApp*" data-ur="Mobile/WhatsApp*">
+            </div>
+
+            <div class="form-row">
+              <label>
+                <input type="radio" name="programme" value="iraq" checked>
+                <span data-en="Iraq Ziyarat" data-ur="Iraq Ziyarat">Iraq Ziyarat</span>
+              </label>
+              <label>
+                <input type="radio" name="programme" value="iran-iraq">
+                <span data-en="Iran + Iraq" data-ur="Iran + Iraq">Iran + Iraq</span>
+              </label>
+              <label>
+                <input type="radio" name="programme" value="iran-iraq-syria">
+                <span data-en="Iran + Iraq + Syria" data-ur="Iran + Iraq + Syria">Iran + Iraq + Syria</span>
+              </label>
+              <label>
+                <input type="radio" name="programme" value="umrah">
+                <span data-en="Umrah" data-ur="Umrah">Umrah</span>
+              </label>
+              <label>
+                <input type="radio" name="programme" value="hajj">
+                <span data-en="Hajj" data-ur="Hajj">Hajj</span>
+              </label>
+              <label>
+                <input type="radio" name="programme" value="volunteer">
+                <span data-en="Mokib 313 Volunteer Non-Profit" data-ur="Mokib 313 Volunteer Non-Profit Package">Mokib 313 Volunteer Non-Profit Package</span>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <input type="number" id="travellers" min="1" value="1"
+                data-en="Number of Travellers*" data-ur="Sairion ki Sankhya*">
+              <input type="text" id="passportStatus" placeholder="Passport Status"
+                data-en="Passport Status" data-ur="Passport Status">
+            </div>
+
+            <div class="form-row">
+              <input type="month" id="travelMonth" min="2026-01" max="2026-12"
+                data-en="Travel Month*" data-ur="Travel Month*">
+            </div>
+
+            <button type="button" class="btn-gold" id="inquireWa"
+              data-en="WhatsApp Raees Jafri" data-ur="Raees Jafri se WhatsApp karein">
+              WhatsApp Raees Jafri
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="dua-capsule-tab">
+        <!-- TAB 3: VOICE DU CAPSULE -->
+        <div class="tab-pane" id="dua-capsule-tab-content">
+          <h2 data-en="Voice Dua Capsule - Send Your Voice to Pole 313" data-ur="Voice Dua Capsule - Pole 313 par apna voice bhejin">
+            Voice Dua Capsule - Send Your Voice to Pole 313
+          </h2>
+
+          <div class="dua-capsule-ui">
+            <!-- Recording Controls -->
+            <div class="recording-controls">
+              <button id="startRecording" class="btn-emerald"
+                data-en="Start Recording" data-ur="Recording shuru karein">
+                <span data-en="Record" data-ur="Record">⏺ Record</span>
+              </button>
+              <button id="stopRecording" class="btn-gold"
+                data-en="Stop & Play" data-ur="Ruko aur sunen">
+                <span data-en="Stop" data-ur="Stop">⏹ Stop</span>
+              </button>
+            </div>
+
+            <!-- Audio Player -->
+            <div class="audio-player" style="margin-top: 1rem; display: none;">
+              <audio id="recordedAudio" controls>
+                Your browser does not support the audio element.
+              </audio>
+              <p data-en="Playback your recorded dua/salam" data-ur="Apna recorded dua/salam sunein">Playback your recorded dua/salam</p>
+            </div>
+
+            <!-- Submission Form -->
+            <div class="submission-form" style="margin-top: 1.5rem;">
+              <div class="form-row">
+                <input type="text" id="capsuleName" placeholder="Your Name*
+                  " data-en="Your Name*" data-ur="Aapka Naam*">
+              </div>
+              <div class="form-row">
+                <input type="text" id="capsuleCity" placeholder="Your City*
+                  " data-en="Your City*" data-ur="Aapna Shahar*">
+              </div>
+
+              <button id="submitDua" class="btn-emerald"
+                data-en="Submit to Pole 313 Capsule" data-ur="Pole 313 Capsule mein bhejen">
+                <span data-en="Submit" data-ur="Submit">Submit</span>
+              </button>
+            </div>
+
+            <!-- Submitted Voices List -->
+            <div id="submittedVoices" style="margin-top: 2rem; display: none;">
+              <h3 data-en="Voices Submitted to Pole 313" data-ur="Pole 313 par bhejay gayi awaazen">
+                Voices Submitted to Pole 313
+              </h3>
+              <div id="voicesList">
+                <!-- Voices will appear here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="footer">
+    <div class="footer-grid max-width">
+      <div class="footer-col">
+        <h3>📍 Iraq Location</h3>
+        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
+        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>🇮🇳 India Office</h3>
+        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
+        Phone: +91 9997738272</p>
+      </div>
+      <div class="footer-col">
+        <h3>🌐 Contact</h3>
+        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
+        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>📜 Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="shajra.html">Family Tree</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
+      Serving the Zawwar of Imam Hussain (A.S.)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize MOKIB_CONFIG if not already set
+    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
+      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+  </script>
+</body>
+</html>

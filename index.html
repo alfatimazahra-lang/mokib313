@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mokib 313 - Serving the Zawwar of Imam Hussain (A.S.)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+</head>
+<body data-lang="en" dir="ltr">
+
+  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-emergent">M313</div>
+        <span class="logo-text">Mokib 313</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="donate.html">Donate &amp; Receipt</a></li>
+        <li><a href="join.html">Join / Karwan</a></li>
+        <li><a href="shajra.html">Shajra</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
+          | |
+        </button>
+
+        <!-- Sensory Mode Button (floating style) -->
+        <button class="sensory-btn" aria-label="Toggle sensory mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-nav-link home">
+      <span>Home</span>
+    </a>
+    <a href="donate.html" class="mobile-nav-link donate">
+      <span>Donate</span>
+    </a>
+    <a href="join.html" class="mobile-nav-link services">
+      <span>Karwan</span>
+    </a>
+    <a href="shajra.html" class="mobile-nav-link contact">
+      <span>Shajra</span>
+    </a>
+  </nav>
+
+  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
+  <!-- English elements: data-en; Urdu elements: data-ur -->
+
+  <!-- ============= HERO SECTION & SMART ARBAEEN COUNTDOWN ============= -->
+  <section class="hero">
+    <div class="hero-container max-width">
+      <div class="hero-content">
+        <h1 data-en="Serving the Zawwar of Imam Hussain (A.S.) at Pole 313"
+           data-ur="پول ٣١٣ پر زائرینِ امام حسین علیہ السلام کی خدمت">
+          Serving the Zawwar of Imam Hussain (A.S.) at Pole 313
+        </h1>
+        <p data-en="A volunteer-based, donation-supported service initiative dedicated to serving the visitors of Imam Hussain (A.S.) during Arbaeen at Pole 313 on the Najaf–Karbala route in Iraq."
+           data-ur="موكب ٣١٣ پر volunteered-بار، donation-supportedruz-ki initiative, jin ka maqsad Nawafil ka imam Hussain (A.S.) ke zabbeen par Arbaeen ke waqt Iraq ki Najaf–Karbala raasta par jawaran karna hai.">
+        </p>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown-container" data-en>
+        <div class="countdown-card">
+          <div class="countdown-period" id="days">00</div>
+          <div class="countdown-label">Days</div>
+          <div class="countdown-period" id="hours">00</div>
+          <div class="countdown-label">Hours</div>
+          <div class="countdown-period" id="minutes">00</div>
+          <div class="countdown-label">Minutes</div>
+          <div class="countdown-period" id="seconds">00</div>
+          <div class="countdown-label">Seconds</div>
+        </div>
+        <div class="live-now" style="display: none;">
+          🔴 LIVE NOW: Serving Zawwar at Pole 313
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-buttons">
+        <a href="donate.html" class="btn-emerald">Support Arbaeen</a>
+        <a href="join.html" class="btn-gold">Become a Volunteer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= IMPACT STATS BAR ============= -->
+  <section class="impact-stats">
+    <div class="max-width">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-en="16+" data-ur="16+">16+</div>
+          <div class="stat-label" data-en="Volunteers" data-ur=" volunteering personnel ">Volunteers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-en="166+" data-ur="166+">166+</div>
+          <div class="stat-label" data-en="Donations" data-ur=" donations ">Donations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-en="Pole 313">Pole 313</div>
+          <div class="stat-label" data-en="Service Location">Service Location</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-en="2021">2021</div>
+          <div class="stat-label" data-en="Est.">Est.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= LIVE PRAYER TIMES (FIQH-E-JAFARIA) ============= -->
+  <section class="prayer-times" aria-label="Prayer times">
+    <div class="max-width">
+      <div class="prayer-header">
+        <h2 data-en="Live Prayer Times (Fiqh-e-Jafaria)" data-ur="حیٰہ الصلاة_times (فقہ جعفریہ)"><!-- EN/UR will be swapped -->Live Prayer Times</h2>
+        <div class="city-switcher">
+          <button class="city-btn active" data-city="Najaf">Najaf-e-Ashraf</button>
+          <button class="city-btn" data-city="Karbala">Karbala-e-Mualla</button>
+        </div>
+      </div>
+
+      <div class="prayer-grid" id="prayerGrid">
+        <!-- Prayer cards will be populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= "SAFAR-ISHQ" INTERACTIVE SCROLL JOURNEY ============= -->
+  <section class="safar-ishq" aria-label="Spiritual journey">
+    <div class="max-width">
+      <div class="safar-header">
+        <h2 data-en="Safar-e-Ishq: Journey from Najaf to Karbala" data-ur="Safar-e-Ishq: Najaf se Karbala tak ka Safar">
+          Safar-e-Ishq: Journey from Najaf to Karbala
+        </h2>
+      </div>
+
+      <div class="road-path" role="list" aria-label="Route from Najaf to Karbala">
+        <!-- Milestones -->
+        <div class="milestone" data-position="0"></div>
+        <span class="milestone-label" data-en="Bab-ul-Qibla (Najaf)" data-ur="Bab-ul-Qibla (Najaf)">Bab-ul-Qibla (Najaf)</span>
+
+        <div class="milestone" data-position="1"></span>
+        <span class="milestone-label" data-en="Milestone 17">Milestone 17</span>
+
+        <div class="milestone" data-position="2"></span>
+        <span class="milestone-label" data-en="Pole 313 (Mokib 313)" data-ur="Pole 313 (Mokib 313)">Pole 313 (Mokib 313)</span>
+
+        <div class="milestone" data-position="3"></span>
+        <span class="milestone-label gold" data-en="Pole 313 Service Plaza">Pole 313 Service Plaza</span>
+
+        <div class="milestone" data-position="4"></span>
+        <span class="milestone-label" data-en="Milestone 45">Milestone 45</span>
+
+        <div class="milestone" data-position="5"></span>
+        <span class="milestone-label" data-en="Bayn al-Haramayn (Karbala)" data-ur="Bayn al-Haramayn (Karbala)">Bayn al-Haramayn (Karbala)</span>
+      </div>
+
+      <!-- Service stops at Pole 313 -->
+      <div class="journey-stops" data-en>
+        <div class="journey-stop">
+          <span></span>
+          <span>Drinking Water</span>
+        </div>
+        <div class="journey-stop">
+          <span></span>
+          <span>Indian Masala Tea</span>
+        </div>
+        <div class="journey-stop">
+          <span></span>
+          <span>Juice &amp; Cold Refreshments</span>
+        </div>
+        <div class="journey-stop">
+          <span></span>
+          <span>Snacks &amp; Light Food</span>
+        </div>
+        <div class="journey-stop">
+          <span></span>
+          <span>Fresh Fruits</span>
+        </div>
+        <div class="journey-stop">
+          <span></span>
+          <span>WiFi &amp; Mobile Charging</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= LIVE VIRTUAL NIYAZ & CANDLE WALL ============= -->
+  <section class="virtual-niyaaz" aria-label="Virtual niyaaz and candle wall">
+    <div class="max-width">
+      <div class="niyaaz-header">
+        <h2 data-en="Live Virtual Niyaz &amp; Candle Wall" data-ur="حیٰہ افتراحی نیت و मोमبत्तی стенд">
+          Live Virtual Niyaz & Candle Wall
+        </h2>
+      </div>
+
+      <div class="niyaaz-form">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" data-en="Name" data-ur="Apna Naam">
+          <input type="text" placeholder="Your City" data-en="City" data-ur="Shahar">
+        </div>
+
+        <div class="form-row">
+          <label>
+            <input type="radio" name="niyaazType" value="candle" checked>
+            <span data-en="Light a Golden Candle" data-ur="سونہی مومبत्तی Jalayen">Light a Golden Candle</span>
+          </label>
+          <label>
+            <input type="radio" name="niyaazType" value="tea">
+            <span data-en="Offer Indian Masala Tea" data-ur="Indian Masala Tea dein">Offer Indian Masala Tea</span>
+          </label>
+        </div>
+
+        <button class="btn-emerald" data-en="Send to Wall" data-ur="Deewar par bhejain">Send to Wall</button>
+      </div>
+
+      <div class="community-wall" id="candleWall">
+        <!-- Candle/Tea cards will appear here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= ANONYMOUS STRANGER DUA SWAP ============= -->
+  <section class="dua-swap" aria-label="Stranger dua swap">
+    <div class="max-width">
+      <div class="dua-header">
+        <h2 data-en="Stranger Dua Swap" data-ur="Ajnabi Duain ka Exchange">
+          Stranger Dua Swap
+        </h2>
+      </div>
+
+      <div class="dua-card" id="duaCard">
+        <p data-en="" data-ur="" class="dua-text">"A sincere prayer for a fellow Momin..."</p>
+        <div class="dua-meta" style="display: none;"></div>
+        <button class="btn-ameen-primary" data-en="Ameen" data-ur="Ameen">Ameen</button>
+        <span class="ameen-counter" data-en="Ameen: 0" data-ur="Ameen: 0">Ameen: 0</span>
+      </div>
+
+      <div class="dua-input-section">
+        <textarea
+          placeholder="Share an anonymous prayer request..."
+          class="dua-input"
+          data-en="Share a prayer request..."
+          data-ur="ek anonmi prayer request share karein..."></textarea>
+        <button class="btn-ameen-secondary" data-en="Post Request" data-ur="Request Post karein">Post Request</button>
+      </div>
+
+      <div class="dua-history" id="duaHistory">
+        <!-- Prayer history will appear here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="footer">
+    <div class="footer-grid max-width">
+      <div class="footer-col">
+        <h3>📍 Iraq Location</h3>
+        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
+        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>🇮🇳 India Office</h3>
+        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
+        Phone: +91 9997738272</p>
+      </div>
+      <div class="footer-col">
+        <h3>🌐 Contact</h3>
+        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
+        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>📜 Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Volunteer &amp; Karwan</a></li>
+          <li><a href="shajra.html">Family Tree</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
+      Serving the Zawwar of Imam Hussain (A.S.)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize MOKIB_CONFIG if not already set
+    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
+      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+  </script>
+</body>
+</html>

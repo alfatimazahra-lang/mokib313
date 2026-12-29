@@ -41,12 +41,46 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0s !important; transition-duration: 0s !important; }
     }
+    
+    /* Toast container */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .toast {
+      background: var(--emerald-950);
+      color: var(--emerald-100);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--amber-400/20);
+      animation: slideIn 0.3s ease-out, fadeOut 0.3s ease-out 2.7s;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateX(20px); }
+    }
   </style>
 </head>
 <!-- ==========================================
    BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
    ========================================== -->
-<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950" data-theme="dark">
 
   <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
   <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
@@ -60,7 +94,7 @@
       </a>
 
       <!-- Navigation Links (Desktop) -->
-      <div class hidden md:block flex items-center gap-8">
+      <div class hidden md:block flex items-center gap-8>
         <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
         <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors active">Donate & Receipt</a>
         <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join / Karwan</a>
@@ -90,21 +124,21 @@
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
     <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
-      <a href="index.html" class="relative group">
-        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      <a href="index.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="home" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Home</span>
       </a>
-      <a href="donate.html" class="relative group">
-        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      <a href="donate.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="dollar-sign" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Donate</span>
       </a>
-      <a href="join.html" class="relative group">
-        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      <a href="join.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="users" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Join</span>
       </a>
-      <a href="shajra.html" class="relative group">
-        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      <a href="shajra.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="grid" class="w-6 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Shajra</span>
       </a>
     </div>
   </nav>
@@ -230,7 +264,7 @@
       <div>
         <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Donate Securely</h2>
 
-        <form id="donationForm" class="space-y-4">
+        <form id="donationForm">
           <!-- Donor Name -->
           <div>
             <label class="block text-stone-300/70 text-sm font-medium mb-2">Full Name*</label>
@@ -249,7 +283,7 @@
             <input type="email" id="email" placeholder="email@example.com" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
-          <!-- Amount (hidden + display) -->
+          <!-- Amount -->
           <div>
             <label class="block text-stone-300/70 text-sm font-medium mb-2">Amount (₹)*</label>
             <div class="flex items-center gap-2">
@@ -270,7 +304,7 @@
               <input type="checkbox" id="isalCheckbox" class="w-4 h-4 rounded border border-stone-400/50 focus:ring-2 focus:ring-amber-500 transition-colors">
               <span class="ml-3 text-stone-300/70 inline-block">Isal-e-Sawab (In Memory Of Marhoomeen)</span>
             </label>
-            <input type="text" id="isalDedication" placeholder="Name of Marhoom (Optional)" class="w-full mt-2 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+            <input type="text" id="isalDedication" placeholder="Name of Marhoom (Optional)" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
 
           <!-- Submit Button -->
@@ -359,7 +393,7 @@
               <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
               <span data-en="Download PNG" data-ur="Download PNG">Download PNG</span>
             </button>
-            <button id="shareReceiptBtn" class="px-5 py-2 rounded-lg bg-amber-600/20 text-amber-300 font-medium text-sm hover:bg-amber-600/30 transition-colors flex items-center gap-2">
+            <button id="shareReceiptBtn" class="px-5 py-2 rounded-lg bg-amber-600/20 text-amber-300 font-medium text-sm hover:bg-amber-700 transition-colors flex items-center gap-2">
               <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
               <span data-en="Share on WhatsApp" data-ur="WhatsApp par share karein">Share on WhatsApp</span>
             </button>
@@ -414,7 +448,6 @@
   </footer>
 
   <!-- ============= SCRIPTS ============= -->
-  <!-- Config (global scope, not module) -->
   <script>
     window.CONFIG = {
       UPI_ID: '7417382424-2@ybl',
@@ -423,7 +456,6 @@
     };
   </script>
 
-  <!-- Main App JS (inline, not module) -->
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
@@ -436,7 +468,10 @@
       if (!upiId) return;
 
       navigator.clipboard.writeText(upiId.textContent).then(() => {
-        // Show copied state
+        // Show toast
+        showToast('UPI ID copied to clipboard!');
+        
+        // Update button state temporarily
         const copyBtn = document.getElementById('copyUpiBtn');
         const originalText = copyBtn.innerHTML;
         copyBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i><span>Copied!</span>';
@@ -452,6 +487,9 @@
       if (!upiId) return;
 
       navigator.clipboard.writeText(upiId.textContent).then(() => {
+        // Show toast
+        showToast('UPI ID copied to clipboard!');
+        
         const copyBtn = document.getElementById('copyUpiFullBtn');
         copyBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i><span>Copied!</span>';
         setTimeout(() => {
@@ -475,8 +513,7 @@
     // Purpose radio buttons
     document.querySelectorAll('input[name="purpose"]')?.forEach(radio => {
       radio.addEventListener('change', () => {
-        const purposeText = radio.nextElementSibling ? radio.nextElementSibling.textContent.replace(/<[^>]+>/g, '') : radio.value;
-        // Update display or store as needed
+        // Update UI or store selection
       });
     });
 
@@ -486,7 +523,7 @@
       const searchUtr = document.getElementById('searchUtr')?.value?.trim();
 
       if (!searchMobile) {
-        alert('Please enter the last 4 digits of the mobile number.');
+        showToast('Please enter the last 4 digits of the mobile number.', 'error');
         return;
       }
 
@@ -496,9 +533,8 @@
       searchBtn.innerHTML = '<i data-lucide="loader2" class="w-4 h-4 inline-block mr-2"></i>Searching...';
       searchBtn.disabled = true;
 
-      // Simulate search (in production, this would call Supabase)
+      // Simulate search
       setTimeout(() => {
-        // Hide loading state
         searchBtn.innerHTML = originalText;
         searchBtn.disabled = false;
 
@@ -524,8 +560,89 @@
       }, 1500);
     });
 
-    // Initialize Lucide icons
-    lucide.createIcons();
+    // ==========================================
+    // 2. Donation Form Submission
+    // ==========================================
+    document.getElementById('donationForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const donorName = document.getElementById('donorName')?.value.trim() || 'Anonymous';
+      const mobileNumber = document.getElementById('mobileNumber')?.value.trim() || 'Unknown';
+      const amount = document.getElementById('selectedAmount')?.value || '0';
+      const transactionId = document.getElementById('transactionId')?.value.trim() || 'N/A';
+      const isal = document.getElementById('isalCheckbox')?.checked ? document.getElementById('isalDedication')?.value.trim() || 'In Memory Of Marhoomeen' : '';
+      
+      // Show loading state
+      const submitBtn = document.getElementById('submitDonation');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i data-lucide="loader2" class="w-4 h-4 inline-block mr-2"></i>Processing...';
+      submitBtn.disabled = true;
+
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Generate receipt ID
+      const receiptId = 'MKB-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const today = new Date();
+      const receiptDate = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      
+      // Generate QR code for receipt
+      const qrData = `MOKIB/${receiptId}/${donorName}/${amount}`;
+      
+      // Show receipt
+      const receiptSection = document.getElementById('receiptSection');
+      const noReceiptMsg = document.getElementById('noReceiptMsg');
+      
+      receiptSection.style.display = 'block';
+      noReceiptMsg.style.display = 'none';
+      
+      document.getElementById('receiptId').textContent = receiptId;
+      document.getElementById('receiptDate').textContent = receiptDate;
+      document.getElementById('receiptDonor').textContent = donorName;
+      document.getElementById('receiptAmount').textContent = '₹' + amount;
+      document.getElementById('receiptStatus').textContent = 'Verified';
+      
+      // Set Isal-e-Sawab banner if provided
+      const isalSawabBanner = document.getElementById('isalSawabBanner');
+      const isalName = document.getElementById('isalName');
+      if (isal) {
+        isalSawabBanner.classList.remove('hidden');
+        isalName.textContent = isal;
+      } else {
+        isalSawabBanner.classList.add('hidden');
+      }
+      
+      // Generate QR code
+      // In a real implementation, use qrcode library
+      document.getElementById('receiptQrCanvas').innerHTML = 'QR Code';
+      
+      // Show toast
+      showToast('Donation submitted successfully! Receipt generated.', 'success');
+      
+      // Reset form
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+      document.getElementById('donationForm').reset();
+      document.getElementById('selectedAmount').value = '500';
+      document.getElementById('displayAmount').value = '₹500';
+    });
+
+    // ==========================================
+    // 3. QR Code Generation (simplified)
+    // ==========================================
+    // In production, use: import QrCode from 'qrcode'
+    // Here we just initialize Lucide and set up the canvas
+    document.getElementById('upiQrCanvas')?.addEventListener('click', () => {
+      showToast('QR code tapped — copy UPI ID to pay!', 'info');
+    });
+
+    // ==========================================
+    // Initialize All
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initToastSystem();
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>

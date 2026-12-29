@@ -4,293 +4,464 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mokib 313 - Shajra-e-Nasab & Genealogy</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/ lucide.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans + Noto Nastaliq Urdu -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <script src="config.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+  <style>
+    /* ==========================================
+       DARK LUXURY EMERALD THEME - SHAJRA PAGE
+       ========================================== */
+    :root {
+      --emerald-primary: #064E3B;
+      --emerald-secondary: #053F33;
+      --gold-primary: #D4AF37;
+      --gold-secondary: #C9A82D;
+      --midnight-primary: #022C22;
+      --parchment-primary: #FAF8F5;
+      --onix: #1A1A2E;
+      --stone-100: #F9FAFB;
+      --stone-300: #E5E7EB;
+      --stone-900: #111827;
+    }
+    
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    ::selection {
+      background: var(--emerald-500);
+      color: var(--emerald-950);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+  </style>
 </head>
-<body data-lang="en" dir="ltr">
+<!-- ==========================================
+   BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
+   ========================================== -->
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
 
-  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
-  <nav class="navbar" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="logo">
-        <div class="logo-emergent">M313</div>
-        <span class="logo-text">Mokib 313</span>
+  <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
+    <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center">
+          <i data-lucide="mahjong" class="w-5 h-5 text-amber-500"></i>
+        </div>
+        <span class="text-xl font-bold font-extrabold tracking-tight text-amber-400">MOKIB 313</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="donate.html">Donate</a></li>
-        <li><a href="join.html">Join</a></li>
-        <li><a href="shajra.html" class="active">Shajra</a></li>
-      </ul>
+      <!-- Navigation Links (Desktop) -->
+      <div class hidden md:block flex items-center gap-8">
+        <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
+        <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate & Receipt</a>
+        <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Join / Karwan</a>
+        <a href="shajra.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors active">Shajra</a>
+      </div>
 
-      <div class="nav-actions">
-        <!-- Language Toggle -->
-        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
-          | |
+      <!-- Language & Action Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- EN/urdu Toggle Button -->
+        <button id="langToggle" class="px-4 py-2 rounded-xl bg-amber-600/20 text-amber-300 text-sm font-medium hover:bg-amber-600/30 transition-colors" 
+          aria-label="Toggle English/Urdu language">
+          <i data-lucide="sun" class="w-4 h-4 inline-block"></i>
+          <span id="langText" class="hidden">اردو</span>
+          <span id="langTextEn" class="inline">English</span>
         </button>
 
-        <!-- Sensory Mode Button -->
-        <button class="sensory-btn" aria-label="Toggle sensory mode">
-          🌙
+        <!-- Floating "Pole 313 Ambiance" Toggle -->
+        <button id="sensoryBtn" class="px-4 py-2 rounded-full bg-emerald-600/20 text-emerald-300 text-sm font-medium hover:bg-emerald-600/30 transition-colors"
+          aria-label="Toggle sensory mode">
+          <i data-lucide="sparkles" class="w-4 h-4 inline-block"></i>
+          ✨
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
-  <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="index.html" class="mobile-nav-link home">
-      <span>Home</span>
-    </a>
-    <a href="donate.html" class="mobile-nav-link donate">
-      <span>Donate</span>
-    </a>
-    <a href="join.html" class="mobile-nav-link active">
-      <span>Join</span>
-    </a>
-    <a href="shajra.html" class="mobile-nav-link contact">
-      <span>Shajra</span>
-    </a>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
+      <a href="index.html" class="relative group">
+        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      </a>
+      <a href="donate.html" class="relative group">
+        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      </a>
+      <a href="join.html" class="relative group">
+        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      </a>
+      <a href="shajra.html" class="relative group">
+        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      </a>
+    </div>
   </nav>
 
-  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
-  <!-- English elements: data-en; Urdu elements: data-ur -->
-
   <!-- ============= SHAJRA PAGE TABS ============= -->
-  <section class="shajra-page">
-    <div class="max-width">
+  <section class="py-12">
+    <div class="max-w-[1400px] mx-auto px-6">
       <!-- Tab Navigation -->
-      <div class="tab-nav">
-        <button class="tab-btn active" data-tab="search">Search & Explore</button>
-        <button class="tab-btn" data-tab="time-travel">Spirit of Ancestors</button>
-        <button class="tab-btn" data-tab="verify">Family Verification</button>
-      </div>
+      <div class="grid grid-cols-3 mb-8">
+        <button id="tab-search" data-tab="search" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25 active">
+          <i data-lucide="search" class="w-4 h-4 mr-2"></i>
+          <span>Search & Explore</button>
+        <button id="tab-time-travel" data-tab="time-travel" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
+          <i data-lucide="clock" class="w-4 h-4 mr-2"></i>
+          <span>Spirit of Ancestors</button>
+        <button id="tab-verify" data-tab="verify" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
+          <i data-lucide="edit" class="w-4 h-4 mr-2"></i>
+          <span>Family Verification</button>
+        </div>
 
-      <!-- Tab 1: Search & Explore Shajra-e-Nasab -->
-      <div class="tab-pane active" id="tab1">
-        <div class="shajra-search">
-          <h2 data-en="Search & Explore Shajra-e-Nasab" data-ur="Shajra-e-Nasab Talash aur Tasheel">
-            Search & Explore Shajra-e-Nasab
-          </h2>
+        <!-- ============= TAB 1: SEARCH & EXLORE SHAJRA-E-NASAB ============= -->
+        <div id="tab1" class="tab-pane active">
+          <div class="shajra-search">
+            <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Search & Explore Shajra-e-Nasab</h2>
 
-          <div class="search-box">
-            <input type="text" id="shajraSearch" placeholder="Search by Name, NSP Code, or Generation..."
-              data-en="Search by Name, NSP Code, or Generation..." data-ur="Naam, NSP Code, or Peidhi se talash karein">
-            <button class="btn-emerald" id="searchBtn"
-              data-en="Search" data-ur="Talash karein">Search</button>
+            <div class="search-box">
+              <input type="text" id="shajraSearch" placeholder="Search by Name, NSP Code, or Generation..."
+                data-en="Search by Name, NSP Code, or Generation..." data-ur="Naam, NSP Code, or Peidhi se talash karein">
+              <button class="btn-emerald" id="searchBtn"
+                data-en="Search" data-ur="Talash karein">Search</button>
+            </div>
+
+            <div class="lineage-results" id="lineageResults">
+              <!-- Lineage cards will be populated by app.js -->
+            </div>
           </div>
 
-          <div class="lineage-results" id="lineageResults">
-            <!-- Lineage cards will be populated by app.js -->
+          <!-- Built-in Sample Dataset: Nanauta Sadat Al-Termizi -->
+          <div class="sample-dataset" style="margin-top: 3rem; padding: 2rem; background: var(--gradient-secondary); border-radius: 20px; border: 1px solid rgba(10, 78, 59, 0.1);">
+            <h3 class="text-amber-400 text-sm font-medium mb-3">Built-in Sample Dataset: Nanauta Sadat Al-Termizi</h3>
+            <p class="text-stone-300/70 mb-4">Explore 29 generations of the Al-Termizi Nanauta Sadat lineage connecting Hazrat Imam Hussain (A.S.) to present-day families. This sample data is loaded instantly even before Supabase keys are configured.</p>
+
+            <div class="generation-list" id="generationList">
+              <!-- Generation cards will be populated by app.js -->
+            </div>
           </div>
         </div>
 
-        <!-- Built-in Sample Dataset: Nanauta Sadat Al-Termizi -->
-        <div class="sample-dataset" style="margin-top: 3rem; padding: 2rem; background: var(--gradient-secondary); border-radius: 20px; border: 1px solid rgba(10, 78, 59, 0.1);">
-          <h3 data-en="Built-in Sample Dataset: Nanauta Sadat Al-Termizi" data-ur="Naamuna dataset: Nanauta Sadat Al-Termizi">
-            Built-in Sample Dataset: Nanauta Sadat Al-Termizi
-          </h3>
-          <p data-en="Explore 29 generations of the Al-Termizi Nanauta Sadat lineage connecting Hazrat Imam Hussain (A.S.) to present-day families. This sample data is loaded instantly even before Supabase keys are configured." data-ur="29 generation tak Hazrat Imam Hussain (A.S.) se lekar present-day families ka connection. Supabase keys configure qable pehle is sample data instant load hoti hai.">
-          </p>
+        <!-- ============= TAB 2: SPIRIT OF ANCESTORS TIME-TRAVEL CARD ============= -->
+        <div id="tab2" class="tab-pane">
+          <div class="time-travel-card">
+            <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">Spirit of Ancestors: Time-Travel Heritage Card</h2>
 
-          <div class="generation-list" id="generationList">
-            <!-- Generation cards will be populated by app.js -->
+            <div class="form-row">
+              <input type="text" id="ancestorSearch" placeholder="Enter Ancestor Name or NSP Code..."
+                data-en="Enter Ancestor Name or NSP Code..." data-ur="Pekh ancestor naam ya NSP code daalain">
+            </div>
+
+            <button class="btn-gold" id="generateTimeTravel"
+              data-en="Generate Heritage Card" data-ur="Waris Card generate karein">
+              <span data-en="Generate" data-ur="Generate">Generate</span>
+            </button>
+
+            <div id="timeTravelResult" style="margin-top: 2rem; display: none;">
+              <!-- Heritage card will appear here -->
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Tab 2: Spirit of Ancestors Time-Travel Card -->
-      <div class="tab-pane" id="tab2">
-        <div class="time-travel-card">
-          <h2 data-en="Spirit of Ancestors: Time-Travel Heritage Card" data-ur="Aqidat-e-Awlaad: Waqt-E-Travel Waris Card">
-            Spirit of Ancestors: Time-Travel Heritage Card
-          </h2>
+        <!-- ============= TAB 3: 5-STEP FAMILY CHAIN VERIFICATION ============= -->
+        <div id="tab3" class="tab-pane">
+          <div class="family-verification">
+            <h2 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">5-Step Family Chain Verification</h2>
 
-          <div class="form-row">
-            <input type="text" id="ancestorSearch" placeholder="Enter Ancestor Name or NSP Code..."
-              data-en="Enter Ancestor Name or NSP Code..." data-ur="Pekh ancestor naam ya NSP code daalain">
+            <p class="text-stone-300/70 mb-4">Connect your family to an existing ancestor in the Nanauta Sadat family tree. Enter each generation exactly as recorded. New people will be added automatically and marked for review.</p>
+
+            <form id="familyVerificationForm">
+              <!-- Step 1: Great-Grandfather -->
+              <div class="verification-step" id="step1">
+                <h3 class="text-amber-400 text-sm font-medium mb-3">Step 1: Great-Grandfather</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Great-Grandfather Name*</label>
+                    <input type="text" id="ggfName" placeholder="Full Name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">NSP Code (Optional)</label>
+                    <input type="text" id="ggfNsp" placeholder="NSP Code" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <button type="button" class="btn-emerald w-full mt-4" id="nextStep1"
+                  data-en="Next: Grandfather" data-ur="Peidh Perdad: Next">Next: Grandfather</button>
+              </div>
+
+              <!-- Step 2: Grandfather -->
+              <div class="verification-step" id="step2" style="display: none;">
+                <h3 class="text-amber-400 text-sm font-medium mb-3">Step 2: Grandfather</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Grandfather Name*</label>
+                    <input type="text" id="gfName" placeholder="Full Name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">NSP Code (Optional)</label>
+                    <input type="text" id="gfNsp" placeholder="NSP Code" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <button type="button" class="btn-emerald w-full mt-4" id="nextStep2"
+                  data-en="Next: Father" data-ur="Peidh Sadha: Next">Next: Father</button>
+              </div>
+
+              <!-- Step 3: Father -->
+              <div class="verification-step" id="step3" style="display: none;">
+                <h3 class="text-amber-400 text-sm font-medium mb-3">Step 3: Father</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Father Name*</label>
+                    <input type="text" id="fatherName" placeholder="Full Name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">NSP Code (Optional)</label>
+                    <input type="text" id="fatherNsp" placeholder="NSP Code" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <button type="button" class="btn-emerald w-full mt-4" id="nextStep3"
+                  data-en="Next: Person Being Submitted" data-ur="Peidh Baap: Next">Next: Person Being Submitted</button>
+              </div>
+
+              <!-- Step 4: Person Being Submitted -->
+              <div class="verification-step" id="step4" style="display: none;">
+                <h3 class="text-amber-400 text-sm font-medium mb-3">Step 4: Person Being Submitted</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Person's Name*</label>
+                    <input type="text" id="personName" placeholder="Full Name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">NSP Code*</label>
+                    <input type="text" id="personNsp" placeholder="NSP Code*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Birth Year (Optional)</label>
+                    <input type="number" id="personBirthYear" placeholder="Birth Year" class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Gender*</label>
+                    <div class="space-y-2">
+                      <label>
+                        <input type="radio" name="personGender" value="male" required class="rounded w-4 h-4 border border-amber-400/30">
+                        <span class="ml-2 text-stone-300">Male</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="personGender" value="female" required class="rounded w-4 h-4 border border-amber-400/30">
+                        <span class="ml-2 text-stone-300">Female</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="personGender" value="other" required class="rounded w-4 h-4 border border-amber-400/30">
+                        <span class="ml-2 text-stone-300">Other</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Evidence Type*</label>
+                    <select id="evidenceType" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                      <option value="" disabled selected>Select Evidence Type</option>
+                      <option value="family_elder">Family Elder / Oral History</option>
+                      <option value="shajra_document">Shajra Document</option>
+                      <option value="other_document">Other Document</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Evidence Reference*</label>
+                    <input type="text" id="evidenceReference" placeholder="Book/Manuscript Reference*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Applicant Name*</label>
+                    <input type="text" id="applicantName" placeholder="Full Name*" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                  <div>
+                    <label class="block text-stone-300/70 text-xs uppercase tracking-wider mb-2">Applicant Mobile*</label>
+                    <input type="tel" id="applicantMobile" placeholder="+91 9997738272" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
+                  </div>
+                </div>
+                <button type="submit" class="btn-emerald w-full mt-4" id="submitVerification"
+                  data-en="Submit Family Verification" data-ur="Family verification submit karein">
+                  <span data-en="Submit" data-ur="Submit">Submit</span>
+                </button>
+              </div>
+
+              <!-- WhatsApp Support -->
+              <div class="wa-support mt-4">
+                <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="btn-gold w-full px-4 py-3 rounded-lg text-amber-300 font-medium text-sm hover:bg-amber-600/30 transition-colors">
+                  <i data-lucide="whatsapp" class="w-4 h-4 inline-block mr-2"></i>
+                  WhatsApp Support: +965 67684580
+                </a>
+              </div>
+            </form>
           </div>
-
-          <button class="btn-gold" id="generateTimeTravel"
-            data-en="Generate Heritage Card" data-ur="Waris Card generate karein">
-            <span data-en="Generate" data-ur="Generate">Generate</span>
-          </button>
-
-          <div id="timeTravelResult" style="margin-top: 2rem; display: none;">
-            <!-- Heritage card will appear here -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: 5-Step Family Chain Verification -->
-      <div class="tab-pane" id="tab3">
-        <div class="family-verification">
-          <h2 data-en="5-Step Family Chain Verification" data-ur="5 Step Family Chain Verification">
-            5-Step Family Chain Verification
-          </h2>
-
-          <p data-en="Connect your family to an existing ancestor in the Nanauta Sadat family tree. Enter each generation exactly as recorded. New people will be added automatically and marked for review." data-ur="Apni family ko mukhtasar ancestor se kholain. Har generation ko already recorded tarah se daalain. Nayi logon ko auto-matically add kiya jaye ga aur unhe review ke liye mark kiya jaye ga.">
-          </p>
-
-          <form id="familyVerificationForm">
-            <!-- Step 1: Great-Grandfather -->
-            <div class="verification-step" id="step1">
-              <h3 data-en="Step 1: Great-Grandfather" data-ur="Peidh Perdad">Step 1: Great-Grandfather</h3>
-              <div class="form-row">
-                <input type="text" id="ggfName" placeholder="Full Name*"
-                  data-en="Full Name*" data-ur="Poora Naam*">
-                <input type="text" id="ggfNsp" placeholder="NSP Code (Optional)"
-                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
-              </div>
-              <button type="button" class="btn-emerald" id="nextStep1"
-                data-en="Next: Grandfather" data-ur="Peidh Perdad: Next">Next: Grandfather</button>
-            </div>
-
-            <!-- Step 2: Grandfather -->
-            <div class="verification-step" id="step2" style="display: none;">
-              <h3 data-en="Step 2: Grandfather" data-ur="Peidh Sadha">Step 2: Grandfather</h3>
-              <div class="form-row">
-                <input type="text" id="gfName" placeholder="Full Name*"
-                  data-en="Full Name*" data-ur="Poora Naam*">
-                <input type="text" id="gfNsp" placeholder="NSP Code (Optional)"
-                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
-              </div>
-              <button type="button" class="btn-emerald" id="nextStep2"
-                data-en="Next: Father" data-ur="Peidh Sadha: Next">Next: Father</button>
-            </div>
-
-            <!-- Step 3: Father -->
-            <div class="verification-step" id="step3" style="display: none;">
-              <h3 data-en="Step 3: Father" data-ur="Peidh Baap">Step 3: Father</h3>
-              <div class="form-row">
-                <input type="text" id="fatherName" placeholder="Full Name*"
-                  data-en="Full Name*" data-ur="Poora Naam*">
-                <input type="text" id="fatherNsp" placeholder="NSP Code (Optional)"
-                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
-              </div>
-              <button type="button" class="btn-emerald" id="nextStep3"
-                data-en="Next: Person Being Submitted" data-ur="Peidh Baap: Next">Next: Person Being Submitted</button>
-            </div>
-
-            <!-- Step 4: Person Being Submitted -->
-            <div class="verification-step" id="step4" style="display: none;">
-              <h3 data-en="Step 4: Person Being Submitted" data-ur="Pai Gaozara Intez kar rahi hai">Step 4: Person Being Submitted</h3>
-              <div class="form-row">
-                <input type="text" id="personName" placeholder="Full Name*"
-                  data-en="Full Name*" data-ur="Poora Naam*">
-                <input type="text" id="personNsp" placeholder="NSP Code"
-                  data-en="NSP Code" data-ur="NSP Code">
-                <input type="number" id="personBirthYear" placeholder="Birth Year (Optional)"
-                  data-en="Birth Year (Optional)" data-ur="Janm Saal (Optional)">
-              </div>
-              <div class="form-row">
-                <label>
-                  <input type="radio" name="gender" value="male" checked>
-                  <span data-en="Male" data-ur="Male">Male</span>
-                </label>
-                <label>
-                  <input type="radio" name="gender" value="female">
-                  <span data-en="Female" data-ur="Female">Female</span>
-                </label>
-                <label>
-                  <input type="radio" name="gender" value="other">
-                  <span data-en="Other" data-ur="Other">Other</span>
-                </label>
-              </div>
-              <div class="form-row">
-                <input type="text" id="evidenceType" placeholder="Evidence Type*"
-                  data-en="Evidence Type*" data-ur="Evidance Type*">
-                <select id="evidenceSource">
-                  <option value="" data-en="Select Source" data-ur="Source ka selection karein">Select Source</option>
-                  <option value="family_elder" data-en="Family Elder / Oral History" data-ur="Family Elder / Oral History">Family Elder / Oral History</option>
-                  <option value="shajra_document" data-en="Shajra Document" data-ur="Shajra Document">Shajra Document</option>
-                  <option value="other_document" data-en="Other Document" data-ur="Other Document">Other Document</option>
-                </select>
-              </div>
-              <input type="text" id="evidenceReference" placeholder="Evidence Reference*"
-                data-en="Evidence Reference*" data-ur="Evidance Reference*">
-              <input type="text" id="applicantName" placeholder="Applicant Full Name*"
-                data-en="Applicant Full Name*" data-ur="Applicant Poora Naam*">
-              <input type="tel" id="applicantMobile" placeholder="+91 9997738272"
-                data-en="Applicant Mobile / WhatsApp*" data-ur="Applicant Mobile / WhatsApp*">
-            </div>
-
-            <!-- Step 5: Submit -->
-            <div class="verification-step" id="step5" style="display: none;">
-              <h3 data-en="Step 5: Submit for Review" data-ur="Review ke liye Jama">Step 5: Submit for Review</h3>
-              <button type="submit" class="btn-emerald"
-                data-en="Submit Family Verification" data-ur="Family verification submit karein">
-                <span data-en="Submit" data-ur="Submit">Submit</span>
-              </button>
-              <p data-en="Your verification will be reviewed by the Mokib 313 team within 72 hours. You will be contacted at the provided WhatsApp number." data-ur="Aapki verification ko Mokib 313 team 72 ghanton ke andar review kare ga. Aapko di gayi hui WhatsApp number par contact kiya jaye ga.">
-              </p>
-            </div>
-          </form>
-
-            <!-- WhatsApp Support -->
-            <div class="wa-support" style="margin-top: 2rem;">
-              <button class="btn-gold"
-                data-en="WhatsApp Support: +965 67684580" data-ur="WhatsApp Support: +965 67684580">
-                <i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp Support
-              </button>
-            </div>
-          </form>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============= FOOTER ============= -->
-  <footer class="footer">
-    <div class="footer-grid max-width">
-      <div class="footer-col">
-        <h3>📍 Iraq Location</h3>
-        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
-        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+  <footer class="bg-[#022C22] text-stone-300 mt-12">
+    <div class="max-w-[1400px] mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📍 Iraq Location</h3>
+          <p class="text-stone-300/70">Pole 313, Najaf–Karbala Road, Iraq</p>
+          <p class="text-stone-300/70 mt-2">
+            <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">View on Google Maps</a>
+          </p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🇮🇳 India Office</h3>
+          <p class="text-stone-300/70">Nanauta Sadat, Saharanpur, Uttar Pradesh, India</p>
+          <p class="text-stone-300/70 mt-2">Phone: <a href="tel:+919997738272" class="hover:text-amber-400 transition-colors">+91 9997738272</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">🌐 Contact</h3>
+          <p class="text-stone-300/70">WhatsApp: <a href="https://wa.me/919997738272" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+91 9997738272</a> / <a href="https://wa.me/96567684580" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">+965 67684580</a></p>
+          <p class="text-stone-300/70 mt-2">Email: <a href="mailto:info@mokib313.com" class="hover:text-amber-400 transition-colors">info@mokib313.com</a></p>
+        </div>
+        <div>
+          <h3 class="text-amber-400 text-sm font-medium mb-4 uppercase tracking-wider">📜 Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="donate.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Donate & Receipt</a></li>
+            <li><a href="join.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Join / Karwan</a></li>
+            <li><a href="shajra.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Shajra</a></li>
+            <li><a href="privacy-policy.html" class="text-stone-300/70 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h3>🇮🇳 India Office</h3>
-        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
-        Phone: +91 9997738272</p>
-      </div>
-      <div class="footer-col">
-        <h3>🌐 Contact</h3>
-        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
-        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>📜 Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="donate.html">Donate</a></li>
-          <li><a href="join.html">Join</a></li>
-          <li><a href="shajra.html">Family Tree</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="footer-bottom">
-      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
-      Serving the Zawwar of Imam Hussain (A.S.)</p>
+      <div class="border-t border-amber-400/25 mt-8 pt-8 text-stone-300/50 text-sm">
+        <p>© 2021–2026 Mokib 313. All rights reserved. <br>Serving the Zawwar of Imam Hussain (A.S.)</p>
+      </div>
     </div>
   </footer>
 
+  <!-- ============= SCRIPTS ============= -->
   <script>
-    // Initialize MOKIB_CONFIG if not already set
-    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
-      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+    window.CONFIG = {
       UPI_ID: '7417382424-2@ybl',
       WHATSAPP_INDIA: '919997738272',
       WHATSAPP_KUWAIT: '96567684580'
     };
+  </script>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ==========================================
+    // 1. Language Switcher (EN/UR)
+    // ==========================================
+    function initLanguageSwitcher() {
+      const langToggle = document.getElementById('langToggle');
+      if (!langToggle) return;
+
+      const savedLang = localStorage.getItem('mokib313-lang');
+      const htmlEl = document.documentElement;
+
+      if (savedLang) {
+        htmlEl.setAttribute('data-lang', savedLang);
+        htmlEl.setAttribute('dir', savedLang === 'ur' ? 'rtl' : 'ltr');
+      }
+
+      langToggle.addEventListener('click', () => {
+        const currentLang = htmlEl.getAttribute('data-lang');
+        const newLang = currentLang === 'en' ? 'ur' : 'en';
+
+        htmlEl.setAttribute('data-lang', newLang);
+        htmlEl.setAttribute('dir', newLang === 'ur' ? 'rtl' : 'ltr');
+        localStorage.setItem('mokib313-lang', newLang);
+
+        swapLanguageElements(newLang);
+      });
+
+      swapLanguageElements(htmlEl.getAttribute('data-lang') || 'en');
+    }
+
+    function swapLanguageElements(currentLang) {
+      document.querySelectorAll('[data-en],[data-ur]').forEach(el => {
+        if (currentLang === 'en') {
+          el.style.display = el.hasAttribute('data-en') ? 'block' : 'none';
+          if (el.hasAttribute('data-en')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-ur') && !el.hasAttribute('data-en')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        } else {
+          el.style.display = el.hasAttribute('data-ur') ? 'block' : 'none';
+          if (el.hasAttribute('data-ur')) {
+            el.style.opacity = '1';
+          }
+          if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
+            el.style.opacity = '0';
+            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+          }
+        }
+      });
+
+      const langText = document.getElementById('langText');
+      const langTextEn = document.getElementById('langTextEn');
+      if (langText && langTextEn) {
+        langText.style.display = currentLang === 'ur' ? 'inline' : 'none';
+        langTextEn.style.display = currentLang === 'en' ? 'inline' : 'none';
+      }
+    }
+
+    // ==========================================
+    // 2. Tab Switcher
+    // ==========================================
+    function initTabSwitcher() {
+      const tabButtons = document.querySelectorAll('#tab-search, #tab-time-travel, #tab-verify');
+      const tabContents = [
+        document.getElementById('tab1'),
+        document.getElementById('tab2'),
+        document.getElementById('tab3')
+      ];
+
+      tabButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => {
+            b.classList.remove('active', 'bg-emerald-600/20', 'text-amber-400');
+            b.classList.add('bg-emerald-950/80', 'text-amber-300');
+          });
+          btn.classList.remove('bg-emerald-950/80', 'text-amber-300');
+          btn.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
+
+          tabContents.forEach(content => content.classList.add('hidden'));
+          tabContents[index].classList.remove('hidden');
+        });
+      });
+    }
+
+    // ==========================================
+    // 3. Initialize All
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSwitcher();
+      initTabSwitcher();
+
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mokib 313 - Shajra-e-Nasab & Genealogy</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+</head>
+<body data-lang="en" dir="ltr">
+
+  <!-- ============= TOP GLASSMORPHISM NAVBAR ============= -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-emergent">M313</div>
+        <span class="logo-text">Mokib 313</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="join.html">Join</a></li>
+        <li><a href="shajra.html" class="active">Shajra</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle nav-btn btn-emerald" aria-label="Toggle English/Urdu language">
+          | |
+        </button>
+
+        <!-- Sensory Mode Button -->
+        <button class="sensory-btn" aria-label="Toggle sensory mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-nav-link home">
+      <span>Home</span>
+    </a>
+    <a href="donate.html" class="mobile-nav-link donate">
+      <span>Donate</span>
+    </a>
+    <a href="join.html" class="mobile-nav-link active">
+      <span>Join</span>
+    </a>
+    <a href="shajra.html" class="mobile-nav-link contact">
+      <span>Shajra</span>
+    </a>
+  </nav>
+
+  <!-- ============= LANGUAGE SWAPPED CONTENT ============= -->
+  <!-- English elements: data-en; Urdu elements: data-ur -->
+
+  <!-- ============= SHAJRA PAGE TABS ============= -->
+  <section class="shajra-page">
+    <div class="max-width">
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="search">Search & Explore</button>
+        <button class="tab-btn" data-tab="time-travel">Spirit of Ancestors</button>
+        <button class="tab-btn" data-tab="verify">Family Verification</button>
+      </div>
+
+      <!-- Tab 1: Search & Explore Shajra-e-Nasab -->
+      <div class="tab-pane active" id="tab1">
+        <div class="shajra-search">
+          <h2 data-en="Search & Explore Shajra-e-Nasab" data-ur="Shajra-e-Nasab Talash aur Tasheel">
+            Search & Explore Shajra-e-Nasab
+          </h2>
+
+          <div class="search-box">
+            <input type="text" id="shajraSearch" placeholder="Search by Name, NSP Code, or Generation..."
+              data-en="Search by Name, NSP Code, or Generation..." data-ur="Naam, NSP Code, or Peidhi se talash karein">
+            <button class="btn-emerald" id="searchBtn"
+              data-en="Search" data-ur="Talash karein">Search</button>
+          </div>
+
+          <div class="lineage-results" id="lineageResults">
+            <!-- Lineage cards will be populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Built-in Sample Dataset: Nanauta Sadat Al-Termizi -->
+        <div class="sample-dataset" style="margin-top: 3rem; padding: 2rem; background: var(--gradient-secondary); border-radius: 20px; border: 1px solid rgba(10, 78, 59, 0.1);">
+          <h3 data-en="Built-in Sample Dataset: Nanauta Sadat Al-Termizi" data-ur="Naamuna dataset: Nanauta Sadat Al-Termizi">
+            Built-in Sample Dataset: Nanauta Sadat Al-Termizi
+          </h3>
+          <p data-en="Explore 29 generations of the Al-Termizi Nanauta Sadat lineage connecting Hazrat Imam Hussain (A.S.) to present-day families. This sample data is loaded instantly even before Supabase keys are configured." data-ur="29 generation tak Hazrat Imam Hussain (A.S.) se lekar present-day families ka connection. Supabase keys configure qable pehle is sample data instant load hoti hai.">
+          </p>
+
+          <div class="generation-list" id="generationList">
+            <!-- Generation cards will be populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Spirit of Ancestors Time-Travel Card -->
+      <div class="tab-pane" id="tab2">
+        <div class="time-travel-card">
+          <h2 data-en="Spirit of Ancestors: Time-Travel Heritage Card" data-ur="Aqidat-e-Awlaad: Waqt-E-Travel Waris Card">
+            Spirit of Ancestors: Time-Travel Heritage Card
+          </h2>
+
+          <div class="form-row">
+            <input type="text" id="ancestorSearch" placeholder="Enter Ancestor Name or NSP Code..."
+              data-en="Enter Ancestor Name or NSP Code..." data-ur="Pekh ancestor naam ya NSP code daalain">
+          </div>
+
+          <button class="btn-gold" id="generateTimeTravel"
+            data-en="Generate Heritage Card" data-ur="Waris Card generate karein">
+            <span data-en="Generate" data-ur="Generate">Generate</span>
+          </button>
+
+          <div id="timeTravelResult" style="margin-top: 2rem; display: none;">
+            <!-- Heritage card will appear here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 5-Step Family Chain Verification -->
+      <div class="tab-pane" id="tab3">
+        <div class="family-verification">
+          <h2 data-en="5-Step Family Chain Verification" data-ur="5 Step Family Chain Verification">
+            5-Step Family Chain Verification
+          </h2>
+
+          <p data-en="Connect your family to an existing ancestor in the Nanauta Sadat family tree. Enter each generation exactly as recorded. New people will be added automatically and marked for review." data-ur="Apni family ko mukhtasar ancestor se kholain. Har generation ko already recorded tarah se daalain. Nayi logon ko auto-matically add kiya jaye ga aur unhe review ke liye mark kiya jaye ga.">
+          </p>
+
+          <form id="familyVerificationForm">
+            <!-- Step 1: Great-Grandfather -->
+            <div class="verification-step" id="step1">
+              <h3 data-en="Step 1: Great-Grandfather" data-ur="Peidh Perdad">Step 1: Great-Grandfather</h3>
+              <div class="form-row">
+                <input type="text" id="ggfName" placeholder="Full Name*"
+                  data-en="Full Name*" data-ur="Poora Naam*">
+                <input type="text" id="ggfNsp" placeholder="NSP Code (Optional)"
+                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
+              </div>
+              <button type="button" class="btn-emerald" id="nextStep1"
+                data-en="Next: Grandfather" data-ur="Peidh Perdad: Next">Next: Grandfather</button>
+            </div>
+
+            <!-- Step 2: Grandfather -->
+            <div class="verification-step" id="step2" style="display: none;">
+              <h3 data-en="Step 2: Grandfather" data-ur="Peidh Sadha">Step 2: Grandfather</h3>
+              <div class="form-row">
+                <input type="text" id="gfName" placeholder="Full Name*"
+                  data-en="Full Name*" data-ur="Poora Naam*">
+                <input type="text" id="gfNsp" placeholder="NSP Code (Optional)"
+                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
+              </div>
+              <button type="button" class="btn-emerald" id="nextStep2"
+                data-en="Next: Father" data-ur="Peidh Sadha: Next">Next: Father</button>
+            </div>
+
+            <!-- Step 3: Father -->
+            <div class="verification-step" id="step3" style="display: none;">
+              <h3 data-en="Step 3: Father" data-ur="Peidh Baap">Step 3: Father</h3>
+              <div class="form-row">
+                <input type="text" id="fatherName" placeholder="Full Name*"
+                  data-en="Full Name*" data-ur="Poora Naam*">
+                <input type="text" id="fatherNsp" placeholder="NSP Code (Optional)"
+                  data-en="NSP Code (Optional)" data-ur="NSP Code (Optional)">
+              </div>
+              <button type="button" class="btn-emerald" id="nextStep3"
+                data-en="Next: Person Being Submitted" data-ur="Peidh Baap: Next">Next: Person Being Submitted</button>
+            </div>
+
+            <!-- Step 4: Person Being Submitted -->
+            <div class="verification-step" id="step4" style="display: none;">
+              <h3 data-en="Step 4: Person Being Submitted" data-ur="Pai Gaozara Intez kar rahi hai">Step 4: Person Being Submitted</h3>
+              <div class="form-row">
+                <input type="text" id="personName" placeholder="Full Name*"
+                  data-en="Full Name*" data-ur="Poora Naam*">
+                <input type="text" id="personNsp" placeholder="NSP Code"
+                  data-en="NSP Code" data-ur="NSP Code">
+                <input type="number" id="personBirthYear" placeholder="Birth Year (Optional)"
+                  data-en="Birth Year (Optional)" data-ur="Janm Saal (Optional)">
+              </div>
+              <div class="form-row">
+                <label>
+                  <input type="radio" name="gender" value="male" checked>
+                  <span data-en="Male" data-ur="Male">Male</span>
+                </label>
+                <label>
+                  <input type="radio" name="gender" value="female">
+                  <span data-en="Female" data-ur="Female">Female</span>
+                </label>
+                <label>
+                  <input type="radio" name="gender" value="other">
+                  <span data-en="Other" data-ur="Other">Other</span>
+                </label>
+              </div>
+              <div class="form-row">
+                <input type="text" id="evidenceType" placeholder="Evidence Type*"
+                  data-en="Evidence Type*" data-ur="Evidance Type*">
+                <select id="evidenceSource">
+                  <option value="" data-en="Select Source" data-ur="Source ka selection karein">Select Source</option>
+                  <option value="family_elder" data-en="Family Elder / Oral History" data-ur="Family Elder / Oral History">Family Elder / Oral History</option>
+                  <option value="shajra_document" data-en="Shajra Document" data-ur="Shajra Document">Shajra Document</option>
+                  <option value="other_document" data-en="Other Document" data-ur="Other Document">Other Document</option>
+                </select>
+              </div>
+              <input type="text" id="evidenceReference" placeholder="Evidence Reference*"
+                data-en="Evidence Reference*" data-ur="Evidance Reference*">
+              <input type="text" id="applicantName" placeholder="Applicant Full Name*"
+                data-en="Applicant Full Name*" data-ur="Applicant Poora Naam*">
+              <input type="tel" id="applicantMobile" placeholder="+91 9997738272"
+                data-en="Applicant Mobile / WhatsApp*" data-ur="Applicant Mobile / WhatsApp*">
+            </div>
+
+            <!-- Step 5: Submit -->
+            <div class="verification-step" id="step5" style="display: none;">
+              <h3 data-en="Step 5: Submit for Review" data-ur="Review ke liye Jama">Step 5: Submit for Review</h3>
+              <button type="submit" class="btn-emerald"
+                data-en="Submit Family Verification" data-ur="Family verification submit karein">
+                <span data-en="Submit" data-ur="Submit">Submit</span>
+              </button>
+              <p data-en="Your verification will be reviewed by the Mokib 313 team within 72 hours. You will be contacted at the provided WhatsApp number." data-ur="Aapki verification ko Mokib 313 team 72 ghanton ke andar review kare ga. Aapko di gayi hui WhatsApp number par contact kiya jaye ga.">
+              </p>
+            </div>
+          </form>
+
+            <!-- WhatsApp Support -->
+            <div class="wa-support" style="margin-top: 2rem;">
+              <button class="btn-gold"
+                data-en="WhatsApp Support: +965 67684580" data-ur="WhatsApp Support: +965 67684580">
+                <i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp Support
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="footer">
+    <div class="footer-grid max-width">
+      <div class="footer-col">
+        <h3>📍 Iraq Location</h3>
+        <p>Pole 313, Najaf–Karbala Road, Iraq<br>
+        <a href="https://goo.gl/maps/xtnob485dUJdimXz9" target="_blank" rel="noopener">View on Google Maps</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>🇮🇳 India Office</h3>
+        <p>Nanauta Sadat, Saharanpur, Uttar Pradesh, India<br>
+        Phone: +91 9997738272</p>
+      </div>
+      <div class="footer-col">
+        <h3>🌐 Contact</h3>
+        <p>WhatsApp: +91 9997738272 / +965 67684580<br>
+        Email: <a href="mailto:info@mokib313.com">info@mokib313.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>📜 Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="shajra.html">Family Tree</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2021–2026 Mokib 313. All rights reserved. <br>
+      Serving the Zawwar of Imam Hussain (A.S.)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize MOKIB_CONFIG if not already set
+    window.MOKIB_CONFIG = window.MOKIB_CONFIG || {
+      ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+      UPI_ID: '7417382424-2@ybl',
+      WHATSAPP_INDIA: '919997738272',
+      WHATSAPP_KUWAIT: '96567684580'
+    };
+  </script>
+</body>
+</html>

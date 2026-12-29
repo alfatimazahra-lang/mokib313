@@ -8,9 +8,9 @@ export const CONFIG = {
   SUPABASE_URL: 'YOUR_SUPABASE_URL',
   SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
 
-  // Arbaeen target date - easily editable
+  // Arbaeen target date - 20 Safar 1449 AH
   // Format: YYYY-MM-DDTHH:MM:SS+timezone
-  ARBAEEN_TARGET_DATE: '2026-08-03T18:00:00+03:00',
+  ARBAEEN_TARGET_DATE: '2027-07-24T18:00:00+03:00',
 
   // Contact information
   UPI_ID: '7417382424-2@ybl',

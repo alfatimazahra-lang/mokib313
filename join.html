@@ -41,12 +41,53 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0s !important; transition-duration: 0s !important; }
     }
+    
+    /* Toast container */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .toast {
+      background: var(--emerald-950);
+      color: var(--emerald-100);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--amber-400/20);
+      animation: slideIn 0.3s ease-out, fadeOut 0.3s ease-out 2.7s;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateX(20px); }
+    }
+    
+    /* Tab button active state */
+    .tab-btn.active {
+      --tb-bg: var(--emerald-600/20);
+      --tb-text: var(--amber-400);
+      --tb-border: var(--amber-400/25);
+    }
   </style>
 </head>
 <!-- ==========================================
    BODY: DARK LUXURY EMERALD THEME FORCE ENFORCE
    ========================================== -->
-<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950">
+<body class="bg-[#022C22] text-stone-100 antialiased selection:bg-amber-500 selection:text-emerald-950" data-theme="dark">
 
   <!-- ============= STICKY GLASSMORPHISM NAVBAR ============= -->
   <nav class="fixed top-0 left-0 right-0 z-50 bg-[#022C22]/95 backdrop-blur-md border-b border-amber-400/25">
@@ -60,7 +101,7 @@
       </a>
 
       <!-- Navigation Links (Desktop) -->
-      <div class hidden md:block flex items-center gap-8">
+      <div class hidden md:block flex items-center gap-8>
         <a href="index.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Home</a>
         <a href="donate.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors">Donate & Receipt</a>
         <a href="join.html" class="text-stone-300 hover:text-amber-400 font-medium transition-colors active">Join / Karwan</a>
@@ -90,21 +131,21 @@
   <!-- ============= MOBILE BOTTOM APP-NAVIGATION ============= -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#022C22] border-t border-amber-400/15">
     <div class="max-w-[1400px] mx-auto flex items-center justify-around py-3">
-      <a href="index.html" class="relative group">
-        <i data-lucide="home" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Home</span>
+      <a href="index.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="home" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Home</span>
       </a>
-      <a href="donate.html" class="relative group">
-        <i data-lucide="dollar-sign" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Donate</span>
+      <a href="donate.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="dollar-sign" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Donate</span>
       </a>
-      <a href="join.html" class="relative group">
-        <i data-lucide="users" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Join</span>
+      <a href="join.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="users" class="w-6 h-6 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Join</span>
       </a>
-      <a href="shajra.html" class="relative group">
-        <i data-lucide="grid" class="w-5 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
-        <span class="absolute -bottom-1 text-xs font-medium">Shajra</span>
+      <a href="shajra.html" class="relative group flex flex-col items-center py-2">
+        <i data-lucide="grid" class="w-6 h-5 text-stone-300 group-hover:text-amber-400 transition-colors"></i>
+        <span class="relative text-xs font-medium mt-1">Shajra</span>
       </a>
     </div>
   </nav>
@@ -119,7 +160,7 @@
           <span>Become a Volunteer</span>
         </button>
         <button id="tab-pilgrimage" data-tab="pilgrimage" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
-          <i data-lucide "map" class="w-4 h-4 mr-2"></i>
+          <i data-lucide="map" class="w-4 h-4 mr-2"></i>
           <span>Karwan-e-Hussaini Ziyarat</span>
         </button>
         <button id="tab-dua" data-tab="dua" class="group text-amber-300 text-sm font-medium px-4 py-2 rounded-xl bg-emerald-950/80 border border-amber-400/25 hover:bg-emerald-600/20 hover:text-amber-400 transition-all border-2 border-amber-400/25">
@@ -217,45 +258,44 @@
             </button>
           </div>
         </form>
+      </div>
 
-        <!-- Volunteer Digital ID Card -->
-        <div id="volunteerEbadge" class="mt-8 glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl hidden">
-          <h3 class="text-amber-400 text-lg font-medium mb-4">Your Volunteer E-Badge</h3>
-          <div class="bg-stone-900/50 p-4 rounded-xl mb-4">
-            <div class="flex justify-between items-start">
-              <span class="text-amber-400 font-bold">MKB-VOL-XXXX</span>
-              <span class="text-emerald-300">✓ Verified</span>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Name</p>
-              <p id="ebadgeName" class="text-amber-300 font-medium"></p>
-            </div>
-            <div>
-              <p class="text-stone-300/70 text-xs uppercase tracking-wider">City</p>
-              <p id="ebadgeCity" class="text-amber-300 font-medium"></p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Khidmat Role</p>
-              <p id="ebadgeRole" class="text-amber-300 font-medium"></p>
-            </div>
-            <div>
-              <p class="text-stone-300/70 text-xs uppercase tracking-wider">Blood Group</p>
-              <p id="ebadgeBlood" class="text-amber-300 font-medium"></p>
-            </div>
-          </div>
-          <div class="pt-4 border-t border-amber-400/25">
-            <p class="text-stone-300/70 text-xs">Emergency Contact: +91 9997738272</p>
-            <button id="downloadEbadge" class="w-full px-4 py-2 rounded-lg bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
-              <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
-              Download E-Badge
-            </button>
+      <!-- Volunteer Digital ID Card -->
+      <div id="volunteerEbadge" class="mt-8 glass-card rounded-2xl p-6 border border-amber-400/25 shadow-xl hidden">
+        <h3 class="text-amber-400 text-lg font-medium mb-4">Your Volunteer E-Badge</h3>
+        <div class="bg-stone-900/50 p-4 rounded-xl mb-4">
+          <div class="flex justify-between items-start">
+            <span class="text-amber-400 font-bold">MKB-VOL-XXXX</span>
+            <span class="text-emerald-300">✓ Verified</span>
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <p class="text-stone-300/70 text-xs uppercase tracking-wider">Name</p>
+            <p id="ebadgeName" class="text-amber-300 font-medium"></p>
+          </div>
+          <div>
+            <p class="text-stone-300/70 text-xs uppercase tracking-wider">City</p>
+            <p id="ebadgeCity" class="text-amber-300 font-medium"></p>
+          </div>
+          <div>
+            <p class="text-stone-300/70 text-xs uppercase tracking-wider">Khidmat Role</p>
+            <p id="ebadgeRole" class="text-amber-300 font-medium"></p>
+          </div>
+          <div>
+            <p class="text-stone-300/70 text-xs uppercase tracking-wider">Blood Group</p>
+            <p id="ebadgeBlood" class="text-amber-300 font-medium"></p>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-amber-400/25">
+          <p class="text-stone-300/70 text-xs">Emergency Contact: +91 9997738272</p>
+          <button id="downloadEbadge" class="w-full px-4 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
+            <i data-lucide="download" class="w-4 h-4 inline-block mr-2"></i>
+            Download E-Badge
+          </button>
+        </div>
       </div>
+      <!-- /Volunteer E-Badge -->
 
       <!-- Tab 2: Karwan-e-Hussaini Ziyarat -->
       <div id="tab-pilgrimage-content" class="hidden space-y-6">
@@ -321,7 +361,7 @@
             </div>
           </div>
 
-          <div class="mb-4">
+          <div>
             <label class="block text-stone-300/70 text-sm font-medium mb-2">Travel Month*</label>
             <input type="month" id="travelMonth" min="2027-01" max="2027-12" required class="w-full bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
           </div>
@@ -334,6 +374,7 @@
           </div>
         </div>
       </div>
+      <!-- /Tab 2 -->
 
       <!-- Tab 3: Voice Dua Capsule -->
       <div id="tab-dua-content" class="hidden space-y-6">
@@ -367,7 +408,7 @@
                 class="flex-1 bg-emerald-900/60 border border-amber-400/30 text-white rounded-xl px-4 py-3 placeholder-stone-400 focus:ring-2 focus:ring-amber-500/30 transition-colors">
             </div>
             <button id="submitDua" class="w-full px-6 py-3 rounded-xl bg-amber-600 text-amber-100 font-medium text-sm hover:bg-amber-700 transition-colors">
-              <i data-lucide "send" class="w-4 h-4 inline-block mr-2"></i>
+              <i data-lucide="send" class="w-4 h-4 inline-block mr-2"></i>
               <span>Submit to Pole 313 Capsule</span>
             </button>
           </div>
@@ -378,6 +419,7 @@
           </div>
         </div>
       </div>
+      <!-- /Tab 3 -->
     </div>
   </section>
 
@@ -421,16 +463,6 @@
   </footer>
 
   <!-- ============= SCRIPTS ============= -->
-  <!-- Config (global scope, not module) -->
-  <script>
-    window.CONFIG = {
-      UPI_ID: '7417382424-2@ybl',
-      WHATSAPP_INDIA: '919997738272',
-      WHATSAPP_KUWAIT: '96567684580'
-    };
-  </script>
-
-  <!-- Main App JS -->
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
@@ -500,7 +532,7 @@
           }
           if (el.hasAttribute('data-en') && !el.hasAttribute('data-ur')) {
             el.style.opacity = '0';
-            setTimeout(() => { el.style.display = 'none'; el.style.opacity = '1'; }, 300);
+            setTimeout(() => { el.style.display = 'none'; }, 300);
           }
         }
       });
@@ -514,7 +546,7 @@
     }
 
     // ==========================================
-    // 2. Tab Switcher
+    // 3. Tab Switcher
     // ==========================================
     function initTabSwitcher() {
       const tabButtons = document.querySelectorAll('#tab-volunteer, #tab-pilgrimage, #tab-dua');
@@ -526,7 +558,6 @@
 
       tabButtons.forEach((btn, index) => {
         btn.addEventListener('click', () => {
-          // Update button states
           tabButtons.forEach(b => {
             b.classList.remove('active', 'bg-emerald-600/20', 'text-amber-400');
             b.classList.add('bg-emerald-950/80', 'text-amber-300');
@@ -534,7 +565,6 @@
           btn.classList.remove('bg-emerald-950/80', 'text-amber-300');
           btn.classList.add('active', 'bg-emerald-600/20', 'text-amber-400');
 
-          // Show corresponding content
           tabContents.forEach(content => content.classList.add('hidden'));
           tabContents[index].classList.remove('hidden');
         });
@@ -542,7 +572,7 @@
     }
 
     // ==========================================
-    // 3. Volunteer E-Badge Generation
+    // 4. Volunteer E-Badge Generation
     // ==========================================
     function initVolunteerEbadge() {
       const volunteerForm = document.getElementById('volunteerForm');
@@ -558,17 +588,14 @@
       volunteerForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        // Get form values
         const name = document.getElementById('volName').value.trim();
         const cityCountry = document.getElementById('volCityCountry').value.trim();
         const whatsapp = document.getElementById('volWhatsapp').value.trim();
         const bloodGroup = document.getElementById('bloodGroup').value;
         const khidmat = document.querySelector('input[name="khidmat"]:checked')?.value || 'water';
 
-        // Generate random badge ID
         const badgeId = 'MKB-VOL-' + Math.floor(1000 + Math.random() * 9000);
 
-        // Update E-Badge display
         ebadgeName.textContent = name;
         ebadgeCity.textContent = cityCountry;
         ebadgeRole.textContent = khidmat.charAt(0).toUpperCase() + khidmat.slice(1) + ' Distributor';
@@ -576,7 +603,6 @@
 
         ebadge.classList.remove('hidden');
 
-        // Show downloaded state
         const originalText = downloadEbadge.innerHTML;
         downloadEbadge.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline-block mr-2"></i>Downloaded!';
         setTimeout(() => {
@@ -586,25 +612,25 @@
     }
 
     // ==========================================
-    // 4. Package Cards Generation (Tab 2)
+    // 5. Package Cards Generation (Tab 2)
     // ==========================================
     function initPackageCards() {
       const packageCards = document.getElementById('packageCards');
       if (!packageCards) return;
 
       const programmes = [
-        { id: 1, name: 'Iraq Ziyarat', ar: ' ziyارة للعراق', desc: 'Organized visits to holy cities', price: 'Advance: ₹10,000/traveller', icon: 'map' },
-        { id: 2, name: 'Iran + Iraq', ar: ' إيران + العراق', desc: 'Combined pilgrimage connecting Iran and Iraq', price: 'Advance: ₹15,000/traveller', icon: 'map' },
-        { id: 3, name: 'Iran + Iraq + Syria', ar: ' إيران + العراق + سوريا', desc: 'Complete multi-country Ziyarat programme', price: 'Advance: ₹20,000/traveller', icon: 'map' },
-        { id: 4, name: 'Umrah', ar: 'عمرة', desc: 'Guided Umrah arrangements', price: 'Advance: ₹12,000/traveller', icon: 'zap' },
-        { id: 5, name: 'Hajj', ar: 'حج', desc: 'Application subject to quota and approval', price: 'Advance: ₹30,000/traveller', icon: 'users' },
-        { id: 6, name: 'Mokib 313 Volunteer Non-Profit', ar: 'موكب ٣١٣ المتطوع غير الربحي', desc: 'Service-based nonprofit package at Pole 313', price: 'Advance: ₹10,000/traveller', icon: 'heart' }
+        { id: 1, name: 'Iraq Ziyarat', icon: 'map', desc: 'Organized visits to holy cities', price: 'Advance: ₹10,000/traveller' },
+        { id: 2, name: 'Iran + Iraq', icon: 'map', desc: 'Combined pilgrimage connecting Iran and Iraq', price: 'Advance: ₹15,000/traveller' },
+        { id: 3, name: 'Iran + Iraq + Syria', icon: 'map', desc: 'Complete multi-country Ziyarat programme', price: 'Advance: ₹20,000/traveller' },
+        { id: 4, name: 'Umrah', icon: 'zap', desc: 'Guided Umrah arrangements', price: 'Advance: ₹12,000/traveller' },
+        { id: 5, name: 'Hajj', icon: 'users', desc: 'Application subject to quota and approval', price: 'Advance: ₹30,000/traveller' },
+        { id: 6, name: 'Mokib 313 Volunteer Non-Profit', icon: 'heart', desc: 'Service-based nonprofit package at Pole 313', price: 'Advance: ₹10,000/traveller' }
       ];
 
       packageCards.innerHTML = programmes.map(prog => `
         <div class="glass-card rounded-2xl p-5 border border-amber-400/25 shadow-xl text-center">
           <div class="w-12 h-12 rounded-xl bg-emerald-600/20 mx-auto mb-3 flex items-center justify-center">
-            <i data-lucide="${prog.icon}" class="w-6 h-6 text-amber-400"></i>
+            <i data-lucide="${prog.icon}" class="w-5 h-5 text-amber-400"></i>
           </div>
           <h3 class="text-amber-300 font-medium mb-2">${prog.name}</h3>
           <p class="text-stone-300/70 text-sm">${prog.desc}</p>
@@ -616,12 +642,11 @@
         </div>
       `).join('');
 
-      // Re-initialize Lucide icons
       lucide.createIcons();
     }
 
     // ==========================================
-    // 5. Voice Dua Capsule (MediaRecorder)
+    // 6. Voice Dua Capsule (MediaRecorder)
     // ==========================================
     function initVoiceDuaCapsule() {
       const startRecording = document.getElementById('startRecording');
@@ -634,7 +659,6 @@
 
       if (!startRecording || !stopRecording || !recordedAudio || !submittedVoices || !capsuleName || !submitDua) return;
 
-      // Check if MediaRecorder is supported
       if (!window.MediaRecorder) {
         alert('MediaRecorder API is not supported in your browser.');
         return;
@@ -643,7 +667,6 @@
       let recordedBlobs = [];
 
       startRecording.addEventListener('click', () => {
-        // Stop any existing recorder
         if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
           state.mediaRecorder.stop();
         }
@@ -660,13 +683,10 @@
             state.mediaRecorder.start();
             recordedBlobs = [];
 
-            // UI updates
             startRecording.disabled = true;
             startRecording.innerHTML = '<i data-lucide="pause" class="w-5 h-5 inline-block"></i>Pausing';
             stopRecording.disabled = false;
             stopRecording.removeAttribute('disabled');
-            recordedAudio.style.display = 'none';
-            submittedVoices.style.display = 'none';
           })
           .catch(err => {
             alert('Could not access microphone. Please allow microphone permissions.');
@@ -681,18 +701,19 @@
       });
 
       state.mediaRecorder.onstop = event => {
-        // Get audio URL
         const audioBlob = new Blob(recordedBlobs, { type: 'audio/wav' });
         const audioUrl = URL.createObjectURL(audioBlob);
         recordedAudio.src = audioUrl;
         recordedAudio.style.display = 'block';
-        submittedVoices.style.display = 'none';
 
-        // Play button functionality
-        recordedAudio.onplay = () => {
-          // Auto-play when UI shows
-        };
-      });
+        startRecording.disabled = false;
+        startRecording.innerHTML = '<i data-lucide="mic" class="w-5 h-5 inline-block"></i>Start Recording';
+        stopRecording.disabled = true;
+
+        // Show audio player and hide voices list
+        recordedAudio.style.display = 'block';
+        submittedVoices.style.display = 'none';
+      };
 
       // Submit dua
       submitDua.addEventListener('click', () => {
@@ -700,11 +721,10 @@
         const city = capsuleCity.value.trim();
 
         if (!name || !city) {
-          alert('Please enter your name and city.');
+          showToast('Please enter your name and city.', 'error');
           return;
         }
 
-        // Create voice entry
         const voiceEntry = document.createElement('div');
         voiceEntry.className = 'glass-card rounded-xl p-4 border border-amber-400/25 mb-3';
         voiceEntry.innerHTML = `
@@ -726,14 +746,13 @@
         submittedVoices.innerHTML = '';
         submittedVoices.appendChild(voiceEntry);
 
-        // Clear form
+        showToast('Dua submitted to Pole 313 capsule!', 'success');
+
         capsuleName.value = '';
         capsuleCity.value = '';
 
-        // Re-initialize Lucide
         lucide.createIcons();
 
-        // Hide submission area, show voices list
         submittedVoices.style.display = 'block';
       });
     }
